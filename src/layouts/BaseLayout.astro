@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import { LOGO_DATA_URI } from '../data/logo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Relative link back to the home page: './' from the landing, '../' from lesson pages. */
+  homeHref: string;
+  searchLabelEn: string;
+  searchLabelVi: string;
+  searchPhEn: string;
+  searchPhVi: string;
+  clearEn: string;
+  clearVi: string;
+}
+
+const { title, description, homeHref, searchLabelEn, searchLabelVi, searchPhEn, searchPhVi, clearEn, clearVi } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="icon" type="image/png" href={LOGO_DATA_URI} />
+  <meta name="description" content={description} />
+</head>
+<body data-lang="en">
+  <div class="wrap">
+    <header class="stickybar" id="stickyBar">
+      <div class="stickybar-inner topbar">
+        <a class="brand" href={homeHref}>
+          <img class="logo-mark" src={LOGO_DATA_URI} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="40" height="40" />
+          <span class="brand-name">Baltimore Catechism</span>
+        </a>
+        <div class="controls">
+          <button class="search-toggle" id="searchToggle" type="button" aria-label="Search — Tìm kiếm" aria-expanded="false" aria-controls="searchDrawer"><span aria-hidden="true">⌕</span></button>
+          <button class="lang-cycle" id="langCycle" type="button" data-lang="en" title="Tiếng Việt — switch to Vietnamese" aria-label="Language: English. Switch to Tiếng Việt">
+            <svg class="flag-en" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect width="20" height="2" fill="#B22234"/><rect y="4" width="20" height="2" fill="#B22234"/><rect y="8" width="20" height="2" fill="#B22234"/><rect y="12" width="20" height="2" fill="#B22234"/><rect width="9" height="7" fill="#3C3B6E"/></svg>
+            <svg class="flag-vi" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#DA251D"/><path d="M10 3.6l1.05 3.23h3.4l-2.75 2 1.05 3.23L10 10.07l-2.75 1.99 1.05-3.23-2.75-2h3.4z" fill="#FFDE00"/></svg>
+            <span class="sr-only">Language</span>
+          </button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark — Chuyển sáng / tối">
+            <span class="sun" aria-hidden="true">☾</span><span class="moon" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </div>
+      <div class="search-drawer" id="searchDrawer" hidden>
+        <div class="search">
+          <label for="searchInput" id="searchLabel"><span data-en>{searchLabelEn}</span><span data-vi>{searchLabelVi}</span></label>
+          <div class="search-row">
+            <input type="search" id="searchInput" autocomplete="off" placeholder={searchPhEn} data-ph-en={searchPhEn} data-ph-vi={searchPhVi} />
+            <button type="button" class="clear-btn" id="searchClear"><span data-en>{clearEn}</span><span data-vi>{clearVi}</span></button>
+          </div>
+          <p class="search-status" id="searchStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="reveal">
+      <p>© {year}</p>
+      <p class="crafted"><span data-en>Maintained by Augustine</span><span data-vi>Do Augustine gìn giữ</span></p>
+    </footer>
+  </div>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top — Về đầu trang">↑</button>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('bcat-theme'); } catch (e) {}
+      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        root.setAttribute('data-theme', 'dark');
+      }
+      var themeBtn = document.getElementById('themeToggle');
+      themeBtn.addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        root.setAttribute('data-theme', dark ? 'light' : 'dark');
+        try { localStorage.setItem('bcat-theme', dark ? 'light' : 'dark'); } catch (e) {}
+      });
+      var searchToggle = document.getElementById('searchToggle');
+      var drawer = document.getElementById('searchDrawer');
+      var searchInput = document.getElementById('searchInput');
+      searchToggle.addEventListener('click', function () {
+        var open = drawer.hidden;
+        drawer.hidden = !open;
+        searchToggle.setAttribute('aria-expanded', String(open));
+        if (open) { searchInput.focus(); }
+      });
+      var bar = document.getElementById('stickyBar');
+      var toTop = document.getElementById('toTop');
+      var lastY = window.scrollY || 0;
+      function isSearching() {
+        return !drawer.hidden || (searchInput.value || '').trim().length > 0;
+      }
+      function onScroll() {
+        var y = window.scrollY || 0;
+        if (isSearching()) { bar.classList.remove('is-hidden'); }
+        else if (y > lastY && y > 120) { bar.classList.add('is-hidden'); }
+        else if (y < lastY) { bar.classList.remove('is-hidden'); }
+        if (y <= 120) { bar.classList.remove('is-hidden'); }
+        lastY = y;
+        // Back to top: visible once the reader has scrolled down a little,
+        // on every page — not only near the bottom (the old bug).
+        toTop.classList.toggle('show', y > 400);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

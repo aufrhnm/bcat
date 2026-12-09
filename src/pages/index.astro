@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOGO_DATA_URI } from '../data/logo';
+import site from '../data/site.json';
+import searchIndex from '../data/search-index.json';
+
+const str = site.str;
+const lessons = site.lessons as [number, string, string][];
+const parts = site.parts as { from: number; to: number; en: string; vi: string }[];
+const appendices = site.appendices as [string, string][];
+const lessonHref = (n: number) => (n === 1 ? 'lessons/lesson-01.html' : '#');
+const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
+---
+
+<BaseLayout
+  title={str.en.docTitle}
+  description="The Baltimore Catechism No. 3 — bilingual English and Vietnamese, 39 lessons and 4 appendices."
+  homeHref="./"
+  searchLabelEn={str.en.searchLabel}
+  searchLabelVi={str.vi.searchLabel}
+  searchPhEn={str.en.searchPh}
+  searchPhVi={str.vi.searchPh}
+  clearEn={str.en.searchClear}
+  clearVi={str.vi.searchClear}
+>
+  <header class="masthead">
+    <img class="logo-mark" src={LOGO_DATA_URI} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="88" height="88" />
+    <h1><span data-en>{str.en.title}</span><span data-vi>{str.vi.title}</span></h1>
+    <p class="edition"><span data-en>{str.en.edition}</span><span data-vi>{str.vi.edition}</span></p>
+    <div class="motto">
+      <span class="motto-latin">Deus Est Veritas Una Aeterna</span>
+      <span class="motto-tr"><span data-en>{str.en.sloganTr}</span><span data-vi>{str.vi.sloganTr}</span></span>
+    </div>
+    <hr class="rule-double" />
+  </header>
+
+  <section class="intro reveal" aria-label="About">
+    <p class="kicker"><span data-en>{str.en.introKicker}</span><span data-vi>{str.vi.introKicker}</span></p>
+    <h2><span data-en>{str.en.introHead}</span><span data-vi>{str.vi.introHead}</span></h2>
+    <p class="lang-en">{str.en.introP1}</p>
+    <p class="lang-vi">{str.vi.introP1}</p>
+    <p class="lang-en">{str.en.introP2}</p>
+    <p class="lang-vi">{str.vi.introP2}</p>
+    <p class="lang-en">{str.en.introP3}</p>
+    <p class="lang-vi">{str.vi.introP3}</p>
+    <div class="signature">
+      <p class="sig-name">{str.en.sigName}</p>
+      <p class="sig-place"><span data-en>{str.en.sigPlace}</span><span data-vi>{str.vi.sigPlace}</span></p>
+    </div>
+    {str.vi.introNote && (
+      <div class="note lang-vi">
+        <p>{str.vi.introNote}</p>
+      </div>
+    )}
+    <div class="start-row">
+      <a class="pill-link" href="#contents"><span data-en>{str.en.start}</span><span data-vi>{str.vi.start}</span> ↓</a>
+    </div>
+  </section>
+
+  <section class="facts reveal" aria-label="Key figures">
+    <div><b>39</b><span data-en>{str.en.factLessons}</span><span data-vi>{str.vi.factLessons}</span></div>
+    <div><b>3</b><span data-en>{str.en.factParts}</span><span data-vi>{str.vi.factParts}</span></div>
+    <div><b>4</b><span data-en>{str.en.factApp}</span><span data-vi>{str.vi.factApp}</span></div>
+    <div><b>2</b><span data-en>{str.en.factLang}</span><span data-vi>{str.vi.factLang}</span></div>
+  </section>
+
+  <section class="contents reveal" id="contents" aria-label="Contents">
+    <h2><span data-en>{str.en.contentsTitle}</span><span data-vi>{str.vi.contentsTitle}</span></h2>
+    <p class="contents-sub"><span data-en>{str.en.contentsSub}</span><span data-vi>{str.vi.contentsSub}</span></p>
+    <div id="contentsBody">
+      {parts.map((p) => (
+        <div class="part" data-part-en={p.en} data-part-vi={p.vi}>
+          <div class="part-head">
+            <span class="part-name"><span data-en>{p.en}</span><span data-vi>{p.vi}</span></span>
+            <span class="part-range"><span data-en>{str.en.lessonsWord} {p.from}–{p.to}</span><span data-vi>{str.vi.lessonsWord} {p.from}–{p.to}</span></span>
+          </div>
+          {lessons.filter((L) => L[0] >= p.from && L[0] <= p.to).map((L) => (
+            <a class="lesson" href={lessonHref(L[0])} data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={p.en} data-part-vi={p.vi} data-dead={L[0] === 1 ? undefined : true}>
+              <span class="lesson-num">{L[0]}</span>
+              <span class="lesson-title"><span data-en>{L[1]}</span><span data-vi>{L[2]}</span></span>
+              <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
+            </a>
+          ))}
+        </div>
+      ))}
+      <div class="part" data-part-en={str.en.further} data-part-vi={str.vi.further}>
+        <div class="part-head">
+          <span class="part-name"><span data-en>{str.en.further}</span><span data-vi>{str.vi.further}</span></span>
+          <span class="part-range"><span data-en>{str.en.lessonsWord} 38–39</span><span data-vi>{str.vi.lessonsWord} 38–39</span></span>
+        </div>
+        {lessons.filter((L) => L[0] === 38 || L[0] === 39).map((L) => (
+          <a class="lesson" href="#" data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={str.en.further} data-part-vi={str.vi.further} data-dead="true">
+            <span class="lesson-num">{L[0]}</span>
+            <span class="lesson-title"><span data-en>{L[1]}</span><span data-vi>{L[2]}</span></span>
+            <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="part" data-part-en={str.en.appendices} data-part-vi={str.vi.appendices}>
+        <div class="part-head">
+          <span class="part-name"><span data-en>{str.en.appendices}</span><span data-vi>{str.vi.appendices}</span></span>
+          <span class="part-range">1–4</span>
+        </div>
+        {appendices.map((A, i) => (
+          <a class="lesson" href="#" data-n={'A' + (i + 1)} data-en={A[0]} data-vi={A[1]} data-part-en={str.en.appendices} data-part-vi={str.vi.appendices} data-dead="true">
+            <span class="appendix-num">{i + 1}</span>
+            <span class="lesson-title"><span data-en>{A[0]}</span><span data-vi>{A[1]}</span></span>
+            <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="no-results" id="noResults" hidden><span data-en>{str.en.searchNone}</span><span data-vi>{str.vi.searchNone}</span></p>
+    </div>
+    <noscript>
+      <p class="no-results">This site works best with JavaScript enabled for search and language switching; all contents are listed above.</p>
+    </noscript>
+  </section>
+
+  <script>
+    import INDEX from '../data/search-index.json';
+    (function () {
+      var body = document.body;
+      var flagBtn = document.getElementById('langCycle');
+      var searchInput = document.getElementById('searchInput');
+      var searchStatus = document.getElementById('searchStatus');
+      var drawer = document.getElementById('searchDrawer');
+      var currentLang = 'en';
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('bcat-lang'); } catch (e) {}
+      var currentQuery = '';
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#contentsBody a.lesson'));
+      var parts = Array.prototype.slice.call(document.querySelectorAll('#contentsBody .part'));
+      var noResults = document.getElementById('noResults');
+
+      function norm(s) {
+        return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+      }
+      function contentMatches(key, terms) {
+        var entry = INDEX[key];
+        if (!entry) { return false; }
+        var enWords = entry.en.split(' '), viWords = entry.vi.split(' ');
+        function allIn(list) { return terms.every(function (t) { return list.indexOf(t) > -1; }); }
+        return allIn(enWords) || allIn(viWords);
+      }
+      function matches(q, row) {
+        if (!q) { return 'title'; }
+        if (norm(row.getAttribute('data-n')).indexOf(q) > -1
+          || norm(row.getAttribute('data-en')).indexOf(q) > -1
+          || norm(row.getAttribute('data-vi')).indexOf(q) > -1) { return 'title'; }
+        var terms = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1; });
+        if (terms.length && contentMatches(row.getAttribute('data-n'), terms)) { return 'content'; }
+        return null;
+      }
+      function runSearch() {
+        var q = norm(currentQuery.trim());
+        body.classList.toggle('is-searching', !!q);
+        var found = 0;
+        rows.forEach(function (row) {
+          var part = row.closest('.part');
+          var partHit = q && (norm(part.getAttribute('data-part-en')).indexOf(q) > -1 || norm(part.getAttribute('data-part-vi')).indexOf(q) > -1);
+          var kind = partHit ? 'title' : matches(q, row);
+          row.style.display = kind ? '' : 'none';
+          var tag = row.querySelector('.match-tag');
+          if (tag) { tag.hidden = kind !== 'content'; }
+          if (kind) { found++; }
+        });
+        parts.forEach(function (part) {
+          var any = Array.prototype.some.call(part.querySelectorAll('a.lesson'), function (a) { return a.style.display !== 'none'; });
+          part.style.display = any ? '' : 'none';
+        });
+        if (q && found === 0) {
+          noResults.hidden = false;
+          searchStatus.textContent = currentLang === 'vi' ? 'Không có bài học hay phụ lục nào khớp với tìm kiếm.' : 'No lesson or appendix matches your search.';
+        } else {
+          noResults.hidden = true;
+          searchStatus.textContent = q
+            ? (currentLang === 'vi' ? found + ' kết quả cho “' + currentQuery.trim() + '”' : found + (found === 1 ? ' result' : ' results') + ' for “' + currentQuery.trim() + '”')
+            : '';
+        }
+      }
+      function paintLang() {
+        body.setAttribute('data-lang', currentLang);
+        document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
+        flagBtn.setAttribute('data-lang', currentLang);
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
+        searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
+        document.title = currentLang === 'vi' ? 'Giáo lý Baltimore — Baltimore Catechism No. 3' : 'Baltimore Catechism No. 3 — Giáo lý Baltimore';
+        try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
+        runSearch();
+      }
+      flagBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'en' ? 'vi' : 'en';
+        paintLang();
+      });
+      searchInput.addEventListener('input', function () {
+        currentQuery = searchInput.value;
+        runSearch();
+      });
+      document.getElementById('searchClear').addEventListener('click', function () {
+        searchInput.value = '';
+        currentQuery = '';
+        runSearch();
+        searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          drawer.hidden = true;
+          document.getElementById('searchToggle').setAttribute('aria-expanded', 'false');
+          document.getElementById('searchToggle').focus();
+        }
+      });
+      // Placeholder links (lessons not yet published) stay put; real links navigate.
+      document.getElementById('contentsBody').addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a.lesson') : null;
+        if (a && a.getAttribute('data-dead') !== null) { e.preventDefault(); }
+      });
+      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      paintLang();
+    })();
+  </script>
+</BaseLayout>

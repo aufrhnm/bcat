@@ -1,0 +1,303 @@
+{
+ "str": {
+  "en": {
+   "title": "Baltimore Catechism",
+   "docTitle": "Baltimore Catechism No. 3 — Giáo lý Baltimore",
+   "edition": "No. 3 · The New Confraternity Edition Revised · 1949",
+   "introKicker": "Introduction",
+   "introHead": "Foreword by Father Connell, C.SS.R",
+   "introP1": "In the spring of 1949 the Official Baltimore Catechism, No. 3, was issued under the auspices of the Confraternity of Christian Doctrine. It contains the same questions and answers as Catechism No. 2, issued in 1941, but with considerable additional matter in the form of Scriptural quotations and more extensive doctrinal explanations. This Catechism No. 3 is the product of several years of study and compilation by a committee of competent theologians and catechists.",
+   "introP2": "The present Catechism, entitled THE NEW CONFRATERNITY EDITION OF THE REVISED BALTIMORE CATECHISM NO. 3, presents the entire text of the Official Baltimore Catechism No. 3, with additions to each lesson; these additions comprise a section summarizing the most important truths pertinent to the subject of the lesson and two sets of study helps. I take this occasion to express my deep gratitude to Father Thomas Chapman, C.SS.R, who composed most of the “Problems and Exercises” which are found in the second set of study helps.",
+   "introP3": "It is my earnest hope and prayer that all who study this Catechism will be enlightened by the Holy Spirit to perceive the truth, the beauty, and the inspiration of the doctrines taught by the Holy Catholic Church.",
+   "sigName": "Francis J. Connell, C.SS.R.",
+   "sigPlace": "Washington, D.C., Feast of St. Alphonsus, August 2, 1949",
+   "introNote": null,
+   "start": "Browse the contents",
+   "searchLabel": "Search the lessons",
+   "searchPh": "Search by title or lesson number…",
+   "searchClear": "Clear",
+   "inContents": "in contents",
+   "searchNone": "No lesson or appendix matches your search.",
+   "factLessons": "Lessons",
+   "factParts": "Parts",
+   "factApp": "Appendices",
+   "factLang": "Languages",
+   "contentsTitle": "Contents",
+   "contentsSub": "All 39 lessons and the appendices",
+   "lessonsWord": "Lessons",
+   "lessonWord": "Lesson",
+   "further": "Two Further Lessons",
+   "appendices": "Appendices",
+   "appendixWord": "Appendix",
+   "sloganTr": "God is the one eternal Truth",
+   "crafted": "Maintained by Augustine"
+  },
+  "vi": {
+   "title": "Giáo lý Baltimore",
+   "docTitle": "Giáo lý Baltimore — Baltimore Catechism No. 3",
+   "edition": "Số 3 · Ấn bản The New Confraternity Edition Revised · 1949",
+   "introKicker": "Giới thiệu",
+   "introHead": "Lời nói đầu của Linh mục Connell",
+   "introP1": "Vào mùa xuân năm 1949, Bộ Giáo Lý Baltimore chính thức, số 3, đã được phát hành dưới sự bảo trợ của Hội Huynh Đoàn Giáo Lý Kitô Giáo (Confraternity of Christian Doctrine). Sách này chứa cùng những câu hỏi và câu trả lời như Bộ Giáo Lý số 2, phát hành năm 1941, nhưng có thêm nhiều phần bổ túc đáng kể dưới dạng các trích dẫn Kinh Thánh và những giải thích giáo lý rộng hơn. Bộ Giáo Lý số 3 này là kết quả của nhiều năm nghiên cứu và biên soạn bởi một ủy ban gồm các nhà thần học và các giáo lý viên có năng lực.",
+   "introP2": "Bộ giáo lý hiện tại, mang tựa đề THE NEW CONFRATERNITY EDITION OF THE REVISED BALTIMORE CATECHISM NO. 3, trình bày trọn vẹn văn bản của Bộ Giáo Lý Baltimore chính thức số 3, cùng với những phần bổ sung cho mỗi bài học; các phần bổ sung ấy gồm một mục tóm lược những chân lý quan trọng nhất liên quan đến đề tài của bài học, và hai bộ trợ giúp học tập. Nhân dịp này, tôi xin bày tỏ lòng tri ân sâu xa đối với cha Thomas Chapman, C.SS.R., người đã soạn phần lớn các “Problems and Exercises” (Các vấn đề và bài tập) được đặt trong bộ trợ giúp học tập thứ hai.",
+   "introP3": "Tôi thành tâm ước nguyện và cầu xin rằng hết thảy những ai học bộ giáo lý này sẽ được Chúa Thánh Thần soi sáng, để nhận ra chân lý, vẻ đẹp, và nguồn cảm hứng của các giáo thuyết do Hội Thánh Công Giáo thánh thiện dạy dỗ.",
+   "sigName": "Francis J. Connell, C.SS.R.",
+   "sigPlace": "Washington, D.C., Lễ kính Thánh Anphongsô, ngày 2 tháng 8 năm 1949",
+   "introNote": "Bản tiếng Việt được dịch bằng AI từ nguyên bản 1949 và được đăng song song với bản Anh, để bạn đọc tiện đối chiếu từng bài, từng câu.",
+   "start": "Xem mục lục",
+   "searchLabel": "Tìm bài học",
+   "searchPh": "Tìm theo tên bài hoặc số bài…",
+   "searchClear": "Xóa",
+   "inContents": "trong nội dung",
+   "searchNone": "Không có bài học hay phụ lục nào khớp với tìm kiếm.",
+   "factLessons": "Bài",
+   "factParts": "Phần",
+   "factApp": "Phụ lục",
+   "factLang": "Ngôn ngữ",
+   "contentsTitle": "Mục lục",
+   "contentsSub": "Toàn bộ 39 bài và các phụ lục",
+   "lessonsWord": "Bài",
+   "lessonWord": "Bài",
+   "further": "Hai bài thêm",
+   "appendices": "Phụ lục",
+   "appendixWord": "Phụ lục",
+   "sloganTr": "Thiên Chúa là Chân Lý vĩnh cửu duy nhất",
+   "crafted": "Do Augustine gìn giữ"
+  }
+ },
+ "lessons": [
+  [
+   1,
+   "The Purpose of Man's Existence",
+   "Mục Đích Sự Hiện Hữu Của Con Người"
+  ],
+  [
+   2,
+   "God and His Perfections",
+   "Thiên Chúa Và Các Sự Hoàn Hảo Của Ngài"
+  ],
+  [
+   3,
+   "The Unity and Trinity of God",
+   "Sự Duy Nhất Và Ba Ngôi Của Thiên Chúa"
+  ],
+  [
+   4,
+   "Creation and the Angels",
+   "Sự Sáng Tạo Và Các Thiên Thần"
+  ],
+  [
+   5,
+   "The Creation and the Fall of Man",
+   "Sự Tạo Dựng Và Sự Sa Ngã Của Con Người"
+  ],
+  [
+   6,
+   "Actual Sin",
+   "Tội Mình Làm/Tội Lỗi Hiện Tại"
+  ],
+  [
+   7,
+   "The Incarnation",
+   "Sự Nhập Thể"
+  ],
+  [
+   8,
+   "The Redemption",
+   "Ơn Cứu Chuộc"
+  ],
+  [
+   9,
+   "The Holy Ghost and Grace",
+   "Chúa Thánh Thần Và Ân Sủng"
+  ],
+  [
+   10,
+   "The Virtues and the Gifts of the Holy Ghost",
+   "Các Nhân Đức Và Các Ơn Của Chúa Thánh Thần"
+  ],
+  [
+   11,
+   "The Catholic Church",
+   "Hội Thánh Công Giáo"
+  ],
+  [
+   12,
+   "The Marks and Attributes of the Church",
+   "Các Dấu Chỉ và Các Thuộc Tính Của Hội Thánh"
+  ],
+  [
+   13,
+   "The Communion of Saints and Forgiveness of Sins",
+   "Sự Hiệp Thông Của Các Thánh Và Sự Tha Tội"
+  ],
+  [
+   14,
+   "The Resurrection and Life Everlasting",
+   "Sự Phục Sinh Và Sự Sống Đời Đời"
+  ],
+  [
+   15,
+   "The Two Great Commandments",
+   "Hai Điều Răn Lớn"
+  ],
+  [
+   16,
+   "The First Commandment of God",
+   "Điều Răn Thứ Nhất Của Thiên Chúa"
+  ],
+  [
+   17,
+   "Honoring the Saints, Relics, and Images",
+   "Tôn Kính Các Thánh, Di Vật, Và Hình Ảnh"
+  ],
+  [
+   18,
+   "The Second and Third Commandments of God",
+   "Điều Răn Thứ Hai Và Thứ Ba Của Thiên Chúa"
+  ],
+  [
+   19,
+   "The Fourth, Fifth, and Sixth Commandments of God",
+   "Điều Răn Thứ Tư, Thứ Năm, Và Thứ Sáu Của Thiên Chúa"
+  ],
+  [
+   20,
+   "The Seventh, Eighth, Ninth, and Tenth Commandments of God",
+   "Điều Răn Thứ Bảy, Thứ Tám, Thứ Chín, Và Thứ Mười Của Thiên Chúa"
+  ],
+  [
+   21,
+   "The Commandments of the Church; The First and Second Commandments",
+   "Các Điều Răn Của Giáo Hội; Điều Răn Thứ Nhất Và Thứ Hai"
+  ],
+  [
+   22,
+   "The Third, Fourth, Fifth, and Sixth Commandments of the Church",
+   "Điều Răn Thứ Ba, Thứ Tư, Thứ Năm, Và Thứ Sáu Của Giáo Hội"
+  ],
+  [
+   23,
+   "The Sacraments",
+   "Các Bí Tích"
+  ],
+  [
+   24,
+   "Baptism",
+   "Bí tích Rửa Tội"
+  ],
+  [
+   25,
+   "Confirmation",
+   "Bí tích Thêm Sức"
+  ],
+  [
+   26,
+   "The Holy Eucharist",
+   "Bí tích Thánh Thể"
+  ],
+  [
+   27,
+   "The Sacrifice of the Mass",
+   "Hy Lễ Thánh Lễ"
+  ],
+  [
+   28,
+   "Holy Communion",
+   "Rước Lễ"
+  ],
+  [
+   29,
+   "Penance",
+   "Giải Tội"
+  ],
+  [
+   30,
+   "Contrition",
+   "Ăn Năn Tội"
+  ],
+  [
+   31,
+   "Confession",
+   "Xưng Tội"
+  ],
+  [
+   32,
+   "How To Make a Good Confession",
+   "Cách Xưng Tội Cho Tốt"
+  ],
+  [
+   33,
+   "Temporal Punishment and Indulgences",
+   "Hình Phạt Tạm Thời Và Ân Xá"
+  ],
+  [
+   34,
+   "Extreme Unction and Holy Orders",
+   "Xức Dầu Bệnh Nhân Và Truyền Chức Thánh"
+  ],
+  [
+   35,
+   "Matrimony",
+   "Bí Tích Hôn Phối"
+  ],
+  [
+   36,
+   "The Sacramentals",
+   "Các Á Bí Tích"
+  ],
+  [
+   37,
+   "Prayer",
+   "Cầu Nguyện"
+  ],
+  [
+   38,
+   "The Our Father",
+   "Kinh Lạy Cha"
+  ],
+  [
+   39,
+   "Why I Am a Catholic",
+   "Lý Do Tôi Là Người Công Giáo"
+  ]
+ ],
+ "parts": [
+  {
+   "from": 1,
+   "to": 14,
+   "en": "Part I · The Creed",
+   "vi": "Phần I · Kinh Tin Kính"
+  },
+  {
+   "from": 15,
+   "to": 22,
+   "en": "Part II · The Commandments",
+   "vi": "Phần II · Các Điều Răn"
+  },
+  {
+   "from": 23,
+   "to": 37,
+   "en": "Part III · The Sacraments and Grace",
+   "vi": "Phần III · Các Bí Tích và Ân Sủng"
+  }
+ ],
+ "appendices": [
+  [
+   "A Catechism of the Mass",
+   "Giáo Lý Về Thánh Lễ"
+  ],
+  [
+   "Glossary of Terms",
+   "Bảng Chú Giải Thuật Ngữ"
+  ],
+  [
+   "Alphabetical Index",
+   "Mục lục theo thứ tự Chữ cái"
+  ],
+  [
+   "Imprimatur of the Catechism Text",
+   "Phép Xuất bản cho Văn Bản Giáo Lý"
+  ]
+ ]
+}

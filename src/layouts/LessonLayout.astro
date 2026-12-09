@@ -1,0 +1,183 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface TocEntry { id: string; kind: string; num?: number; text: string; }
+interface LessonData {
+  n: number;
+  enTitle: string;
+  viTitle: string;
+  partEn: string;
+  partVi: string;
+  qCount: number;
+  enHtml: string;
+  viHtml: string;
+  toc: { en: TocEntry[]; vi: TocEntry[] };
+}
+
+interface Props { lesson: LessonData; }
+const { lesson } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const prevHref = lesson.n > 1 ? `lesson-${pad(lesson.n - 1)}.html` : '../index.html';
+const nextHref = lesson.n < 39 ? `lesson-${pad(lesson.n + 1)}.html` : '../index.html';
+const prevLabelEn = lesson.n > 1 ? `Lesson ${lesson.n - 1}` : 'Contents';
+const prevLabelVi = lesson.n > 1 ? `Bài ${lesson.n - 1}` : 'Mục lục';
+const nextLabelEn = lesson.n < 39 ? `Lesson ${lesson.n + 1}` : 'Contents';
+const nextLabelVi = lesson.n < 39 ? `Bài ${lesson.n + 1}` : 'Mục lục';
+---
+
+<BaseLayout
+  title={`Lesson ${lesson.n}: ${lesson.enTitle} — Baltimore Catechism No. 3`}
+  description={`Lesson ${lesson.n} of the Baltimore Catechism No. 3 — ${lesson.enTitle}. Bilingual English and Vietnamese.`}
+  homeHref="../"
+  searchLabelEn="Search this lesson"
+  searchLabelVi="Tìm trong bài này"
+  searchPhEn="Search the lesson text…"
+  searchPhVi="Tìm trong bài…"
+  clearEn="Clear"
+  clearVi="Xóa"
+>
+  <div class="lesson-head">
+    <p class="eyebrow"><span data-en>Lesson {lesson.n} · {lesson.partEn} · {lesson.qCount} questions</span><span data-vi>Bài {lesson.n} · {lesson.partVi} · {lesson.qCount} câu hỏi</span></p>
+    <h1><span data-en>Lesson {lesson.n}: {lesson.enTitle}</span><span data-vi>Bài {lesson.n}: {lesson.viTitle}</span></h1>
+  </div>
+
+  <div class="lesson-body lang-en" set:html={lesson.enHtml} />
+  <div class="lesson-body lang-vi" set:html={lesson.viHtml} />
+
+  <nav class="lesson-nav" aria-label="Lesson navigation">
+    <a href={prevHref}>&larr; <span data-en>{prevLabelEn}</span><span data-vi>{prevLabelVi}</span></a>
+    <a href={nextHref}><span data-en>{nextLabelEn}</span><span data-vi>{nextLabelVi}</span> &rarr;</a>
+  </nav>
+
+  <button class="toc-btn" id="tocBtn" type="button" aria-label="Table of contents — Mục lục" aria-expanded="false" aria-controls="tocPanel"><span aria-hidden="true">☰</span><span data-en>Contents</span><span data-vi>Mục lục</span></button>
+  <div class="toc-overlay" id="tocOverlay"></div>
+  <aside class="toc-panel" id="tocPanel" aria-label="Table of contents — Mục lục">
+    <button class="toc-close" id="tocClose" type="button" aria-label="Close — Đóng">✕</button>
+    <h2><span data-en>Contents</span><span data-vi>Mục lục</span></h2>
+    <ul class="toc-list lang-en">
+      {lesson.toc.en.map((t) => (
+        <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">Q. {t.num}</span> : ''}{t.text}</a></li>
+      ))}
+    </ul>
+    <ul class="toc-list lang-vi">
+      {lesson.toc.vi.map((t) => (
+        <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">H. {t.num}</span> : ''}{t.text}</a></li>
+      ))}
+    </ul>
+  </aside>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var flagBtn = document.getElementById('langCycle');
+      var currentLang = 'en';
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('bcat-lang'); } catch (e) {}
+      var searchInput = document.getElementById('searchInput');
+      var searchStatus = document.getElementById('searchStatus');
+      var drawer = document.getElementById('searchDrawer');
+      var searchToggle = document.getElementById('searchToggle');
+      var bodies = {
+        en: document.querySelector('.lesson-body.lang-en'),
+        vi: document.querySelector('.lesson-body.lang-vi'),
+      };
+      var originals = { en: bodies.en.innerHTML, vi: bodies.vi.innerHTML };
+
+      function norm(s) {
+        return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+      }
+      function normMap(text) {
+        var n = '', map = [];
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i], nc = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+          for (var j = 0; j < nc.length; j++) { n += nc[j]; map.push(i); }
+        }
+        map.push(text.length);
+        return { n: n, map: map };
+      }
+      function highlightIn(root, query) {
+        var q = norm(query.trim().replace(/\s+/g, ' '));
+        if (!q) { return 0; }
+        var count = 0, walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+        while (walker.nextNode()) { nodes.push(walker.currentNode); }
+        nodes.forEach(function (node) {
+          var text = node.nodeValue, m = normMap(text), idx = 0, found = [];
+          while (true) {
+            var k = m.n.indexOf(q, idx);
+            if (k < 0) { break; }
+            found.push([m.map[k], m.map[k + q.length]]);
+            idx = k + Math.max(1, q.length);
+          }
+          for (var f = found.length - 1; f >= 0; f--) {
+            var a = found[f][0], b = found[f][1];
+            var after = node.splitText(b), mid = node.splitText(a);
+            var mark = document.createElement('mark'); mark.className = 'hit';
+            mark.appendChild(mid);
+            after.parentNode.insertBefore(mark, after);
+            node = after.previousSibling.previousSibling;
+            count++;
+          }
+        });
+        return count;
+      }
+      function runSearch() {
+        var q = searchInput.value, lang = currentLang, el = bodies[lang];
+        el.innerHTML = originals[lang];
+        if (!q.trim()) { searchStatus.textContent = ''; return; }
+        var count = highlightIn(el, q);
+        searchStatus.textContent = count
+          ? (currentLang === 'vi' ? count + ' kết quả cho “' + q.trim() + '” trong bài này' : count + (count === 1 ? ' result' : ' results') + ' for “' + q.trim() + '” in this lesson')
+          : (currentLang === 'vi' ? 'Không tìm thấy “' + q.trim() + '” trong bài này' : 'No results for “' + q.trim() + '” in this lesson');
+        var first = el.querySelector('mark.hit');
+        if (first && first.scrollIntoView) { first.scrollIntoView({ block: 'center' }); }
+      }
+      function paintLang() {
+        body.setAttribute('data-lang', currentLang);
+        document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
+        flagBtn.setAttribute('data-lang', currentLang);
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
+        searchInput.setAttribute('placeholder', currentLang === 'vi' ? 'Tìm trong bài…' : 'Search the lesson text…');
+        try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
+        runSearch();
+      }
+      flagBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'en' ? 'vi' : 'en';
+        paintLang();
+      });
+      searchInput.addEventListener('input', runSearch);
+      document.getElementById('searchClear').addEventListener('click', function () {
+        searchInput.value = '';
+        runSearch();
+        searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          drawer.hidden = true;
+          searchToggle.setAttribute('aria-expanded', 'false');
+          searchToggle.focus();
+        }
+      });
+      // ---------- table of contents drawer ----------
+      var tocBtn = document.getElementById('tocBtn');
+      var tocPanel = document.getElementById('tocPanel');
+      var tocOverlay = document.getElementById('tocOverlay');
+      function setToc(open) {
+        tocPanel.classList.toggle('open', open);
+        tocOverlay.classList.toggle('open', open);
+        tocBtn.setAttribute('aria-expanded', String(open));
+      }
+      tocBtn.addEventListener('click', function () { setToc(!tocPanel.classList.contains('open')); });
+      document.getElementById('tocClose').addEventListener('click', function () { setToc(false); });
+      tocOverlay.addEventListener('click', function () { setToc(false); });
+      tocPanel.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) { setToc(false); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && tocPanel.classList.contains('open')) { setToc(false); }
+      });
+      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      paintLang();
+    })();
+  </script>
+</BaseLayout>
