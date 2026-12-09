@@ -282,8 +282,11 @@ footer .crafted{letter-spacing:.04em}
    sizing + default button padding differing per button). */
 .search-toggle,.lang-cycle,.theme-toggle{padding:0}
 /* Language toggling: paired [data-en]/[data-vi] spans, one visible at a time. */
-body[data-lang="vi"] [data-en]{display:none}
-body[data-lang="en"] [data-vi]{display:none}
+/* NOTE: scoped to <span> on purpose. The lesson rows (<a class="lesson">)
+   also carry data-en/data-vi attributes (search data), and the unscoped
+   [data-vi] selector hid the rows entirely in both languages. */
+body[data-lang="vi"] span[data-en]{display:none}
+body[data-lang="en"] span[data-vi]{display:none}
 /* ---------- Lesson pages ---------- */
 .lesson-head{padding:2.2rem 1rem 1.2rem;text-align:center}
 .lesson-head .eyebrow{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
