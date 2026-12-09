@@ -15,11 +15,12 @@
   /* Type standard taken from the Midori Beauty website (2026-12-09):
      system stacks only, no webfonts. The old Cardo / EB Garamond names
      were never loaded as webfonts, so the site fell back to Georgia — whose
-     Vietnamese diacritics render cramped. Avenir Next / Segoe UI / SF /
-     Roboto and Iowan Old Style / Palatino Linotype all ship with proper
-     Vietnamese glyphs on the reader's own device. */
+     Vietnamese diacritics render cramped. Iowan Old Style / Palatino
+     Linotype ship with proper Vietnamese glyphs on the reader's device.
+     2026-12-09, Anh's call: the body also reads in the serif stack, to
+     test whether it renders Vietnamese better than the sans body did. */
   --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --font-body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --font-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 }
 html[data-theme="dark"]{
   --paper:#171208;
@@ -256,7 +257,13 @@ footer .crafted{letter-spacing:.04em}
 
 /* ---------- small screens: one slim bar row, cross only ---------- */
 @media (max-width:40rem){
-  .stickybar-inner{padding:.3rem .8rem}
+  /* Mobile margins were stacking: body 1rem + wrap 1rem + lesson-body
+     1.1rem ≈ 50px of inset per side. Slim each layer so the text sits
+     about 24px from the edge instead. */
+  body{padding-inline:.5rem}
+  .wrap{padding-inline:.5rem}
+  .stickybar-inner{padding:.3rem .5rem}
+  .search-drawer{padding:0 .5rem .7rem}
   .brand-name{display:none}
   .controls{gap:.35rem}
   .topbar{gap:.5rem}
@@ -286,6 +293,10 @@ footer .crafted{letter-spacing:.04em}
 
 /* ---------- Astro migration: site-wide unification (Dec 2026) ---------- */
 *,*::before,*::after{box-sizing:border-box}
+/* The `hidden` attribute must win over author `display` rules: without
+   this, any element given display:flex (e.g. the search prev/next cluster)
+   stays visible even while hidden, showing dead controls. */
+[hidden]{display:none!important}
 /* One shared geometry for every round button in the top bar: same size, no
    UA padding leaking in (the old mobile unevenness came from content-box
    sizing + default button padding differing per button). */
@@ -310,7 +321,7 @@ body[data-lang="en"] span[data-vi]{display:none}
 .lesson-body .a-label{color:var(--accent)}
 .lesson-body ul{margin:.5rem 0 .5rem 1.2rem;line-height:1.7}
 .lesson-body li{margin:.45rem 0}
-.lesson-body blockquote{margin:.8rem 0 .8rem 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--accent);color:var(--muted);font-style:italic;line-height:1.7}
+.lesson-body blockquote{margin:.8rem 0 .8rem 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--accent);color:var(--muted);font-style:normal;font-size:1rem;line-height:1.7}
 .lesson-body hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
 .lesson-body mark.hit{background:#E8C96A;color:inherit;border-radius:2px;padding:0 .1em}
 html[data-theme="dark"] .lesson-body mark.hit{background:#8A6D1F}
@@ -391,4 +402,15 @@ html[data-theme="dark"] .lesson-body mark.hit.current{background:#C9A44C;color:#
 }
 @media (prefers-reduced-motion: reduce){
   .search-toggle,.lang-cycle,.theme-toggle,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button{transition:none}
+}
+
+/* ---------- Mobile text inset (round 4) ----------
+   This block must live AFTER the lesson rules above: at equal
+   specificity the later rule wins, so overrides placed in the earlier
+   "small screens" query were silently beaten by the desktop padding. */
+@media (max-width:40rem){
+  .lesson-head{padding:2.2rem .5rem 1.2rem}
+  .lesson-body{padding:0 .5rem 2rem}
+  .lesson-nav{padding:0 .5rem 2.5rem}
+  .lesson-nav-top{padding:0 .5rem 1.4rem}
 }

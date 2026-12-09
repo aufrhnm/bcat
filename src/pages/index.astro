@@ -194,9 +194,11 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
         currentLang = currentLang === 'en' ? 'vi' : 'en';
         paintLang();
       });
+      var searchTimer = null;
       searchInput.addEventListener('input', function () {
         currentQuery = searchInput.value;
-        runSearch();
+        if (searchTimer) { clearTimeout(searchTimer); }
+        searchTimer = setTimeout(runSearch, 150);
       });
       document.getElementById('searchClear').addEventListener('click', function () {
         searchInput.value = '';

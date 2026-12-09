@@ -237,7 +237,15 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
         searchStatus.textContent = count
           ? (currentLang === 'vi' ? count + ' kết quả cho “' + q.trim() + '” ' + where : count + (count === 1 ? ' result' : ' results') + ' for “' + q.trim() + '” ' + where)
           : (currentLang === 'vi' ? 'Không tìm thấy “' + q.trim() + '” ' + where : 'No results for “' + q.trim() + '” ' + where);
-        if (marks.length > 0) { goTo(0); } else { updateNav(); }
+        if (marks.length > 0) {
+          // Mark the first hit as current but do NOT scroll to it while
+          // the reader is still typing: on a phone, a programmatic scroll
+          // on every keystroke dismisses the virtual keyboard. Scrolling
+          // happens only on an explicit move (prev / next / Enter).
+          current = 0;
+          marks[0].classList.add('current');
+          updateNav();
+        } else { updateNav(); }
       }
       function paintLang() {
         body.setAttribute('data-lang', currentLang);
@@ -253,7 +261,11 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
         currentLang = currentLang === 'en' ? 'vi' : 'en';
         paintLang();
       });
-      searchInput.addEventListener('input', runSearch);
+      var searchTimer = null;
+      searchInput.addEventListener('input', function () {
+        if (searchTimer) { clearTimeout(searchTimer); }
+        searchTimer = setTimeout(runSearch, 150);
+      });
       document.getElementById('searchClear').addEventListener('click', function () {
         searchInput.value = '';
         runSearch();

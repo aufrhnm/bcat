@@ -80,7 +80,9 @@ const year = new Date().getFullYear();
       var root = document.documentElement;
       var saved = null;
       try { saved = localStorage.getItem('bcat-theme'); } catch (e) {}
-      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      // Light is the default: only an explicit saved choice turns the
+      // site dark. The system dark-mode preference no longer decides.
+      if (saved === 'dark') {
         root.setAttribute('data-theme', 'dark');
       }
       var themeBtn = document.getElementById('themeToggle');
