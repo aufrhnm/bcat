@@ -55,7 +55,14 @@ const year = new Date().getFullYear();
             <input type="search" id="searchInput" autocomplete="off" placeholder={searchPhEn} data-ph-en={searchPhEn} data-ph-vi={searchPhVi} />
             <button type="button" class="clear-btn" id="searchClear"><span data-en>{clearEn}</span><span data-vi>{clearVi}</span></button>
           </div>
-          <p class="search-status" id="searchStatus" aria-live="polite"></p>
+          <div class="search-meta">
+            <p class="search-status" id="searchStatus" aria-live="polite"></p>
+            <div class="search-nav" id="searchNav" hidden>
+              <button type="button" id="searchPrev" aria-label="Previous result — Kết quả trước">‹</button>
+              <span id="searchPos" aria-live="polite"></span>
+              <button type="button" id="searchNext" aria-label="Next result — Kết quả sau">›</button>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -85,25 +92,40 @@ const year = new Date().getFullYear();
       var searchToggle = document.getElementById('searchToggle');
       var drawer = document.getElementById('searchDrawer');
       var searchInput = document.getElementById('searchInput');
+      function syncSearchOpen() {
+        document.body.classList.toggle('search-open', !drawer.hidden);
+      }
       searchToggle.addEventListener('click', function () {
         var open = drawer.hidden;
         drawer.hidden = !open;
         searchToggle.setAttribute('aria-expanded', String(open));
         if (open) { searchInput.focus(); }
+        syncSearchOpen();
       });
       var bar = document.getElementById('stickyBar');
       var toTop = document.getElementById('toTop');
       var lastY = window.scrollY || 0;
-      function isSearching() {
-        return !drawer.hidden || (searchInput.value || '').trim().length > 0;
+      function isMobile() {
+        return window.matchMedia('(max-width: 48rem)').matches;
       }
       function onScroll() {
         var y = window.scrollY || 0;
-        if (isSearching()) { bar.classList.remove('is-hidden'); }
+        var hasQuery = (searchInput.value || '').trim().length > 0;
+        var drawerOpen = !drawer.hidden;
+        // On mobile, an empty open search drawer collapses by itself when
+        // the reader scrolls on, so it stops eating screen space. A real
+        // query never collapses: the bar stays put while searching.
+        if (isMobile() && drawerOpen && !hasQuery && y > lastY && y > 120) {
+          drawer.hidden = true;
+          searchToggle.setAttribute('aria-expanded', 'false');
+          drawerOpen = false;
+        }
+        if (hasQuery || drawerOpen) { bar.classList.remove('is-hidden'); }
         else if (y > lastY && y > 120) { bar.classList.add('is-hidden'); }
         else if (y < lastY) { bar.classList.remove('is-hidden'); }
         if (y <= 120) { bar.classList.remove('is-hidden'); }
         lastY = y;
+        syncSearchOpen();
         // Back to top: visible once the reader has scrolled down a little,
         // on every page — not only near the bottom (the old bug).
         toTop.classList.toggle('show', y > 400);

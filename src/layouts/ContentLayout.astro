@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import site from '../data/site.json';
 
 interface TocEntry { id: string; kind: string; num?: number; text: string; }
 interface DocData {
@@ -50,6 +51,7 @@ const searchLabelVi = doc.kind === 'lesson' ? 'Tìm trong bài này' : 'Tìm tro
 const searchInEn = doc.kind === 'lesson' ? 'in this lesson' : 'in this appendix';
 const searchInVi = doc.kind === 'lesson' ? 'trong bài này' : 'trong phụ lục này';
 const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
+const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind && doc.n === n;
 ---
 
 <BaseLayout
@@ -68,6 +70,11 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
     <h1><span data-en>{headEn}</span><span data-vi>{headVi}</span></h1>
   </div>
 
+  <nav class="lesson-nav lesson-nav-top" aria-label="Lesson navigation">
+    <a href={hrefFor(prevDoc)}>&larr; <span data-en>{labelEn(prevDoc)}</span><span data-vi>{labelVi(prevDoc)}</span></a>
+    <a href={hrefFor(nextDoc)}><span data-en>{labelEn(nextDoc)}</span><span data-vi>{labelVi(nextDoc)}</span> &rarr;</a>
+  </nav>
+
   <div class="lesson-body lang-en" set:html={doc.enHtml} />
   <div class="lesson-body lang-vi" set:html={doc.viHtml} />
 
@@ -76,13 +83,14 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
     <a href={hrefFor(nextDoc)}><span data-en>{labelEn(nextDoc)}</span><span data-vi>{labelVi(nextDoc)}</span> &rarr;</a>
   </nav>
 
-  {hasToc && (
-    <>
-      <button class="toc-btn" id="tocBtn" type="button" aria-label="Table of contents — Mục lục" aria-expanded="false" aria-controls="tocPanel"><span aria-hidden="true">☰</span><span data-en>Contents</span><span data-vi>Mục lục</span></button>
-      <div class="toc-overlay" id="tocOverlay"></div>
-      <aside class="toc-panel" id="tocPanel" aria-label="Table of contents — Mục lục">
-        <button class="toc-close" id="tocClose" type="button" aria-label="Close — Đóng">✕</button>
-        <h2><span data-en>Contents</span><span data-vi>Mục lục</span></h2>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu — Mục lục" aria-expanded="false" aria-controls="menuPanel"><span aria-hidden="true">☰</span></button>
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="menu-panel" id="menuPanel" aria-label="Menu — Mục lục">
+    <button class="menu-close" id="menuClose" type="button" aria-label="Close — Đóng">✕</button>
+    <h2><span data-en>Contents</span><span data-vi>Mục lục</span></h2>
+    {hasToc && (
+      <>
+        <h3 class="menu-section"><span data-en>This lesson</span><span data-vi>Bài này</span></h3>
         <ul class="toc-list lang-en">
           {doc.toc.en.map((t) => (
             <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">Q. {t.num}</span> : ''}{t.text}</a></li>
@@ -93,9 +101,46 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
             <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">H. {t.num}</span> : ''}{t.text}</a></li>
           ))}
         </ul>
-      </aside>
-    </>
-  )}
+      </>
+    )}
+    <h3 class="menu-section"><span data-en>All lessons</span><span data-vi>Tất cả các bài</span></h3>
+    <ul class="menu-index lang-en">
+      {site.parts.map((p) => (
+        <>
+          <li class="menu-group">{p.en}</li>
+          {site.lessons.filter((L) => L[0] >= p.from && L[0] <= p.to).map((L) => (
+            <li><a href={hrefFor({ kind: 'lesson', n: L[0] })} class={isCurrent('lesson', L[0]) ? 'current' : ''} aria-current={isCurrent('lesson', L[0]) ? 'true' : undefined}><span class="menu-num">{L[0]}</span>{L[1]}</a></li>
+          ))}
+        </>
+      ))}
+      <li class="menu-group">{site.str.en.further}</li>
+      {site.lessons.filter((L) => L[0] >= 38).map((L) => (
+        <li><a href={hrefFor({ kind: 'lesson', n: L[0] })} class={isCurrent('lesson', L[0]) ? 'current' : ''} aria-current={isCurrent('lesson', L[0]) ? 'true' : undefined}><span class="menu-num">{L[0]}</span>{L[1]}</a></li>
+      ))}
+      <li class="menu-group">{site.str.en.appendices}</li>
+      {site.appendices.map((A, i) => (
+        <li><a href={hrefFor({ kind: 'appendix', n: i + 1 })} class={isCurrent('appendix', i + 1) ? 'current' : ''} aria-current={isCurrent('appendix', i + 1) ? 'true' : undefined}><span class="menu-num">A{i + 1}</span>{A[0]}</a></li>
+      ))}
+    </ul>
+    <ul class="menu-index lang-vi">
+      {site.parts.map((p) => (
+        <>
+          <li class="menu-group">{p.vi}</li>
+          {site.lessons.filter((L) => L[0] >= p.from && L[0] <= p.to).map((L) => (
+            <li><a href={hrefFor({ kind: 'lesson', n: L[0] })} class={isCurrent('lesson', L[0]) ? 'current' : ''} aria-current={isCurrent('lesson', L[0]) ? 'true' : undefined}><span class="menu-num">{L[0]}</span>{L[2]}</a></li>
+          ))}
+        </>
+      ))}
+      <li class="menu-group">{site.str.vi.further}</li>
+      {site.lessons.filter((L) => L[0] >= 38).map((L) => (
+        <li><a href={hrefFor({ kind: 'lesson', n: L[0] })} class={isCurrent('lesson', L[0]) ? 'current' : ''} aria-current={isCurrent('lesson', L[0]) ? 'true' : undefined}><span class="menu-num">{L[0]}</span>{L[2]}</a></li>
+      ))}
+      <li class="menu-group">{site.str.vi.appendices}</li>
+      {site.appendices.map((A, i) => (
+        <li><a href={hrefFor({ kind: 'appendix', n: i + 1 })} class={isCurrent('appendix', i + 1) ? 'current' : ''} aria-current={isCurrent('appendix', i + 1) ? 'true' : undefined}><span class="menu-num">A{i + 1}</span>{A[1]}</a></li>
+      ))}
+    </ul>
+  </aside>
 
   <span id="searchInText" hidden data-in-en={searchInEn} data-in-vi={searchInVi}></span>
 
@@ -110,12 +155,16 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
       var searchStatus = document.getElementById('searchStatus');
       var drawer = document.getElementById('searchDrawer');
       var searchToggle = document.getElementById('searchToggle');
+      var searchNav = document.getElementById('searchNav');
+      var searchPos = document.getElementById('searchPos');
       var searchIn = document.getElementById('searchInText');
       var bodies = {
         en: document.querySelector('.lesson-body.lang-en'),
         vi: document.querySelector('.lesson-body.lang-vi'),
       };
       var originals = { en: bodies.en.innerHTML, vi: bodies.vi.innerHTML };
+      var marks = [];
+      var current = -1;
 
       function norm(s) {
         return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
@@ -154,17 +203,41 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
         });
         return count;
       }
+      function closeDrawer() {
+        drawer.hidden = true;
+        searchToggle.setAttribute('aria-expanded', 'false');
+        body.classList.remove('search-open');
+      }
+      function updateNav() {
+        if (marks.length > 0) {
+          searchNav.hidden = false;
+          searchPos.textContent = (current + 1) + ' / ' + marks.length;
+        } else {
+          searchNav.hidden = true;
+          searchPos.textContent = '';
+        }
+      }
+      function goTo(i) {
+        if (marks.length === 0) { return; }
+        if (current >= 0 && marks[current]) { marks[current].classList.remove('current'); }
+        current = ((i % marks.length) + marks.length) % marks.length;
+        marks[current].classList.add('current');
+        if (marks[current].scrollIntoView) { marks[current].scrollIntoView({ block: 'center' }); }
+        updateNav();
+      }
       function runSearch() {
         var q = searchInput.value, lang = currentLang, el = bodies[lang];
         el.innerHTML = originals[lang];
-        if (!q.trim()) { searchStatus.textContent = ''; return; }
+        marks = [];
+        current = -1;
+        if (!q.trim()) { searchStatus.textContent = ''; updateNav(); return; }
         var count = highlightIn(el, q);
+        marks = Array.prototype.slice.call(el.querySelectorAll('mark.hit'));
         var where = currentLang === 'vi' ? searchIn.getAttribute('data-in-vi') : searchIn.getAttribute('data-in-en');
         searchStatus.textContent = count
           ? (currentLang === 'vi' ? count + ' kết quả cho “' + q.trim() + '” ' + where : count + (count === 1 ? ' result' : ' results') + ' for “' + q.trim() + '” ' + where)
           : (currentLang === 'vi' ? 'Không tìm thấy “' + q.trim() + '” ' + where : 'No results for “' + q.trim() + '” ' + where);
-        var first = el.querySelector('mark.hit');
-        if (first && first.scrollIntoView) { first.scrollIntoView({ block: 'center' }); }
+        if (marks.length > 0) { goTo(0); } else { updateNav(); }
       }
       function paintLang() {
         body.setAttribute('data-lang', currentLang);
@@ -186,43 +259,40 @@ const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
         runSearch();
         searchInput.focus();
       });
+      document.getElementById('searchPrev').addEventListener('click', function () { goTo(current - 1); });
+      document.getElementById('searchNext').addEventListener('click', function () { goTo(current + 1); });
       searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          drawer.hidden = true;
-          searchToggle.setAttribute('aria-expanded', 'false');
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.shiftKey) { goTo(current - 1); } else { goTo(current + 1); }
+        } else if (e.key === 'Escape') {
+          closeDrawer();
           searchToggle.focus();
         }
       });
-      // ---------- table of contents drawer ----------
-      var tocBtn = document.getElementById('tocBtn');
-      var tocPanel = document.getElementById('tocPanel');
-      var tocOverlay = document.getElementById('tocOverlay');
-      function setToc(open) {
-        if (!tocPanel) { return; }
-        tocPanel.classList.toggle('open', open);
-        tocOverlay.classList.toggle('open', open);
-        tocBtn.setAttribute('aria-expanded', String(open));
+      // ---------- slide-in menu: this lesson + full index ----------
+      var menuBtn = document.getElementById('menuBtn');
+      var menuPanel = document.getElementById('menuPanel');
+      var menuOverlay = document.getElementById('menuOverlay');
+      function setMenu(open) {
+        menuPanel.classList.toggle('open', open);
+        menuOverlay.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
       }
-      function closeDrawer() {
-        drawer.hidden = true;
-        searchToggle.setAttribute('aria-expanded', 'false');
-      }
-      if (tocBtn) {
-        tocBtn.addEventListener('click', function () { setToc(!tocPanel.classList.contains('open')); });
-        document.getElementById('tocClose').addEventListener('click', function () { setToc(false); });
-        tocOverlay.addEventListener('click', function () { setToc(false); });
-        tocPanel.addEventListener('click', function (e) {
-          if (e.target && e.target.closest && e.target.closest('a')) {
-            // Close the search drawer first so the sticky bar is only 50px
-            // tall when the page jumps: the heading then clears the bar.
-            closeDrawer();
-            setToc(false);
-          }
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && tocPanel.classList.contains('open')) { setToc(false); }
-        });
-      }
+      menuBtn.addEventListener('click', function () { setMenu(!menuPanel.classList.contains('open')); });
+      document.getElementById('menuClose').addEventListener('click', function () { setMenu(false); });
+      menuOverlay.addEventListener('click', function () { setMenu(false); });
+      menuPanel.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) {
+          // Close the search drawer first so the sticky bar is only 50px
+          // tall when the page jumps: the heading then clears the bar.
+          closeDrawer();
+          setMenu(false);
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuPanel.classList.contains('open')) { setMenu(false); }
+      });
       currentLang = savedLang === 'vi' ? 'vi' : 'en';
       paintLang();
     })();
