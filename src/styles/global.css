@@ -101,8 +101,10 @@ html[data-theme="dark"] .stickybar{box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .lang-cycle:hover{border-color:var(--accent)}
 .lang-cycle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lang-cycle svg{width:1.15rem;height:.8rem;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(46,36,24,.18)}
-.lang-cycle[data-lang="en"] .flag-vi{display:none}
-.lang-cycle[data-lang="vi"] .flag-en{display:none}
+/* The flag shows the language you switch TO, not the one you are in:
+   on the English page the Vietnamese flag is offered, and vice versa. */
+.lang-cycle[data-lang="en"] .flag-en{display:none}
+.lang-cycle[data-lang="vi"] .flag-vi{display:none}
 .brand{
   display:flex;align-items:center;gap:.55rem;
   font-family:var(--font-display);font-weight:700;font-size:1.02rem;
@@ -163,7 +165,8 @@ html[data-theme="dark"] .theme-toggle .moon{display:inline}
 
 /* ---------- masthead ---------- */
 .masthead{text-align:center;padding:clamp(1.6rem,5vw,2.8rem) 0 0}
-.masthead .logo-mark{width:5.5rem;height:5.5rem;margin-inline:auto;border-radius:999px;background:#FAF5EA;border:1px solid var(--line);object-fit:contain;padding:.45rem;display:block}
+.masthead .logo-mark{width:5.5rem;height:5.5rem;margin-inline:auto;border-radius:999px;background:#FAF5EA;border:1px solid var(--line-soft);object-fit:contain;padding:.45rem;display:block;box-shadow:0 0 32px rgba(201,164,76,.38),0 6px 22px rgba(46,36,24,.22)}
+html[data-theme="dark"] .masthead .logo-mark{box-shadow:0 0 36px rgba(201,164,76,.5),0 6px 22px rgba(0,0,0,.55)}
 .masthead h1{
   font-family:var(--font-display);font-weight:700;font-style:normal;
   font-size:clamp(2rem,6.5vw,3.5rem);line-height:1.12;
