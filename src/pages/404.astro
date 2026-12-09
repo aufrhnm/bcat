@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found — Baltimore Catechism No. 3"
+  description="The page you were looking for does not exist on this site."
+  homeHref="./"
+  searchLabelEn="Search"
+  searchLabelVi="Tìm kiếm"
+  searchPhEn="Search all 39 lessons and 4 appendices…"
+  searchPhVi="Tìm trong 39 bài và 4 phụ lục…"
+  clearEn="Clear"
+  clearVi="Xóa"
+>
+  <div class="lesson-head">
+    <p class="eyebrow"><span data-en>Page not found</span><span data-vi>Không tìm thấy trang</span></p>
+    <h1><span data-en>404 — This page does not exist.</span><span data-vi>404 — Trang này không tồn tại.</span></h1>
+  </div>
+  <div class="lesson-body lang-en">
+    <p>The page you were looking for may have moved, or the address was typed incorrectly. You can return to the contents and find the lesson or appendix you need.</p>
+    <p><a href="./">← Contents — Baltimore Catechism No. 3</a></p>
+  </div>
+  <div class="lesson-body lang-vi">
+    <p>Trang Anh đang tìm có thể đã được chuyển đi, hoặc địa chỉ gõ chưa đúng. Anh có thể trở về mục lục để tìm bài học hoặc phụ lục cần đọc.</p>
+    <p><a href="./">← Mục lục — Giáo lý Baltimore Số 3</a></p>
+  </div>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var flagBtn = document.getElementById('langCycle');
+      var currentLang = 'en';
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('bcat-lang'); } catch (e) {}
+      var searchInput = document.getElementById('searchInput');
+      var searchStatus = document.getElementById('searchStatus');
+      var drawer = document.getElementById('searchDrawer');
+      var searchToggle = document.getElementById('searchToggle');
+      function paintLang() {
+        body.setAttribute('data-lang', currentLang);
+        document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
+        flagBtn.setAttribute('data-lang', currentLang);
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
+        searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
+        try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
+      }
+      flagBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'en' ? 'vi' : 'en';
+        paintLang();
+      });
+      searchInput.addEventListener('input', function () {
+        searchStatus.textContent = currentLang === 'vi' ? 'Trang này không có nội dung để tìm — hãy dùng ô tìm kiếm ở trang chính.' : 'This page has no content to search — use the search box on the home page.';
+      });
+      document.getElementById('searchClear').addEventListener('click', function () {
+        searchInput.value = '';
+        searchStatus.textContent = '';
+        searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          drawer.hidden = true;
+          searchToggle.setAttribute('aria-expanded', 'false');
+          searchToggle.focus();
+        }
+      });
+      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      paintLang();
+    })();
+  </script>
+</BaseLayout>

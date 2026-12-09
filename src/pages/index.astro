@@ -8,7 +8,8 @@ const str = site.str;
 const lessons = site.lessons as [number, string, string][];
 const parts = site.parts as { from: number; to: number; en: string; vi: string }[];
 const appendices = site.appendices as [string, string][];
-const lessonHref = (n: number) => (n === 1 ? 'lessons/lesson-01.html' : '#');
+const pad = (n: number) => String(n).padStart(2, '0');
+const lessonHref = (n: number) => `lessons/lesson-${pad(n)}.html`;
 const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
 ---
 
@@ -75,7 +76,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
             <span class="part-range"><span data-en>{str.en.lessonsWord} {p.from}–{p.to}</span><span data-vi>{str.vi.lessonsWord} {p.from}–{p.to}</span></span>
           </div>
           {lessons.filter((L) => L[0] >= p.from && L[0] <= p.to).map((L) => (
-            <a class="lesson" href={lessonHref(L[0])} data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={p.en} data-part-vi={p.vi} data-dead={L[0] === 1 ? undefined : true}>
+            <a class="lesson" href={lessonHref(L[0])} data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={p.en} data-part-vi={p.vi} data-dead={undefined}>
               <span class="lesson-num">{L[0]}</span>
               <span class="lesson-title"><span data-en>{L[1]}</span><span data-vi>{L[2]}</span></span>
               <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
@@ -89,7 +90,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
           <span class="part-range"><span data-en>{str.en.lessonsWord} 38–39</span><span data-vi>{str.vi.lessonsWord} 38–39</span></span>
         </div>
         {lessons.filter((L) => L[0] === 38 || L[0] === 39).map((L) => (
-          <a class="lesson" href="#" data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={str.en.further} data-part-vi={str.vi.further} data-dead="true">
+          <a class="lesson" href={lessonHref(L[0])} data-n={String(L[0])} data-en={L[1]} data-vi={L[2]} data-part-en={str.en.further} data-part-vi={str.vi.further}>
             <span class="lesson-num">{L[0]}</span>
             <span class="lesson-title"><span data-en>{L[1]}</span><span data-vi>{L[2]}</span></span>
             <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
@@ -102,7 +103,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
           <span class="part-range">1–4</span>
         </div>
         {appendices.map((A, i) => (
-          <a class="lesson" href="#" data-n={'A' + (i + 1)} data-en={A[0]} data-vi={A[1]} data-part-en={str.en.appendices} data-part-vi={str.vi.appendices} data-dead="true">
+          <a class="lesson" href={`appendices/appendix-${i + 1}.html`} data-n={'A' + (i + 1)} data-en={A[0]} data-vi={A[1]} data-part-en={str.en.appendices} data-part-vi={str.vi.appendices}>
             <span class="appendix-num">{i + 1}</span>
             <span class="lesson-title"><span data-en>{A[0]}</span><span data-vi>{A[1]}</span></span>
             <span class="match-tag" hidden><span data-en>{str.en.inContents}</span><span data-vi>{str.vi.inContents}</span></span>
@@ -170,7 +171,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
         });
         if (q && found === 0) {
           noResults.hidden = false;
-          searchStatus.textContent = currentLang === 'vi' ? 'Không có bài học hay phụ lục nào khớp với tìm kiếm.' : 'No lesson or appendix matches your search.';
+          searchStatus.textContent = '';
         } else {
           noResults.hidden = true;
           searchStatus.textContent = q

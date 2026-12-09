@@ -322,3 +322,17 @@ body[data-lang="en"] .lang-vi{display:none}
 .toc-list a:hover{background:var(--paper-2)}
 .toc-list a.toc-section{font-weight:700;border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem}
 .toc-list a .toc-num{color:var(--accent);margin-right:.35rem}
+
+/* ---------- QA fixes, 2026-12-09 (browser test round) ---------- */
+/* Search glyph was tiny next to the flag and moon/sun: give it a real size. */
+.search-toggle span{font-size:1.35rem;line-height:1}
+/* Keep the input and Clear on one line on narrow screens. */
+.search-row{flex-wrap:nowrap}
+/* Facts strip: neat 2x2 on narrow screens instead of 3+1 wrapping. */
+@media (max-width:40rem){
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem}
+}
+/* TOC drawer: sub-items (h4, e.g. Study Helps A/B) sit indented under their section. */
+.toc-list a.toc-sub{padding-left:1.7rem;font-size:.88rem;color:var(--muted)}
+/* TOC side button: explicit width so it can never be cut at the right edge. */
+.toc-btn{width:2.75rem;justify-content:center}

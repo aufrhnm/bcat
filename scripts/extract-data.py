@@ -27,7 +27,11 @@ def parse_lessons(path, pat):
     parts = re.split(pat, txt)
     res = {}
     for i in range(1, len(parts)-1, 2):
-        res[int(parts[i])] = parts[i+1]
+        # Drop the remainder of the header line (title + backtick gloss).
+        body = parts[i+1]
+        if '\n' in body:
+            body = body.split('\n', 1)[1]
+        res[int(parts[i])] = body
     return res
 
 VI_FILES = {

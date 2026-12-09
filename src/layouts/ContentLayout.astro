@@ -1,0 +1,230 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface TocEntry { id: string; kind: string; num?: number; text: string; }
+interface DocData {
+  kind: 'lesson' | 'appendix';
+  key: string;
+  n: number;
+  enTitle: string;
+  viTitle: string;
+  eyebrowEn: string;
+  eyebrowVi: string;
+  qCount: number;
+  enHtml: string;
+  viHtml: string;
+  toc: { en: TocEntry[]; vi: TocEntry[] };
+}
+
+interface Props { doc: DocData; }
+const { doc } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// One reading sequence: lessons 1..39, then appendices 1..4.
+const sequence = [
+  ...Array.from({ length: 39 }, (_, i) => ({ kind: 'lesson' as const, n: i + 1 })),
+  ...Array.from({ length: 4 }, (_, i) => ({ kind: 'appendix' as const, n: i + 1 })),
+];
+const idx = sequence.findIndex((d) => d.kind === doc.kind && d.n === doc.n);
+const prevDoc = idx > 0 ? sequence[idx - 1] : null;
+const nextDoc = idx >= 0 && idx < sequence.length - 1 ? sequence[idx + 1] : null;
+const hereIsLesson = doc.kind === 'lesson';
+function hrefFor(d: { kind: 'lesson' | 'appendix'; n: number } | null): string {
+  if (!d) { return '../index.html'; }
+  if (d.kind === 'lesson') { return hereIsLesson ? `lesson-${pad(d.n)}.html` : `../lessons/lesson-${pad(d.n)}.html`; }
+  return hereIsLesson ? `../appendices/appendix-${d.n}.html` : `appendix-${d.n}.html`;
+}
+function labelEn(d: { kind: 'lesson' | 'appendix'; n: number } | null): string {
+  if (!d) { return 'Contents'; }
+  return d.kind === 'lesson' ? `Lesson ${d.n}` : `Appendix ${d.n}`;
+}
+function labelVi(d: { kind: 'lesson' | 'appendix'; n: number } | null): string {
+  if (!d) { return 'Mục lục'; }
+  return d.kind === 'lesson' ? `Bài ${d.n}` : `Phụ lục ${d.n}`;
+}
+const headEn = doc.kind === 'lesson' ? `Lesson ${doc.n}: ${doc.enTitle}` : `Appendix ${doc.n}: ${doc.enTitle}`;
+const headVi = doc.kind === 'lesson' ? `Bài ${doc.n}: ${doc.viTitle}` : `Phụ lục ${doc.n}: ${doc.viTitle}`;
+const titleTag = `${headEn} — Baltimore Catechism No. 3`;
+const searchLabelEn = doc.kind === 'lesson' ? 'Search this lesson' : 'Search this appendix';
+const searchLabelVi = doc.kind === 'lesson' ? 'Tìm trong bài này' : 'Tìm trong phụ lục này';
+const searchInEn = doc.kind === 'lesson' ? 'in this lesson' : 'in this appendix';
+const searchInVi = doc.kind === 'lesson' ? 'trong bài này' : 'trong phụ lục này';
+const hasToc = doc.toc.en.length > 0 || doc.toc.vi.length > 0;
+---
+
+<BaseLayout
+  title={titleTag}
+  description={`${headEn} of the Baltimore Catechism No. 3. Bilingual English and Vietnamese.`}
+  homeHref="../"
+  searchLabelEn={searchLabelEn}
+  searchLabelVi={searchLabelVi}
+  searchPhEn={doc.kind === 'lesson' ? 'Search the lesson text…' : 'Search the appendix text…'}
+  searchPhVi={doc.kind === 'lesson' ? 'Tìm trong bài…' : 'Tìm trong phụ lục…'}
+  clearEn="Clear"
+  clearVi="Xóa"
+>
+  <div class="lesson-head">
+    <p class="eyebrow"><span data-en>{doc.eyebrowEn}</span><span data-vi>{doc.eyebrowVi}</span></p>
+    <h1><span data-en>{headEn}</span><span data-vi>{headVi}</span></h1>
+  </div>
+
+  <div class="lesson-body lang-en" set:html={doc.enHtml} />
+  <div class="lesson-body lang-vi" set:html={doc.viHtml} />
+
+  <nav class="lesson-nav" aria-label="Lesson navigation">
+    <a href={hrefFor(prevDoc)}>&larr; <span data-en>{labelEn(prevDoc)}</span><span data-vi>{labelVi(prevDoc)}</span></a>
+    <a href={hrefFor(nextDoc)}><span data-en>{labelEn(nextDoc)}</span><span data-vi>{labelVi(nextDoc)}</span> &rarr;</a>
+  </nav>
+
+  {hasToc && (
+    <>
+      <button class="toc-btn" id="tocBtn" type="button" aria-label="Table of contents — Mục lục" aria-expanded="false" aria-controls="tocPanel"><span aria-hidden="true">☰</span><span data-en>Contents</span><span data-vi>Mục lục</span></button>
+      <div class="toc-overlay" id="tocOverlay"></div>
+      <aside class="toc-panel" id="tocPanel" aria-label="Table of contents — Mục lục">
+        <button class="toc-close" id="tocClose" type="button" aria-label="Close — Đóng">✕</button>
+        <h2><span data-en>Contents</span><span data-vi>Mục lục</span></h2>
+        <ul class="toc-list lang-en">
+          {doc.toc.en.map((t) => (
+            <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">Q. {t.num}</span> : ''}{t.text}</a></li>
+          ))}
+        </ul>
+        <ul class="toc-list lang-vi">
+          {doc.toc.vi.map((t) => (
+            <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">H. {t.num}</span> : ''}{t.text}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </>
+  )}
+
+  <span id="searchInText" hidden data-in-en={searchInEn} data-in-vi={searchInVi}></span>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var flagBtn = document.getElementById('langCycle');
+      var currentLang = 'en';
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('bcat-lang'); } catch (e) {}
+      var searchInput = document.getElementById('searchInput');
+      var searchStatus = document.getElementById('searchStatus');
+      var drawer = document.getElementById('searchDrawer');
+      var searchToggle = document.getElementById('searchToggle');
+      var searchIn = document.getElementById('searchInText');
+      var bodies = {
+        en: document.querySelector('.lesson-body.lang-en'),
+        vi: document.querySelector('.lesson-body.lang-vi'),
+      };
+      var originals = { en: bodies.en.innerHTML, vi: bodies.vi.innerHTML };
+
+      function norm(s) {
+        return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+      }
+      function normMap(text) {
+        var n = '', map = [];
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i], nc = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+          for (var j = 0; j < nc.length; j++) { n += nc[j]; map.push(i); }
+        }
+        map.push(text.length);
+        return { n: n, map: map };
+      }
+      function highlightIn(root, query) {
+        var q = norm(query.trim().replace(/\s+/g, ' '));
+        if (!q) { return 0; }
+        var count = 0, walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+        while (walker.nextNode()) { nodes.push(walker.currentNode); }
+        nodes.forEach(function (node) {
+          var text = node.nodeValue, m = normMap(text), idx = 0, found = [];
+          while (true) {
+            var k = m.n.indexOf(q, idx);
+            if (k < 0) { break; }
+            found.push([m.map[k], m.map[k + q.length]]);
+            idx = k + Math.max(1, q.length);
+          }
+          for (var f = found.length - 1; f >= 0; f--) {
+            var a = found[f][0], b = found[f][1];
+            var after = node.splitText(b), mid = node.splitText(a);
+            var mark = document.createElement('mark'); mark.className = 'hit';
+            mark.appendChild(mid);
+            after.parentNode.insertBefore(mark, after);
+            node = after.previousSibling.previousSibling;
+            count++;
+          }
+        });
+        return count;
+      }
+      function runSearch() {
+        var q = searchInput.value, lang = currentLang, el = bodies[lang];
+        el.innerHTML = originals[lang];
+        if (!q.trim()) { searchStatus.textContent = ''; return; }
+        var count = highlightIn(el, q);
+        var where = currentLang === 'vi' ? searchIn.getAttribute('data-in-vi') : searchIn.getAttribute('data-in-en');
+        searchStatus.textContent = count
+          ? (currentLang === 'vi' ? count + ' kết quả cho “' + q.trim() + '” ' + where : count + (count === 1 ? ' result' : ' results') + ' for “' + q.trim() + '” ' + where)
+          : (currentLang === 'vi' ? 'Không tìm thấy “' + q.trim() + '” ' + where : 'No results for “' + q.trim() + '” ' + where);
+        var first = el.querySelector('mark.hit');
+        if (first && first.scrollIntoView) { first.scrollIntoView({ block: 'center' }); }
+      }
+      function paintLang() {
+        body.setAttribute('data-lang', currentLang);
+        document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
+        flagBtn.setAttribute('data-lang', currentLang);
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
+        searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
+        try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
+        runSearch();
+      }
+      flagBtn.addEventListener('click', function () {
+        currentLang = currentLang === 'en' ? 'vi' : 'en';
+        paintLang();
+      });
+      searchInput.addEventListener('input', runSearch);
+      document.getElementById('searchClear').addEventListener('click', function () {
+        searchInput.value = '';
+        runSearch();
+        searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          drawer.hidden = true;
+          searchToggle.setAttribute('aria-expanded', 'false');
+          searchToggle.focus();
+        }
+      });
+      // ---------- table of contents drawer ----------
+      var tocBtn = document.getElementById('tocBtn');
+      var tocPanel = document.getElementById('tocPanel');
+      var tocOverlay = document.getElementById('tocOverlay');
+      function setToc(open) {
+        if (!tocPanel) { return; }
+        tocPanel.classList.toggle('open', open);
+        tocOverlay.classList.toggle('open', open);
+        tocBtn.setAttribute('aria-expanded', String(open));
+      }
+      function closeDrawer() {
+        drawer.hidden = true;
+        searchToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (tocBtn) {
+        tocBtn.addEventListener('click', function () { setToc(!tocPanel.classList.contains('open')); });
+        document.getElementById('tocClose').addEventListener('click', function () { setToc(false); });
+        tocOverlay.addEventListener('click', function () { setToc(false); });
+        tocPanel.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('a')) {
+            // Close the search drawer first so the sticky bar is only 50px
+            // tall when the page jumps: the heading then clears the bar.
+            closeDrawer();
+            setToc(false);
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && tocPanel.classList.contains('open')) { setToc(false); }
+        });
+      }
+      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      paintLang();
+    })();
+  </script>
+</BaseLayout>
