@@ -495,7 +495,7 @@ footer .crafted{letter-spacing:.04em}
 
   function lessonRow(n,en,vi,lang,kind){
     var a=document.createElement('a');
-    a.className='lesson';a.href='#';
+    a.className='lesson';a.href=(n===1?'lessons/lesson-01.html':'#');
     a.addEventListener('click',function(e){e.preventDefault();});
     var num=document.createElement('span');num.className='lesson-num';num.textContent=n;
     var t=document.createElement('span');t.className='lesson-title';t.textContent=(lang==='vi'?vi:en);
