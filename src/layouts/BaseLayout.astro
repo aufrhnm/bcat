@@ -43,6 +43,8 @@ const year = new Date().getFullYear();
             <svg class="flag-vi" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#DA251D"/><path d="M10 3.6l1.05 3.23h3.4l-2.75 2 1.05 3.23L10 10.07l-2.75 1.99 1.05-3.23-2.75-2h3.4z" fill="#FFDE00"/></svg>
             <span class="sr-only">Language</span>
           </button>
+          <button class="text-size-btn" id="textDec" type="button" aria-label="Decrease text size — Giảm cỡ chữ">A−</button>
+          <button class="text-size-btn" id="textInc" type="button" aria-label="Increase text size — Tăng cỡ chữ">A+</button>
           <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark — Chuyển sáng / tối">
             <span class="sun" aria-hidden="true">☾</span><span class="moon" aria-hidden="true">☀</span>
           </button>
@@ -91,6 +93,32 @@ const year = new Date().getFullYear();
         root.setAttribute('data-theme', dark ? 'light' : 'dark');
         try { localStorage.setItem('bcat-theme', dark ? 'light' : 'dark'); } catch (e) {}
       });
+      // Text size (A− / A+): 0.9–1.3 in 0.1 steps, saved per reader. The
+      // scale lives in --read-scale on :root; the reading containers apply
+      // it through `zoom`, so the bar and the layout never move.
+      var TEXT_MIN = 0.9, TEXT_MAX = 1.3, TEXT_STEP = 0.1;
+      var textScale = 1;
+      try {
+        var savedScale = parseFloat(localStorage.getItem('bcat-textsize'));
+        if (savedScale >= TEXT_MIN && savedScale <= TEXT_MAX) { textScale = savedScale; }
+      } catch (e) {}
+      var textDecBtn = document.getElementById('textDec');
+      var textIncBtn = document.getElementById('textInc');
+      function applyTextScale() {
+        root.style.setProperty('--read-scale', textScale);
+        textDecBtn.disabled = textScale <= TEXT_MIN;
+        textIncBtn.disabled = textScale >= TEXT_MAX;
+        try { localStorage.setItem('bcat-textsize', String(textScale)); } catch (e) {}
+      }
+      textDecBtn.addEventListener('click', function () {
+        textScale = Math.max(TEXT_MIN, Math.round((textScale - TEXT_STEP) * 10) / 10);
+        applyTextScale();
+      });
+      textIncBtn.addEventListener('click', function () {
+        textScale = Math.min(TEXT_MAX, Math.round((textScale + TEXT_STEP) * 10) / 10);
+        applyTextScale();
+      });
+      applyTextScale();
       var searchToggle = document.getElementById('searchToggle');
       var drawer = document.getElementById('searchDrawer');
       var searchInput = document.getElementById('searchInput');
@@ -101,7 +129,10 @@ const year = new Date().getFullYear();
         var open = drawer.hidden;
         drawer.hidden = !open;
         searchToggle.setAttribute('aria-expanded', String(open));
-        if (open) { searchInput.focus(); }
+        // No forced keyboard: focus the field only on devices with a fine
+        // pointer (a mouse). On touch screens the drawer opens and the
+        // keyboard appears only when the reader taps the field itself.
+        if (open && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { searchInput.focus(); }
         syncSearchOpen();
       });
       var bar = document.getElementById('stickyBar');

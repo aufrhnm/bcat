@@ -269,7 +269,9 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
       document.getElementById('searchClear').addEventListener('click', function () {
         searchInput.value = '';
         runSearch();
-        searchInput.focus();
+        // Same no-forced-keyboard rule as opening the drawer: refocus only
+        // where a mouse is present.
+        if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { searchInput.focus(); }
       });
       document.getElementById('searchPrev').addEventListener('click', function () { goTo(current - 1); });
       document.getElementById('searchNext').addEventListener('click', function () { goTo(current + 1); });

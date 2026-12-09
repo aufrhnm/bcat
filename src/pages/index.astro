@@ -204,7 +204,9 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
         searchInput.value = '';
         currentQuery = '';
         runSearch();
-        searchInput.focus();
+        // Same no-forced-keyboard rule as opening the drawer: refocus only
+        // where a mouse is present.
+        if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { searchInput.focus(); }
       });
       searchInput.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
