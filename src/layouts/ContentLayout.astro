@@ -228,6 +228,13 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
       function runSearch() {
         var q = searchInput.value, lang = currentLang, el = bodies[lang];
         el.innerHTML = originals[lang];
+        // The reset rebuilds the body, so re-mark its blocks for the
+        // scroll fade; with a query active, reveal everything at once
+        // so no match can sit inside a not-yet-faded block.
+        if (window.__bcatRevealInit) { window.__bcatRevealInit(); }
+        if (q.trim()) {
+          Array.prototype.slice.call(document.querySelectorAll('.scroll-reveal')).forEach(function (node) { node.classList.add('is-visible'); });
+        }
         marks = [];
         current = -1;
         if (!q.trim()) { searchStatus.textContent = ''; updateNav(); return; }

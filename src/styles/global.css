@@ -7,7 +7,10 @@
   --paper-2:#F4ECDA;
   --ink:#2E2418;
   --muted:#6E5F49;
-  --accent:#8A6D1F;
+  /* Gold darkened from #8A6D1F (Dec 2026): the old gold on paper-2 was
+     4.16:1, below the 4.5:1 floor for body text (lesson titles on hover).
+     #80641C reads 5.14:1 on paper and 4.75:1 on paper-2. */
+  --accent:#80641C;
   --accent-ink:#FFFFFF;
   --red:#7A2E2E;
   --line:#DCCFA9;
@@ -326,6 +329,16 @@ footer .crafted{letter-spacing:.04em}
    unscaled text; the bar, the menu button and the layout never move. */
 .lesson-body,.lesson-head,.contents,.intro{zoom:var(--read-scale)}
 
+/* ---------- Scroll fade, after Midori Beauty (site.js) ----------
+   Same motion as the Beauty site (fade up 24px over .75s, observer
+   threshold 0.16, rootMargin -40px bottom). Named .scroll-reveal
+   because .reveal is already the landing's load animation. No stagger:
+   on a reading page each block reveals as it enters the viewport,
+   which is the cascade. The class is added by JS only, so with JS off
+   the content is simply visible. */
+.scroll-reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+
 /* ---------- reveal on scroll ---------- */
 .reveal{animation:fadeUp .7s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(1.1rem)}to{opacity:1;transform:none}}
@@ -452,6 +465,7 @@ html[data-theme="dark"] .search-toggle,html[data-theme="dark"] .lang-cycle,html[
 }
 @media (prefers-reduced-motion: reduce){
   .search-toggle,.lang-cycle,.theme-toggle,.text-size-btn,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button,.lesson,.toc-list a,.menu-index a,.brand,.pill-link{transition:none}
+  .scroll-reveal{opacity:1;transform:none;transition:none}
 }
 
 /* ---------- Mobile text inset (round 4) ----------

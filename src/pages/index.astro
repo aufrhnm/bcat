@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { LOGO_DATA_URI } from '../data/logo';
+import { LOGO_URL } from '../data/logo';
 import site from '../data/site.json';
 import searchIndex from '../data/search-index.json';
 
@@ -25,7 +25,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
   clearVi={str.vi.searchClear}
 >
   <header class="masthead">
-    <img class="logo-mark" src={LOGO_DATA_URI} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="88" height="88" />
+    <img class="logo-mark" src={LOGO_URL} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="88" height="88" />
     <h1><span data-en>{str.en.title}</span><span data-vi>{str.vi.title}</span></h1>
     <p class="edition"><span data-en>{str.en.edition}</span><span data-vi>{str.vi.edition}</span></p>
     <div class="motto">
