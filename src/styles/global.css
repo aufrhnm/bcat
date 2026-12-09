@@ -35,7 +35,10 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+/* scroll-padding stays small on purpose: the headings already carry a
+   7rem scroll-margin, and the two offsets ADD on an anchor jump (the
+   first try at 6.5rem here landed headings 216px down the viewport). */
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--font-body);font-size:1.125rem;line-height:1.6;
@@ -48,12 +51,19 @@ body{
 a{color:inherit}
 
 /* ---------- sticky bar: brand · search · language · theme (stays on screen while scrolling) ---------- */
+/* Floating bar: a soft card standing off the page instead of a square
+   full-width slab. The gap at the top (plus the safe area, so it never
+   hides under a phone notch in fullscreen) and the rounded corners with
+   a shadow make it read as floating; the background now cross-fades with
+   the page on a theme switch instead of snapping and flashing its edge. */
 .stickybar{
-  position:sticky;top:0;z-index:30;
-  background:var(--paper);border-bottom:1px solid var(--line);
-  transition:transform .25s ease;
+  position:sticky;top:calc(env(safe-area-inset-top, 0px) + .6rem);z-index:30;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:1.25rem;
+  box-shadow:0 8px 30px rgba(46,36,24,.14);
+  transition:transform .25s ease,background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
 }
-.stickybar.is-hidden{transform:translateY(-100%)}
+.stickybar.is-hidden{transform:translateY(calc(-100% - 1rem))}
+html[data-theme="dark"] .stickybar{box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .stickybar-inner{
   max-width:1160px;margin-inline:auto;
   padding:.55rem clamp(1rem,4vw,2rem);
@@ -92,7 +102,9 @@ a{color:inherit}
   font-family:var(--font-display);font-weight:700;font-size:1.02rem;
   letter-spacing:.02em;white-space:nowrap;
   text-decoration:none;color:var(--ink);
+  transition:opacity .2s ease;
 }
+.brand:hover{opacity:.82}
 .brand .logo-mark{width:2.5rem;height:2.5rem;flex:none;border-radius:999px;background:#FAF5EA;border:1px solid var(--line);object-fit:contain;padding:.18rem}
 .brand .brand-name{font-size:1.08rem}
 .controls{display:flex;align-items:center;gap:.5rem}
@@ -110,7 +122,7 @@ a{color:inherit}
 .search-row{display:flex;gap:.5rem;align-items:stretch}
 .search input{
   flex:1;min-width:0;min-height:2.75rem;padding:.55rem 1rem;border-radius:999px;
-  border:1px solid var(--line);background:var(--paper-2);color:var(--ink);
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);
   font-family:var(--font-body);font-size:1.02rem;
 }
 .search input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -180,9 +192,10 @@ html[data-theme="dark"] .theme-toggle .moon{display:inline}
   min-height:2.6rem;padding:.5rem 1.25rem;border-radius:999px;
   background:var(--accent);color:var(--accent-ink);text-decoration:none;
   font-size:1rem;white-space:nowrap;
-  transition:transform .15s ease,opacity .2s ease;
+  box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
+  transition:transform .15s ease,opacity .2s ease,box-shadow .15s ease;
 }
-.pill-link:hover{opacity:.92}
+.pill-link:hover{opacity:.94;transform:translateY(-2px);box-shadow:0 8px 18px rgba(46,36,24,.26)}
 .pill-link:active{transform:translateY(1px)}
 .pill-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -216,8 +229,10 @@ html[data-theme="dark"] .theme-toggle .moon{display:inline}
   display:flex;gap:.9rem;align-items:center;min-height:2.75rem;
   padding:.55rem .25rem;border-bottom:1px solid var(--line);
   text-decoration:none;font-size:1.04rem;
+  transition:background-color .2s ease,transform .2s ease;
 }
 .lesson:last-child{border-bottom:none}
+.lesson:hover{background:var(--paper-2);transform:translateX(4px)}
 .lesson:hover .lesson-title{color:var(--accent)}
 .lesson:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lesson-num{
@@ -312,10 +327,10 @@ body[data-lang="en"] span[data-vi]{display:none}
 .lesson-head .eyebrow{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .lesson-head h1{font-family:var(--font-display);font-size:clamp(1.7rem,5.6vw,2.4rem);line-height:1.15;margin:.5rem auto .4rem;max-width:34rem}
 .lesson-body{max-width:54rem;margin:0 auto;padding:0 1.1rem 2rem}
-.lesson-body h3.qa{display:flex;gap:.7rem;align-items:baseline;margin:1.8rem 0 .4rem;font-family:var(--font-display);font-size:1.25rem;line-height:1.3;scroll-margin-top:5rem}
+.lesson-body h3.qa{display:flex;gap:.7rem;align-items:baseline;margin:1.8rem 0 .4rem;font-family:var(--font-display);font-size:1.25rem;line-height:1.3;scroll-margin-top:7rem}
 .lesson-body .q-num{flex:none;color:var(--accent);font-size:1rem;white-space:nowrap}
-.lesson-body h3.section{font-family:var(--font-display);font-size:1.4rem;margin:2.2rem 0 .5rem;border-top:1px solid var(--line);padding-top:1.4rem;scroll-margin-top:5rem}
-.lesson-body h4{font-family:var(--font-display);font-size:1.1rem;margin:1.6rem 0 .4rem;scroll-margin-top:5rem}
+.lesson-body h3.section{font-family:var(--font-display);font-size:1.4rem;margin:2.2rem 0 .5rem;border-top:1px solid var(--line);padding-top:1.4rem;scroll-margin-top:7rem}
+.lesson-body h4{font-family:var(--font-display);font-size:1.1rem;margin:1.6rem 0 .4rem;scroll-margin-top:7rem}
 .lesson-body p{line-height:1.75;margin:.55rem 0}
 .lesson-body p.answer{font-size:1.06rem}
 .lesson-body .a-label{color:var(--accent)}
@@ -337,7 +352,7 @@ body[data-lang="en"] .lang-vi{display:none}
 /* ---------- Slide-in menu (lesson pages): this lesson + full index ---------- */
 /* One compact icon button, high up just under the bar. Hidden while the
    search drawer is open, so it never sits on top of the drawer. */
-.menu-btn{position:fixed;right:1rem;top:4.5rem;z-index:30;width:2.75rem;height:2.75rem;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.menu-btn{position:fixed;right:1rem;top:calc(env(safe-area-inset-top, 0px) + 4.5rem);z-index:30;width:2.75rem;height:2.75rem;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center}
 .menu-btn:hover{border-color:var(--accent)}
 .menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.search-open .menu-btn{display:none}
@@ -351,14 +366,14 @@ body.search-open .menu-btn{display:none}
 .menu-panel .menu-section:first-of-type{margin-top:.2rem}
 .toc-list{list-style:none;margin:0;padding:0}
 .toc-list li{margin:.15rem 0}
-.toc-list a{display:block;color:var(--ink);text-decoration:none;padding:.45rem .55rem;border-radius:.5rem;line-height:1.45;font-size:.95rem}
-.toc-list a:hover{background:var(--paper-2)}
+.toc-list a{display:block;color:var(--ink);text-decoration:none;padding:.45rem .55rem;border-radius:.5rem;line-height:1.45;font-size:.95rem;transition:background-color .15s ease,transform .15s ease}
+.toc-list a:hover{background:var(--paper-2);transform:translateX(3px)}
 .toc-list a.toc-section{font-weight:700;border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem}
 .toc-list a .toc-num{color:var(--accent);margin-right:.35rem}
 .menu-index{list-style:none;margin:0;padding:0}
 .menu-index li{margin:.1rem 0}
-.menu-index a{display:flex;gap:.6rem;color:var(--ink);text-decoration:none;padding:.4rem .55rem;border-radius:.5rem;line-height:1.4;font-size:.93rem}
-.menu-index a:hover{background:var(--paper-2)}
+.menu-index a{display:flex;gap:.6rem;color:var(--ink);text-decoration:none;padding:.4rem .55rem;border-radius:.5rem;line-height:1.4;font-size:.93rem;transition:background-color .15s ease,transform .15s ease}
+.menu-index a:hover{background:var(--paper-2);transform:translateX(3px)}
 .menu-index a.current{background:var(--paper-2);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
 .menu-index .menu-group{font-family:var(--font-display);font-weight:700;font-size:.92rem;color:var(--muted);padding:.7rem .55rem .2rem}
 .menu-index .menu-num{flex:none;width:1.9rem;text-align:right;color:var(--accent);font-weight:600;font-size:.88rem}
@@ -389,19 +404,27 @@ html[data-theme="dark"] .lesson-body mark.hit.current{background:#C9A44C;color:#
    a short settle on tap, so the interface stops feeling flat. Kept subtle
    on purpose — Pergamena, not a toy. */
 .search-toggle,.lang-cycle,.theme-toggle,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button{
-  box-shadow:0 2px 6px rgba(46,36,24,.16);
+  box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
   transition:transform .15s ease,box-shadow .15s ease,opacity .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease;
 }
 @media (hover:hover){
   .search-toggle:hover,.lang-cycle:hover,.theme-toggle:hover,.to-top:hover,.menu-btn:hover,.clear-btn:hover,.lesson-nav a:hover,.search-nav button:hover{
-    transform:translateY(-1px);box-shadow:0 4px 10px rgba(46,36,24,.22);
+    transform:translateY(-2px);box-shadow:0 8px 18px rgba(46,36,24,.26);
+  }
+}
+html[data-theme="dark"] .search-toggle,html[data-theme="dark"] .lang-cycle,html[data-theme="dark"] .theme-toggle,html[data-theme="dark"] .to-top,html[data-theme="dark"] .menu-btn,html[data-theme="dark"] .clear-btn,html[data-theme="dark"] .lesson-nav a,html[data-theme="dark"] .search-nav button{
+  box-shadow:0 3px 8px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);
+}
+@media (hover:hover){
+  html[data-theme="dark"] .search-toggle:hover,html[data-theme="dark"] .lang-cycle:hover,html[data-theme="dark"] .theme-toggle:hover,html[data-theme="dark"] .to-top:hover,html[data-theme="dark"] .menu-btn:hover,html[data-theme="dark"] .clear-btn:hover,html[data-theme="dark"] .lesson-nav a:hover,html[data-theme="dark"] .search-nav button:hover{
+    box-shadow:0 8px 18px rgba(0,0,0,.55);
   }
 }
 .search-toggle:active,.lang-cycle:active,.theme-toggle:active,.to-top:active,.menu-btn:active,.clear-btn:active,.lesson-nav a:active,.search-nav button:active{
   transform:translateY(0) scale(.96);box-shadow:0 1px 3px rgba(46,36,24,.18);
 }
 @media (prefers-reduced-motion: reduce){
-  .search-toggle,.lang-cycle,.theme-toggle,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button{transition:none}
+  .search-toggle,.lang-cycle,.theme-toggle,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button,.lesson,.toc-list a,.menu-index a,.brand,.pill-link{transition:none}
 }
 
 /* ---------- Mobile text inset (round 4) ----------
