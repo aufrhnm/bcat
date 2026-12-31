@@ -1899,3 +1899,29 @@ html[data-theme="dark"] .lesson-nav a{
 @media (prefers-reduced-motion:reduce){
   .switch,.switch-knob{transition:none}
 }
+
+/* Settings segments as a carved groove with a raised sliding key. */
+.seg{
+  background:color-mix(in srgb, var(--paper-2) 72%, var(--line-soft));
+  border:1px solid var(--line-soft);border-radius:12px;padding:4px;
+  box-shadow:inset 0 2px 5px rgba(46,36,24,.20),inset 0 -1px 0 rgba(255,255,255,.55);
+}
+.seg button{border-radius:9px;padding:.44rem .85rem}
+.seg button.on{
+  background:linear-gradient(180deg,#FFFDF6,var(--paper));
+  box-shadow:0 2px 0 #D8C79A,0 4px 8px rgba(46,36,24,.20),inset 0 1px 0 #fff;
+}
+html[data-theme="dark"] .seg{
+  background:rgba(0,0,0,.35);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .seg button.on{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--paper-2) 80%, #fff),var(--paper-2));
+  box-shadow:0 2px 0 rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+}
+/* Installed app: no install block or button anywhere. */
+@media (display-mode: standalone){
+  .app-block,.set-row-install{display:none !important}
+}
+body.is-installed .app-block,body.is-installed .set-row-install{display:none !important}
