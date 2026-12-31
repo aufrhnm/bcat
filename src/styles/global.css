@@ -378,6 +378,8 @@ body[data-lang="en"] span[data-vi]{display:none}
 .lesson-body li{margin:.45rem 0}
 .lesson-body blockquote{margin:.8rem 0 .8rem 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--accent);color:var(--muted);font-style:normal;font-size:1rem;line-height:1.7}
 .lesson-body hr{border:none;border-top:1px solid var(--line);margin:2rem 0}
+.lesson-body h3:not(.qa):not(.section){font-family:var(--font-display);font-size:1.15em;margin:1.8rem 0 .5rem;color:var(--accent)}
+.lesson-body .imprimatur-copyright{text-align:center;color:var(--muted);font-size:.9em}
 .lesson-body mark.hit{background:#E8C96A;color:inherit;border-radius:2px;padding:0 .1em}
 html[data-theme="dark"] .lesson-body mark.hit{background:#8A6D1F}
 body[data-lang="vi"] .lang-en{display:none}
