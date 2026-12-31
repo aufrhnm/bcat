@@ -1925,3 +1925,73 @@ html[data-theme="dark"] .seg button.on{
   .app-block,.set-row-install{display:none !important}
 }
 body.is-installed .app-block,body.is-installed .set-row-install{display:none !important}
+
+/* One material everywhere: carved groove, raised paper key.
+   Theme switch, search panel buttons, desktop rail. */
+.theme-tri{
+  border-radius:12px;padding:4px;height:2.35rem;
+  background:color-mix(in srgb, var(--paper-2) 72%, var(--line-soft));
+  box-shadow:inset 0 2px 5px rgba(46,36,24,.20),inset 0 -1px 0 rgba(255,255,255,.55);
+}
+.theme-tri .tt-thumb{
+  top:4px;left:4px;width:calc((100% - 8px) / 3);height:calc(100% - 8px);
+  border-radius:9px;background:linear-gradient(180deg,#FFFDF6,var(--paper));
+  box-shadow:0 2px 0 #D8C79A,0 4px 8px rgba(46,36,24,.20),inset 0 1px 0 #fff;
+}
+.theme-tri button{border-radius:9px;color:var(--muted)}
+.theme-tri button[aria-checked="true"]{color:var(--accent)}
+html[data-theme="dark"] .theme-tri{
+  background:rgba(0,0,0,.35);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .theme-tri .tt-thumb{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--paper-2) 80%, #fff),var(--paper-2));
+  box-shadow:0 2px 0 rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.search-action,.sheet-cancel,.search-nav button{
+  border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF6,var(--paper-2));color:var(--ink);
+  box-shadow:0 3px 0 #D8C79A,0 8px 16px rgba(46,36,24,.12);
+  transition:transform .18s cubic-bezier(.32,.72,.24,1),box-shadow .18s ease,color .15s ease;
+}
+.search-nav button{border-radius:10px}
+@media (hover:hover) and (pointer:fine){
+  .search-action:hover,.sheet-cancel:hover,.search-nav button:hover{
+    color:var(--accent);transform:translateY(-1px);
+    box-shadow:0 4px 0 #D8C79A,0 11px 18px rgba(46,36,24,.15);
+  }
+}
+.search-action:active,.sheet-cancel:active,.search-nav button:active{
+  transform:translateY(2px);box-shadow:0 1px 0 #D8C79A,0 4px 10px rgba(46,36,24,.14);
+}
+html[data-theme="dark"] .search-action,
+html[data-theme="dark"] .sheet-cancel,
+html[data-theme="dark"] .search-nav button{
+  border-color:var(--line-soft);color:var(--ink);
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--paper-2) 82%, #fff),var(--paper-2));
+  box-shadow:0 3px 0 rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.4);
+}
+.rail-btn{
+  border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF6,var(--paper-2));color:var(--ink);
+  box-shadow:0 3px 0 #D8C79A,0 10px 20px rgba(46,36,24,.14);
+  transition:transform .18s cubic-bezier(.32,.72,.24,1),box-shadow .18s ease,color .15s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .rail-btn:hover{
+    color:var(--accent);transform:translateY(-2px);
+    box-shadow:0 5px 0 #D8C79A,0 14px 24px rgba(46,36,24,.17);
+  }
+}
+.rail-btn:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #D8C79A,0 5px 12px rgba(46,36,24,.15);
+}
+html[data-theme="dark"] .rail-btn{
+  border-color:var(--line-soft);
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--paper-2) 82%, #fff),var(--paper-2));
+  box-shadow:0 3px 0 rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.45);
+}
