@@ -309,6 +309,13 @@ const year = new Date().getFullYear();
       </button>
     </div>
     <p class="set-version">Baltimore Catechism · <span data-en>Version</span><span data-vi>Phiên bản</span> 2.0</p>
+    <p class="set-update"><button type="button" id="checkUpdate"><span data-en>Check for updates</span><span data-vi>Kiểm tra bản mới</span></button></p>
+    <p class="set-update-status" id="updateStatus" role="status"></p>
+  </div>
+  <div class="update-toast" id="updateToast" hidden>
+    <span data-en>A new version is ready.</span><span data-vi>Đã có bản mới.</span>
+    <button type="button" id="updateReload"><span data-en>Reload</span><span data-vi>Tải lại</span></button>
+    <button type="button" id="updateDismiss" aria-label="Close / Đóng">×</button>
   </div>
   <div class="sheet install-sheet" id="installSheet" role="dialog" aria-label="Install app / Cài ứng dụng">
     <div class="sheet-grab" aria-hidden="true"></div>
@@ -875,10 +882,45 @@ const year = new Date().getFullYear();
       // PWA: offline keeper plus install entry points. Android can
       // install from the page; iOS needs the two Safari taps, so the
       // button opens a short instruction sheet there.
+      var swReg = null;
+      var updateToast = document.getElementById('updateToast');
+      function showUpdateToast() { if (updateToast) { updateToast.hidden = false; } }
       if ('serviceWorker' in navigator) {
         var swUrl = document.querySelector('link[rel="manifest"]')
           .getAttribute('href').replace('manifest.webmanifest', 'sw.js');
-        navigator.serviceWorker.register(swUrl).catch(function () {});
+        navigator.serviceWorker.register(swUrl).then(function (reg) {
+          swReg = reg;
+          if (reg.waiting && navigator.serviceWorker.controller) { showUpdateToast(); }
+          reg.addEventListener('updatefound', function () {
+            var nw = reg.installing;
+            if (!nw) { return; }
+            nw.addEventListener('statechange', function () {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) { showUpdateToast(); }
+            });
+          });
+        }).catch(function () {});
+      }
+      var reloadBtn = document.getElementById('updateReload');
+      if (reloadBtn) { reloadBtn.addEventListener('click', function () { window.location.reload(); }); }
+      var dismissBtn = document.getElementById('updateDismiss');
+      if (dismissBtn) { dismissBtn.addEventListener('click', function () { updateToast.hidden = true; }); }
+      var checkBtn = document.getElementById('checkUpdate');
+      var statusEl = document.getElementById('updateStatus');
+      function setStatus(en, vi) {
+        if (!statusEl) { return; }
+        statusEl.innerHTML = '<span data-en>' + en + '</span><span data-vi>' + vi + '</span>';
+      }
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          if (!swReg) { setStatus('You are reading the latest version.', 'Bạn đang đọc bản mới nhất.'); return; }
+          setStatus('Checking…', 'Đang kiểm tra…');
+          swReg.update().then(function () {
+            if (swReg.waiting || swReg.installing) { showUpdateToast(); setStatus('A new version is ready.', 'Đã có bản mới.'); }
+            else { setStatus('You are reading the latest version.', 'Bạn đang đọc bản mới nhất.'); }
+          }).catch(function () {
+            setStatus('Could not check. Please try again when online.', 'Chưa kiểm tra được. Bạn thử lại khi có mạng nhé.');
+          });
+        });
       }
       var installSheet = document.getElementById('installSheet');
       var deferredPrompt = null;
