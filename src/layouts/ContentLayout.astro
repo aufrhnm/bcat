@@ -45,7 +45,7 @@ function labelVi(d: { kind: 'lesson' | 'appendix'; n: number } | null): string {
 }
 const headEn = doc.kind === 'lesson' ? `Lesson ${doc.n}: ${doc.enTitle}` : `Appendix ${doc.n}: ${doc.enTitle}`;
 const headVi = doc.kind === 'lesson' ? `Bài ${doc.n}: ${doc.viTitle}` : `Phụ lục ${doc.n}: ${doc.viTitle}`;
-const titleTag = `${headEn} — Baltimore Catechism No. 3`;
+const titleTag = `${headEn} · Baltimore Catechism No. 3`;
 const searchLabelEn = doc.kind === 'lesson' ? 'Search this lesson' : 'Search this appendix';
 const searchLabelVi = doc.kind === 'lesson' ? 'Tìm trong bài này' : 'Tìm trong phụ lục này';
 const searchInEn = doc.kind === 'lesson' ? 'in this lesson' : 'in this appendix';
@@ -64,6 +64,14 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
   searchPhVi={doc.kind === 'lesson' ? 'Tìm trong bài…' : 'Tìm trong phụ lục…'}
   clearEn="Clear"
   clearVi="Xóa"
+  navTitleEn={headEn}
+  navTitleVi={headVi}
+  backHref="../index.html#contents"
+  prevHref={hrefFor(prevDoc)}
+  prevLabelEn={labelEn(prevDoc)}
+  nextHref={hrefFor(nextDoc)}
+  nextLabelEn={labelEn(nextDoc)}
+  activeTab="contents"
 >
   <div class="lesson-head">
     <p class="eyebrow"><span data-en>{doc.eyebrowEn}</span><span data-vi>{doc.eyebrowVi}</span></p>
@@ -83,14 +91,16 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
     <a href={hrefFor(nextDoc)}><span data-en>{labelEn(nextDoc)}</span><span data-vi>{labelVi(nextDoc)}</span> &rarr;</a>
   </nav>
 
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu — Mục lục" aria-expanded="false" aria-controls="menuPanel"><span aria-hidden="true">☰</span></button>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu / Mục lục" aria-expanded="false" aria-controls="menuPanel"><span aria-hidden="true">☰</span></button>
   <div class="menu-overlay" id="menuOverlay"></div>
-  <aside class="menu-panel" id="menuPanel" aria-label="Menu — Mục lục">
-    <button class="menu-close" id="menuClose" type="button" aria-label="Close — Đóng">✕</button>
+  <aside class="menu-panel" id="menuPanel" aria-label="Menu / Mục lục">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button class="menu-close" id="menuClose" type="button" aria-label="Close / Đóng">✕</button>
     <h2><span data-en>Contents</span><span data-vi>Mục lục</span></h2>
     {hasToc && (
-      <>
-        <h3 class="menu-section"><span data-en>This lesson</span><span data-vi>Bài này</span></h3>
+      <div class="menu-block" data-block="lesson">
+        <button class="menu-section-btn" type="button" aria-expanded="true"><span><span data-en>This lesson</span><span data-vi>Bài này</span></span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="menu-block-body">
         <ul class="toc-list lang-en">
           {doc.toc.en.map((t) => (
             <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">Q. {t.num}</span> : ''}{t.text}</a></li>
@@ -101,9 +111,12 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
             <li><a href={'#' + t.id} class={t.kind === 'section' ? 'toc-section' : t.kind === 'h4' ? 'toc-sub' : ''}>{t.kind === 'q' && t.num ? <span class="toc-num">H. {t.num}</span> : ''}{t.text}</a></li>
           ))}
         </ul>
-      </>
+        </div>
+      </div>
     )}
-    <h3 class="menu-section"><span data-en>All lessons</span><span data-vi>Tất cả các bài</span></h3>
+    <div class={`menu-block${hasToc ? ' collapsed' : ''}`} data-block="all">
+      <button class="menu-section-btn" type="button" aria-expanded={hasToc ? 'false' : 'true'}><span><span data-en>All lessons</span><span data-vi>Tất cả các bài</span></span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="menu-block-body">
     <ul class="menu-index lang-en">
       {site.parts.map((p) => (
         <>
@@ -140,6 +153,8 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
         <li><a href={hrefFor({ kind: 'appendix', n: i + 1 })} class={isCurrent('appendix', i + 1) ? 'current' : ''} aria-current={isCurrent('appendix', i + 1) ? 'true' : undefined}><span class="menu-num">A{i + 1}</span>{A[1]}</a></li>
       ))}
     </ul>
+      </div>
+    </div>
   </aside>
 
   <span id="searchInText" hidden data-in-en={searchInEn} data-in-vi={searchInVi}></span>
@@ -258,15 +273,68 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
         body.setAttribute('data-lang', currentLang);
         document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
         flagBtn.setAttribute('data-lang', currentLang);
-        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt / switch to Vietnamese' : 'English / switch to English');
         flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
         searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
         try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
         runSearch();
       }
+      // Language switch keeps the reader at the same passage: anchor
+      // on the nearest heading above the reading line (question and
+      // section ids match across languages), remember how far into
+      // that section the reader is, then land at the same fraction
+      // of the corresponding section in the other language.
+      function captureAnchor() {
+        var el = bodies[currentLang];
+        if (!el || window.scrollY < 200) { return null; }
+        var line = window.scrollY + 140;
+        var headings = Array.prototype.slice.call(
+          el.querySelectorAll('h2[id],h3[id],h4[id]'));
+        var current = null, next = null;
+        for (var i = 0; i < headings.length; i++) {
+          var top = headings[i].getBoundingClientRect().top + window.scrollY;
+          if (top <= line) { current = headings[i]; }
+          else { next = headings[i]; break; }
+        }
+        if (!current) { return null; }
+        var m = current.id.match(/^(?:en|vi)-(.+)$/);
+        if (!m) { return null; }
+        var ordinal = headings.indexOf(current);
+        var start = current.getBoundingClientRect().top + window.scrollY;
+        var end = next
+          ? next.getBoundingClientRect().top + window.scrollY
+          : el.getBoundingClientRect().bottom + window.scrollY;
+        var frac = end > start ? (line - start) / (end - start) : 0;
+        return { key: m[1], ordinal: ordinal, frac: Math.min(1, Math.max(0, frac)) };
+      }
+      function restoreAnchor(anchor) {
+        if (!anchor) { return; }
+        var el = bodies[currentLang];
+        var headings = Array.prototype.slice.call(
+          el.querySelectorAll('h2[id],h3[id],h4[id]'));
+        // Question ids match across languages; section slugs do not,
+        // so fall back to the heading at the same ordinal position.
+        var target = document.getElementById(currentLang + '-' + anchor.key);
+        if (!target || !el.contains(target)) {
+          target = headings[Math.min(anchor.ordinal, headings.length - 1)];
+        }
+        if (!target) { return; }
+        // Reveal faded blocks so the landed passage is never invisible.
+        Array.prototype.slice.call(el.querySelectorAll('.scroll-reveal'))
+          .forEach(function (node) { node.classList.add('is-visible'); });
+        var idx = headings.indexOf(target);
+        var start = target.getBoundingClientRect().top + window.scrollY;
+        var end = idx >= 0 && headings[idx + 1]
+          ? headings[idx + 1].getBoundingClientRect().top + window.scrollY
+          : el.getBoundingClientRect().bottom + window.scrollY;
+        var y = start + anchor.frac * (end - start) - 140;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+      }
       flagBtn.addEventListener('click', function () {
+        var anchor = captureAnchor();
         currentLang = currentLang === 'en' ? 'vi' : 'en';
         paintLang();
+        restoreAnchor(anchor);
       });
       var searchTimer = null;
       searchInput.addEventListener('input', function () {
@@ -295,11 +363,46 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
       var menuBtn = document.getElementById('menuBtn');
       var menuPanel = document.getElementById('menuPanel');
       var menuOverlay = document.getElementById('menuOverlay');
+      menuPanel.querySelectorAll('.menu-section-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var block = btn.closest('.menu-block');
+          var collapsed = block.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', String(!collapsed));
+        });
+      });
+      function markCurrentSection() {
+        var lang = document.body.getAttribute('data-lang') || 'en';
+        var links = menuPanel.querySelectorAll('.toc-list.lang-' + lang + ' a');
+        var current = null;
+        links.forEach(function (a) {
+          a.classList.remove('here');
+          var id = (a.getAttribute('href') || '').slice(1);
+          var el = id && document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 150) { current = a; }
+        });
+        if (!current && links.length) { current = links[0]; }
+        if (current) {
+          current.classList.add('here');
+          current.scrollIntoView({ block: 'center' });
+        }
+      }
       function setMenu(open) {
+        var wasOpen = menuPanel.classList.contains('open');
+        if (open && !wasOpen) { markCurrentSection(); }
         menuPanel.classList.toggle('open', open);
         menuOverlay.classList.toggle('open', open);
         menuBtn.setAttribute('aria-expanded', String(open));
+        if (open && !wasOpen && window.bcatLockScroll) { window.bcatLockScroll(); }
+        if (!open && wasOpen && window.bcatUnlockScroll) { window.bcatUnlockScroll(); }
       }
+      // BaseLayout's script runs after this one, so wire swipe-to-dismiss
+      // once the document is parsed and its helpers exist.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.bcatMakeDismissible) {
+          window.bcatMakeDismissible(menuPanel,
+            [menuPanel.querySelector('.sheet-grab'), menuPanel.querySelector('h2')], 1, function () { setMenu(false); });
+        }
+      });
       menuBtn.addEventListener('click', function () { setMenu(!menuPanel.classList.contains('open')); });
       document.getElementById('menuClose').addEventListener('click', function () { setMenu(false); });
       menuOverlay.addEventListener('click', function () { setMenu(false); });
@@ -314,7 +417,7 @@ const isCurrent = (kind: 'lesson' | 'appendix', n: number) => doc.kind === kind 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && menuPanel.classList.contains('open')) { setMenu(false); }
       });
-      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      currentLang = savedLang === 'en' ? 'en' : 'vi';
       paintLang();
     })();
   </script>

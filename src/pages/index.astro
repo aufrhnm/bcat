@@ -15,7 +15,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
 
 <BaseLayout
   title={str.en.docTitle}
-  description="The Baltimore Catechism No. 3 — bilingual English and Vietnamese, 39 lessons and 4 appendices."
+  description="The Baltimore Catechism No. 3. Bilingual English and Vietnamese, 39 lessons and 4 appendices."
   homeHref="./"
   searchLabelEn={str.en.searchLabel}
   searchLabelVi={str.vi.searchLabel}
@@ -23,9 +23,10 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
   searchPhVi={str.vi.searchPh}
   clearEn={str.en.searchClear}
   clearVi={str.vi.searchClear}
+  activeTab="home"
 >
   <header class="masthead">
-    <img class="logo-mark" src={LOGO_URL} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="88" height="88" />
+    <a class="logo-home" href="./" aria-label="Baltimore Catechism / Trang chính"><img class="logo-mark" src={LOGO_URL} alt="Sede Vacante emblem, the umbraculum and crossed keys" width="88" height="88" /></a>
     <h1><span data-en>{str.en.title}</span><span data-vi>{str.vi.title}</span></h1>
     <p class="edition"><span data-en>{str.en.edition}</span><span data-vi>{str.vi.edition}</span></p>
     <div class="motto">
@@ -56,6 +57,17 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
     <div class="start-row">
       <a class="pill-link" href="#contents"><span data-en>{str.en.start}</span><span data-vi>{str.vi.start}</span> ↓</a>
     </div>
+  </section>
+
+  <section class="creed-statement" aria-label="Tradition">
+    <p>
+      <span data-en>The Catholic faith is not something each age invents for itself. It is a treasure handed down whole and entire from the Apostles through every generation. That is Tradition.</span>
+      <span data-vi>Đức tin Công giáo không phải là điều mỗi thời tự nghĩ ra, mà là kho tàng được trao truyền nguyên vẹn từ các Tông đồ qua bao thế hệ. Đó là Giáo huấn Truyền Thống.</span>
+    </p>
+    <p>
+      <span data-en>The Baltimore Catechism is a true catechism of the Catholic Church: short questions and answers, firm definitions, easy to learn, easy to understand, easy to live by. The faith as the Church has always taught it.</span>
+      <span data-vi>Giáo lý Baltimore là sách giáo lý thật của Giáo hội Công giáo: hỏi đáp ngắn gọn, định nghĩa dứt khoát, dễ học, dễ hiểu, dễ sống theo. Đức tin như Hội Thánh đã dạy từ xưa.</span>
+    </p>
   </section>
 
   <section class="facts reveal" aria-label="Key figures">
@@ -183,10 +195,10 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
         body.setAttribute('data-lang', currentLang);
         document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
         flagBtn.setAttribute('data-lang', currentLang);
-        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt / switch to Vietnamese' : 'English / switch to English');
         flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
         searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
-        document.title = currentLang === 'vi' ? 'Giáo lý Baltimore — Baltimore Catechism No. 3' : 'Baltimore Catechism No. 3 — Giáo lý Baltimore';
+        document.title = currentLang === 'vi' ? 'Giáo lý Baltimore · Baltimore Catechism No. 3' : 'Baltimore Catechism No. 3 · Giáo lý Baltimore';
         try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
         runSearch();
       }
@@ -220,7 +232,7 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
         var a = e.target && e.target.closest ? e.target.closest('a.lesson') : null;
         if (a && a.getAttribute('data-dead') !== null) { e.preventDefault(); }
       });
-      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      currentLang = savedLang === 'en' ? 'en' : 'vi';
       paintLang();
     })();
   </script>

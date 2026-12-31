@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOGO_URL } from '../data/logo.ts';
 ---
 
 <BaseLayout
-  title="Page not found — Baltimore Catechism No. 3"
+  title="Page not found · Baltimore Catechism No. 3"
   description="The page you were looking for does not exist on this site."
   homeHref="./"
   searchLabelEn="Search"
@@ -12,18 +13,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   searchPhVi="Tìm trong 39 bài và 4 phụ lục…"
   clearEn="Clear"
   clearVi="Xóa"
+  activeTab="home"
 >
-  <div class="lesson-head">
+  <div class="notfound">
+    <a class="logo-home" href="./" aria-label="Baltimore Catechism / Trang chính">
+      <img class="logo-mark notfound-logo" src={LOGO_URL} alt="Sede Vacante emblem, the umbraculum and crossed keys" width="96" height="96" />
+    </a>
     <p class="eyebrow"><span data-en>Page not found</span><span data-vi>Không tìm thấy trang</span></p>
-    <h1><span data-en>404 — This page does not exist.</span><span data-vi>404 — Trang này không tồn tại.</span></h1>
-  </div>
-  <div class="lesson-body lang-en">
-    <p>The page you were looking for may have moved, or the address was typed incorrectly. You can return to the contents and find the lesson or appendix you need.</p>
-    <p><a href="./">← Contents — Baltimore Catechism No. 3</a></p>
-  </div>
-  <div class="lesson-body lang-vi">
-    <p>Trang Anh đang tìm có thể đã được chuyển đi, hoặc địa chỉ gõ chưa đúng. Anh có thể trở về mục lục để tìm bài học hoặc phụ lục cần đọc.</p>
-    <p><a href="./">← Mục lục — Giáo lý Baltimore Số 3</a></p>
+    <p class="notfound-code" aria-hidden="true">404</p>
+    <h1>
+      <span data-en>This page does not exist.</span>
+      <span data-vi>Trang này không tồn tại.</span>
+    </h1>
+    <div class="rule-double notfound-rule" aria-hidden="true"></div>
+    <p class="notfound-text">
+      <span data-en>The page you were looking for may have moved, or the address was typed incorrectly.</span>
+      <span data-vi>Trang bạn đang tìm có thể đã được chuyển đi, hoặc địa chỉ gõ chưa đúng.</span>
+    </p>
+    <div class="notfound-actions">
+      <a class="pill-link" href="./"><span data-en>Home</span><span data-vi>Trang chủ</span></a>
+      <a class="pill-link pill-ghost" href="./#contents"><span data-en>Contents</span><span data-vi>Mục lục</span></a>
+    </div>
+    <p class="notfound-back">
+      <button type="button" id="notfoundBack">
+        <span data-en>← Back to where you came from</span>
+        <span data-vi>← Trở về nơi bạn vừa đến</span>
+      </button>
+    </p>
   </div>
 
   <script>
@@ -41,7 +57,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         body.setAttribute('data-lang', currentLang);
         document.documentElement.lang = currentLang === 'vi' ? 'vi' : 'en';
         flagBtn.setAttribute('data-lang', currentLang);
-        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt — switch to Vietnamese' : 'English — switch to English');
+        flagBtn.setAttribute('title', currentLang === 'en' ? 'Tiếng Việt / switch to Vietnamese' : 'English / switch to English');
         flagBtn.setAttribute('aria-label', currentLang === 'en' ? 'Language: English. Switch to Tiếng Việt' : 'Ngôn ngữ: Tiếng Việt. Switch to English');
         searchInput.setAttribute('placeholder', currentLang === 'vi' ? searchInput.getAttribute('data-ph-vi') : searchInput.getAttribute('data-ph-en'));
         try { localStorage.setItem('bcat-lang', currentLang); } catch (e) {}
@@ -51,7 +67,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         paintLang();
       });
       searchInput.addEventListener('input', function () {
-        searchStatus.textContent = currentLang === 'vi' ? 'Trang này không có nội dung để tìm — hãy dùng ô tìm kiếm ở trang chính.' : 'This page has no content to search — use the search box on the home page.';
+        searchStatus.textContent = currentLang === 'vi' ? 'Trang này không có nội dung để tìm, hãy dùng ô tìm kiếm ở trang chính.' : 'This page has no content to search, use the search box on the home page.';
       });
       document.getElementById('searchClear').addEventListener('click', function () {
         searchInput.value = '';
@@ -65,7 +81,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           searchToggle.focus();
         }
       });
-      currentLang = savedLang === 'vi' ? 'vi' : 'en';
+      var backBtn = document.getElementById('notfoundBack');
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          if (window.history.length > 1) { window.history.back(); }
+          else { window.location.href = './'; }
+        });
+      }
+      currentLang = savedLang === 'en' ? 'en' : 'vi';
       paintLang();
     })();
   </script>

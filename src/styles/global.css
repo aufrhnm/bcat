@@ -1,6 +1,6 @@
 /* Hallmark · genre: editorial · palette: A Pergamena (locked tokens)
-   Light — paper #FAF5EA · ink #2E2418 · gold #8A6D1F · red #7A2E2E
-   Dark  — paper #171208 · ink #EDE4D0 · gold #C9A44C
+   Light, paper #FAF5EA · ink #2E2418 · gold #80641C · red #7A2E2E
+   Dark , paper #171208 · ink #EDE4D0 · gold #C9A44C
    Default language: English. Language switch lives in the top bar. */
 :root{
   --paper:#FAF5EA;
@@ -22,7 +22,7 @@
   --read-scale:1;
   /* Type standard taken from the Midori Beauty website (2026-12-09):
      system stacks only, no webfonts. The old Cardo / EB Garamond names
-     were never loaded as webfonts, so the site fell back to Georgia — whose
+     were never loaded as webfonts, so the site fell back to Georgia, whose
      Vietnamese diacritics render cramped. Iowan Old Style / Palatino
      Linotype ship with proper Vietnamese glyphs on the reader's device.
      2026-12-09, Anh's call: the body also reads in the serif stack, to
@@ -92,7 +92,7 @@ html[data-theme="dark"] .stickybar{box-shadow:0 8px 30px rgba(0,0,0,.45)}
   border:1px solid var(--line-soft);background:var(--pill-ghost-bg);
   color:var(--ink);cursor:pointer;font-size:1rem;line-height:1;
 }
-.search-toggle:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.search-toggle:hover{border-color:var(--accent)}}
 .search-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .search-toggle[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .lang-cycle{
@@ -101,7 +101,7 @@ html[data-theme="dark"] .stickybar{box-shadow:0 8px 30px rgba(0,0,0,.45)}
   border:1px solid var(--line-soft);background:var(--pill-ghost-bg);
   color:var(--ink);cursor:pointer;padding:0;
 }
-.lang-cycle:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.lang-cycle:hover{border-color:var(--accent)}}
 .lang-cycle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lang-cycle svg{width:1.15rem;height:.8rem;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(46,36,24,.18)}
 /* The flag shows the language you switch TO, not the one you are in:
@@ -115,7 +115,7 @@ html[data-theme="dark"] .stickybar{box-shadow:0 8px 30px rgba(0,0,0,.45)}
   text-decoration:none;color:var(--ink);
   transition:opacity .2s ease;
 }
-.brand:hover{opacity:.82}
+@media (hover:hover) and (pointer:fine){.brand:hover{opacity:.82}}
 .brand .logo-mark{width:2.5rem;height:2.5rem;flex:none;border-radius:999px;background:#FAF5EA;border:1px solid var(--line);object-fit:contain;padding:.18rem;box-shadow:0 2px 10px rgba(46,36,24,.28)}
 html[data-theme="dark"] .brand .logo-mark{box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .brand .brand-name{font-size:1.08rem}
@@ -135,10 +135,10 @@ html[data-theme="dark"] .brand .logo-mark{box-shadow:0 2px 10px rgba(0,0,0,.5)}
   color:var(--ink);cursor:pointer;font-size:.92rem;line-height:1;
   font-family:var(--font-body);
 }
-.text-size-btn:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.text-size-btn:hover{border-color:var(--accent)}}
 .text-size-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .text-size-btn[disabled]{opacity:.35;pointer-events:none}
-.theme-toggle:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.theme-toggle:hover{border-color:var(--accent)}}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .search label{display:block;font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:.5rem}
@@ -219,7 +219,7 @@ html[data-theme="dark"] .masthead .logo-mark{box-shadow:0 0 36px rgba(201,164,76
   box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
   transition:transform .15s ease,opacity .2s ease,box-shadow .15s ease;
 }
-.pill-link:hover{opacity:.94;transform:translateY(-2px);box-shadow:0 8px 18px rgba(46,36,24,.26)}
+@media (hover:hover) and (pointer:fine){.pill-link:hover{opacity:.94;transform:translateY(-2px);box-shadow:0 8px 18px rgba(46,36,24,.26)}}
 .pill-link:active{transform:translateY(1px)}
 .pill-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -256,8 +256,8 @@ html[data-theme="dark"] .masthead .logo-mark{box-shadow:0 0 36px rgba(201,164,76
   transition:background-color .2s ease,transform .2s ease;
 }
 .lesson:last-child{border-bottom:none}
-.lesson:hover{background:var(--paper-2);transform:translateX(4px)}
-.lesson:hover .lesson-title{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.lesson:hover{background:var(--paper-2);transform:translateX(4px)}}
+@media (hover:hover) and (pointer:fine){.lesson:hover .lesson-title{color:var(--accent)}}
 .lesson:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lesson-num{
   flex:none;width:2rem;text-align:right;color:var(--accent);
@@ -384,7 +384,7 @@ body[data-lang="vi"] .lang-en{display:none}
 body[data-lang="en"] .lang-vi{display:none}
 .lesson-nav{display:flex;justify-content:space-between;gap:.8rem;max-width:54rem;margin:0 auto;padding:0 1.1rem 2.5rem}
 .lesson-nav a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-size:.95rem}
-.lesson-nav a:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.lesson-nav a:hover{border-color:var(--accent)}}
 /* Top mini-nav: the same prev/next, right under the lesson head, so moving
    between lessons never means scrolling to the very bottom first. */
 .lesson-nav-top{padding:0 1.1rem 1.4rem}
@@ -393,7 +393,7 @@ body[data-lang="en"] .lang-vi{display:none}
 /* One compact icon button, high up just under the bar. Hidden while the
    search drawer is open, so it never sits on top of the drawer. */
 .menu-btn{position:fixed;right:1rem;top:calc(env(safe-area-inset-top, 0px) + 5.5rem);z-index:30;width:2.75rem;height:2.75rem;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center}
-.menu-btn:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.menu-btn:hover{border-color:var(--accent)}}
 .menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.search-open .menu-btn{display:none}
 .menu-overlay{position:fixed;inset:0;background:rgba(20,14,4,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -407,13 +407,13 @@ body.search-open .menu-btn{display:none}
 .toc-list{list-style:none;margin:0;padding:0}
 .toc-list li{margin:.15rem 0}
 .toc-list a{display:block;color:var(--ink);text-decoration:none;padding:.45rem .55rem;border-radius:.5rem;line-height:1.45;font-size:.95rem;transition:background-color .15s ease,transform .15s ease}
-.toc-list a:hover{background:var(--paper-2);transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.toc-list a:hover{background:var(--paper-2);transform:translateX(3px)}}
 .toc-list a.toc-section{font-weight:700;border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem}
 .toc-list a .toc-num{color:var(--accent);margin-right:.35rem}
 .menu-index{list-style:none;margin:0;padding:0}
 .menu-index li{margin:.1rem 0}
 .menu-index a{display:flex;gap:.6rem;color:var(--ink);text-decoration:none;padding:.4rem .55rem;border-radius:.5rem;line-height:1.4;font-size:.93rem;transition:background-color .15s ease,transform .15s ease}
-.menu-index a:hover{background:var(--paper-2);transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.menu-index a:hover{background:var(--paper-2);transform:translateX(3px)}}
 .menu-index a.current{background:var(--paper-2);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
 .menu-index .menu-group{font-family:var(--font-display);font-weight:700;font-size:.92rem;color:var(--muted);padding:.7rem .55rem .2rem}
 .menu-index .menu-num{flex:none;width:1.9rem;text-align:right;color:var(--accent);font-weight:600;font-size:.88rem}
@@ -434,7 +434,7 @@ body.search-open .menu-btn{display:none}
 .search-meta .search-status{flex:1;min-width:0;margin:.55rem 0 0}
 .search-nav{display:flex;align-items:center;gap:.35rem;margin-top:.55rem;flex:none}
 .search-nav button{width:1.9rem;height:1.9rem;border-radius:999px;border:1px solid var(--line);background:var(--pill-ghost-bg);color:var(--ink);cursor:pointer;font-size:1.15rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
-.search-nav button:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.search-nav button:hover{border-color:var(--accent)}}
 .search-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #searchPos{font-size:.85rem;color:var(--muted);min-width:3.2rem;text-align:center}
 /* The match the reader is standing on reads darker than the rest. */
@@ -442,7 +442,7 @@ body.search-open .menu-btn{display:none}
 html[data-theme="dark"] .lesson-body mark.hit.current{background:#C9A44C;color:#171208}
 /* Raised buttons, site-wide, with a small press: a quiet lift on hover and
    a short settle on tap, so the interface stops feeling flat. Kept subtle
-   on purpose — Pergamena, not a toy. */
+   on purpose, Pergamena, not a toy. */
 .search-toggle,.lang-cycle,.theme-toggle,.text-size-btn,.to-top,.menu-btn,.clear-btn,.lesson-nav a,.search-nav button{
   box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
   transition:transform .15s ease,box-shadow .15s ease,opacity .2s ease,background-color .15s ease,color .15s ease,border-color .15s ease;
@@ -477,4 +477,1270 @@ html[data-theme="dark"] .search-toggle,html[data-theme="dark"] .lang-cycle,html[
   .lesson-body{padding:0 .5rem 2rem}
   .lesson-nav{padding:0 .5rem 2.5rem}
   .lesson-nav-top{padding:0 .5rem 1.4rem}
+}
+
+/* ---------- Native-feel baseline (mobile-native, Dec 2026) ----------
+   Platform layer only: removes the "website in a phone" tells without
+   touching layout or identity. Each line exists for the reason noted. */
+html{
+  -webkit-tap-highlight-color:transparent; /* no gray flash on tap */
+  -webkit-text-size-adjust:100%; /* no font inflation in landscape */
+  overscroll-behavior:none; /* no pull-to-refresh / whole-page rubber band */
+  color-scheme:light; /* scrollbars and form controls follow the theme */
+}
+html[data-theme="dark"]{color-scheme:dark}
+button,a,[role="button"]{touch-action:manipulation} /* no double-tap-zoom tap delay */
+button,[role="button"]{
+  -webkit-user-select:none;user-select:none; /* long-press must not select control labels */
+  -webkit-touch-callout:none;
+}
+.brand,.lesson,.toc-list a,.menu-index a,.lesson-nav a{-webkit-touch-callout:none}
+::selection{background:rgba(201,164,76,.38)} /* gold-tinted selection, not browser blue */
+.search input{caret-color:var(--accent)}
+/* Touch press feedback where hover used to speak (hover is gated above) */
+.lesson:active,.toc-list a:active,.menu-index a:active{background:var(--paper-2)}
+
+/* ---------- Layer 2: mobile app shell (Dec 2026) ----------
+   Bottom tab bar, bottom sheets and an iOS-style nav bar on phones;
+   desktop keeps the floating bar exactly as before. Page changes use
+   cross-document view transitions where the browser supports them
+   (progressive enhancement: unsupported browsers navigate normally). */
+@view-transition{navigation:auto}
+@keyframes vt-out{to{opacity:0;transform:translateX(-14px)}}
+@keyframes vt-in{from{opacity:0;transform:translateX(14px)}}
+::view-transition-old(root){animation:vt-out .22s ease-out both}
+::view-transition-new(root){animation:vt-in .26s ease-out both}
+.stickybar{view-transition-name:appbar}
+.tabbar{view-transition-name:tabbar}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+.tabbar,.sheet,.sheet-scrim,.nav-back,.nav-title{display:none}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* App bar: brand on home, back + title on lesson pages. The round
+     control buttons move into the tab bar and settings sheet. */
+  .controls{display:none}
+  body[data-page="lesson"] .brand{display:none}
+  .nav-back{
+    display:inline-flex;align-items:center;gap:.1rem;flex:none;
+    color:var(--accent);text-decoration:none;font-size:1rem;
+    padding:.45rem .2rem;margin-left:-.2rem;
+  }
+  .nav-title{
+    display:block;flex:1;min-width:0;text-align:center;
+    font-family:var(--font-display);font-weight:700;font-size:1rem;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .topbar{justify-content:flex-start}
+  body[data-page="home"] .topbar{justify-content:center}
+  .brand .logo-mark{width:2.1rem;height:2.1rem}
+  /* Room for the tab bar at the foot of every page */
+  body{padding-bottom:calc(3.9rem + env(safe-area-inset-bottom,0px))}
+  .to-top,.menu-btn{display:none}
+  /* Menu panel must cover the tab bar */
+  .menu-overlay{z-index:70}
+  .menu-panel{z-index:71;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+  /* Eyebrow fits one line on narrow phones */
+  .lesson-head .eyebrow{letter-spacing:.1em;font-size:.75rem}
+
+  /* Bottom tab bar, thumb zone, safe-area aware */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;
+    background:color-mix(in srgb,var(--paper) 88%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line-soft);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    background:none;border:0;padding:.5rem 0 .45rem;cursor:pointer;
+    color:var(--muted);font-family:var(--font-body);font-size:.68rem;
+    text-decoration:none;
+    transition:color .12s ease-out,transform .12s ease-out;
+  }
+  .tab svg{width:24px;height:24px}
+  .tab:active{transform:scale(.94)}
+  .tab.active{color:var(--accent);font-weight:700}
+
+  /* Bottom sheets: search drawer and settings share the shape */
+  .sheet-scrim{
+    display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(23,18,8,.45);
+    opacity:0;pointer-events:none;transition:opacity .24s ease-out;
+  }
+  .sheet-scrim.open{opacity:1;pointer-events:auto}
+  .sheet,.search-drawer{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    max-width:none;margin:0;
+    background:var(--paper);color:var(--ink);
+    border-radius:20px 20px 0 0;
+    border-top:1px solid var(--line-soft);
+    box-shadow:0 -12px 40px rgba(46,36,24,.22);
+    padding:.7rem 1.25rem calc(1.3rem + env(safe-area-inset-bottom,0px));
+    transform:translateY(105%);
+    transition:transform .3s cubic-bezier(.32,.72,.24,1);
+    max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;
+  }
+  .sheet{display:block}
+  .sheet.open,.search-drawer.sheet-open{transform:none}
+  .sheet-grab,.search-drawer::before{
+    content:"";display:block;width:40px;height:5px;border-radius:99px;
+    background:var(--line);margin:.1rem auto 1rem;
+  }
+  .sheet h3{font-family:var(--font-display);font-size:1.3rem;margin:.1rem 0 .6rem}
+  .set-row{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 0;border-bottom:1px solid var(--line-soft);font-size:1.05rem;
+  }
+  .set-row:last-child{border-bottom:0}
+  .seg{
+    display:flex;background:var(--paper-2);border:1px solid var(--line-soft);
+    border-radius:10px;padding:3px;flex:none;
+  }
+  .seg button{
+    border:0;background:none;cursor:pointer;
+    font-family:var(--font-body);font-size:.95rem;color:var(--muted);
+    padding:.42rem .85rem;border-radius:8px;
+  }
+  .seg button.on{
+    background:var(--paper);color:var(--ink);font-weight:700;
+    box-shadow:0 1px 4px rgba(46,36,24,.18);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheet,.search-drawer,.sheet-scrim,.tab{transition:none}
+  }
+}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* Controls moved to the tab bar, so the brand name fits again */
+  .brand .brand-name{display:inline}
+  /* Search sheet lives inside the header; lift the header's stacking
+     context above scrim and tab bar while the sheet is open */
+  body.search-open .stickybar{z-index:65}
+}
+
+/* ---------- Preview round 2 fixes (Anh's iPhone feedback, Dec 2026) ---------- */
+/* Scripture quotes arrive wrapped in <code> from the generator, which made
+   them monospace and visually smaller than the body text, so text-size
+   scaling seemed not to touch them. Quotes are book text: serif, same
+   scale path as everything else. */
+.lesson-body blockquote{font-size:1.05rem}
+.lesson-body blockquote code{font-family:inherit;font-size:inherit}
+.lesson-pager{display:none}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* 1. Home top bar: no card. The masthead logo is the header; once it
+     scrolls away a compact logo pill fades in, fixed top-center. */
+  .stickybar.is-hidden{transform:none}
+  body[data-page="home"] .stickybar{
+    background:transparent;border-color:transparent;box-shadow:none;
+    pointer-events:none;
+  }
+  body[data-page="home"] .search-drawer{pointer-events:auto}
+  body[data-page="home"] .brand{
+    pointer-events:none;opacity:0;transform:translateY(-8px) scale(1.12);
+    background:color-mix(in srgb,var(--paper-2) 88%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid var(--line-soft);border-radius:999px;
+    padding:.3rem .95rem .3rem .35rem;
+    box-shadow:0 6px 22px rgba(46,36,24,.16);
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  body[data-page="home"].scrolled .brand{
+    pointer-events:auto;opacity:1;transform:none;
+  }
+  /* Lesson nav bar stays (back + title carry function), just slimmer */
+  body[data-page="lesson"] .stickybar-inner{padding-top:.4rem;padding-bottom:.4rem}
+
+  /* 2. Search sheet lifts with the keyboard (JS sets bottom) */
+  .search-drawer{transition:transform .3s cubic-bezier(.32,.72,.24,1),bottom .25s ease}
+
+  /* 3. Contents menu becomes a bottom sheet, like search/settings */
+  .menu-panel{
+    top:auto;left:0;right:0;bottom:0;width:auto;max-height:86dvh;
+    border-left:0;border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0;
+    transform:translateY(105%);
+    transition:transform .3s cubic-bezier(.32,.72,.24,1);
+    padding:.7rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -12px 40px rgba(46,36,24,.22);
+  }
+  .menu-panel.open{transform:none}
+  .menu-panel::before{
+    content:"";display:block;width:40px;height:5px;border-radius:99px;
+    background:var(--line);margin:.1rem auto .9rem;
+  }
+
+  /* 4. Settings text a step smaller */
+  .sheet h3{font-size:1.15rem}
+  .set-row{font-size:.98rem;padding:.7rem 0}
+  .seg button{font-size:.9rem;padding:.38rem .75rem}
+
+  /* 5. Back-to-top returns, floating above the tab bar (and pager) */
+  .to-top{
+    display:flex;z-index:48;
+    bottom:calc(3.5rem + env(safe-area-inset-bottom,0px) + .8rem);
+  }
+  body[data-page="lesson"] .to-top{
+    bottom:calc(3.5rem + 3.1rem + env(safe-area-inset-bottom,0px) + .8rem);
+  }
+
+  /* 7. Persistent prev/next pager above the tab bar; tucks away while
+     reading down, returns on scroll up. Top mini-nav retires on mobile
+     so prev/next lives in exactly one persistent place. */
+  .lesson-nav-top{display:none}
+  body[data-page="lesson"]{padding-bottom:calc(3.5rem + 3.1rem + env(safe-area-inset-bottom,0px))}
+  .lesson-pager{
+    position:fixed;left:0;right:0;z-index:49;
+    bottom:calc(3.5rem + env(safe-area-inset-bottom,0px));
+    display:flex;justify-content:space-between;align-items:center;
+    background:color-mix(in srgb,var(--paper) 90%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line-soft);
+    padding:.45rem .7rem;
+    transition:transform .25s ease;
+  }
+  body.pager-hidden .lesson-pager{transform:translateY(115%)}
+  .lesson-pager a{
+    color:var(--accent);text-decoration:none;font-weight:700;
+    font-size:.98rem;padding:.4rem .65rem;border-radius:999px;
+    background:var(--pill-ghost-bg);border:1px solid var(--line-soft);
+  }
+  .lesson-pager a:active{transform:scale(.96)}
+  @media (prefers-reduced-motion:reduce){
+    body[data-page="home"] .brand,.menu-panel,.lesson-pager{transition:none}
+  }
+}
+
+/* ---------- Preview round 3 fixes (Anh's iPhone feedback) ---------- */
+.sheet-cancel{display:none}
+.nav-step{display:none}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* 1. Search becomes a top bar (iOS Mail/Safari pattern): the field is
+     pinned where the keyboard can never cover it. Slides down from the
+     top, swipe up or Cancel to dismiss. */
+  .search-drawer{
+    top:0;bottom:auto;left:0;right:0;z-index:60;
+    border-radius:0 0 20px 20px;border-top:0;
+    border-bottom:1px solid var(--line);
+    transform:translateY(-105%);
+    transition:transform .3s cubic-bezier(.32,.72,.24,1);
+    padding:calc(.9rem + env(safe-area-inset-top,0px)) 1.25rem 1.15rem;
+    max-height:70dvh;overflow-y:auto;overscroll-behavior:contain;
+    box-shadow:0 14px 40px rgba(46,36,24,.22);
+  }
+  body.search-open .search-drawer.sheet-open{transform:none}
+  .search-drawer::before{display:none}
+  .sheet-cancel{
+    display:inline-flex;align-items:center;flex:none;
+    background:none;border:0;color:var(--accent);
+    font-family:var(--font-body);font-size:1rem;font-weight:700;
+    padding:.4rem .2rem;cursor:pointer;
+  }
+  .sheet-cancel:active{opacity:.55}
+
+  /* 2. Sheets contain their own scroll; background is JS-locked. */
+  .sheet,.menu-panel{overscroll-behavior:contain}
+  .sheet-grab{touch-action:none;padding:.35rem 0;margin-top:-.35rem}
+  .sheet h3{touch-action:none}
+  .search-drawer .search label{touch-action:none}
+  .sheet.dragging,.menu-panel.dragging,.search-drawer.dragging{transition:none}
+
+  /* 4. A-/A+ press feedback + live percentage readout */
+  .seg button:active{background:var(--accent);color:var(--accent-ink)}
+  .seg-val{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:3.4rem;padding:.38rem .2rem;font-size:.9rem;
+    color:var(--muted);font-variant-numeric:tabular-nums;
+  }
+
+  /* 5. Lesson title bar: prev/next chevrons flank the title; the bottom
+     pager is gone. */
+  .nav-step{
+    display:flex;align-items:center;justify-content:center;flex:none;
+    width:2.5rem;height:2.5rem;border-radius:999px;
+    border:1px solid var(--line-soft);background:var(--pill-ghost-bg);
+    color:var(--accent);text-decoration:none;
+  }
+  .nav-step:active{transform:scale(.94);background:var(--paper-2)}
+  .nav-title{flex:1;min-width:0;text-align:center}
+  .lesson-pager{display:none!important}
+  body[data-page="lesson"]{padding-bottom:calc(2.9rem + env(safe-area-inset-bottom,0px))}
+
+  /* 6. Tab bar: icons only, auto-hides while reading down. */
+  .tabbar{
+    padding:.55rem .4rem calc(.55rem + env(safe-area-inset-bottom,0px));
+    transition:transform .28s ease;
+  }
+  body.tabbar-hidden .tabbar{transform:translateY(115%)}
+  .tab{position:relative;padding:.15rem 0}
+  .tab svg{width:26px;height:26px}
+  .tab span{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  body{padding-bottom:calc(2.9rem + env(safe-area-inset-bottom,0px))}
+  .to-top{bottom:calc(2.9rem + env(safe-area-inset-bottom,0px) + .8rem)}
+  body[data-page="lesson"] .to-top{bottom:calc(2.9rem + env(safe-area-inset-bottom,0px) + .8rem)}
+  @media (prefers-reduced-motion:reduce){
+    .tabbar,.search-drawer{transition:none}
+  }
+}
+
+/* ---------- Preview round 4 fixes (Anh's iPhone feedback) ---------- */
+/* 5. Selection: solid gold, unmistakable against the parchment. */
+::selection{background:#C9A44C;color:#241A08}
+::-moz-selection{background:#C9A44C;color:#241A08}
+/* Search drawer now lives at body level: on desktop it is a floating
+   panel under the bar instead of expanding inside the header card. */
+.search-drawer{
+  position:fixed;z-index:60;
+  top:calc(env(safe-area-inset-top,0px) + 5.4rem);
+  left:50%;transform:translateX(-50%);
+  width:min(44rem,calc(100vw - 2rem));max-width:none;margin:0;
+  background:var(--paper-2);color:var(--ink);
+  border:1px solid var(--line-soft);border-radius:1.25rem;
+  box-shadow:0 18px 44px rgba(46,36,24,.22);
+  padding:1rem 1.25rem 1.1rem;
+}
+/* 1. Contents menu: two clearly separated collapsible blocks, current
+   position marked with an arrow. */
+.menu-panel::before{display:none}
+.menu-block{border-top:1px solid var(--line);margin-top:.7rem;padding-top:.35rem}
+.menu-block:first-of-type{border-top:0;margin-top:.2rem}
+.menu-section-btn{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  background:none;border:0;cursor:pointer;padding:.55rem .2rem;
+  font-family:var(--font-display);font-size:1rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+}
+.menu-section-btn .chev{transition:transform .25s ease;font-size:.85rem}
+.menu-block.collapsed .menu-section-btn .chev{transform:rotate(-90deg)}
+.menu-block.collapsed .menu-block-body{display:none}
+.toc-list a.here{
+  background:var(--paper-2);font-weight:700;color:var(--accent);
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+.toc-list a.here::before{content:"▸ ";color:var(--accent)}
+.menu-index a.current::before{content:"▸";color:var(--accent);flex:none}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* Search top bar keeps its round-3 shape at body level. */
+  .search-drawer{
+    top:0;left:0;right:0;width:auto;
+    transform:translateY(-105%);
+    border-radius:0 0 20px 20px;
+    background:var(--paper);
+    padding:calc(.9rem + env(safe-area-inset-top,0px)) 1.25rem 1.15rem;
+  }
+  body.search-open .search-drawer.sheet-open{transform:none}
+  /* 2. Title bar and tab bar hide/show together (scroll + tap). */
+  body.bars-hidden .tabbar{transform:translateY(115%)}
+  body.bars-hidden[data-page="lesson"] .stickybar{transform:translateY(calc(-100% - 1rem))}
+  .stickybar{transition:transform .28s ease,background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
+  @media (prefers-reduced-motion:reduce){
+    .menu-section-btn .chev{transition:none}
+  }
+}
+
+/* ---------- Preview round 5 fixes (Anh's iPhone feedback) ---------- */
+/* 4. Selection, strongest form. */
+*::selection{background:#C9A44C;color:#241A08}
+*::-moz-selection{background:#C9A44C;color:#241A08}
+/* 5. Paper grain: a whisper of noise over the parchment, like a printed
+   page instead of a flat screen fill. */
+body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+/* 6. Theme switch: a sliding toggle with sun/moon, no text. */
+.theme-switch{
+  position:relative;flex:none;width:3.6rem;height:2rem;border-radius:999px;
+  border:1px solid var(--line-soft);background:var(--paper-2);
+  cursor:pointer;padding:0;transition:background-color .25s ease;
+}
+.theme-switch .ts-thumb{
+  position:absolute;top:2px;left:2px;width:1.55rem;height:1.55rem;
+  border-radius:999px;background:var(--paper);
+  border:1px solid var(--line-soft);
+  box-shadow:0 2px 6px rgba(46,36,24,.22);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:var(--accent);
+  transition:transform .25s cubic-bezier(.32,.72,.24,1);
+}
+.theme-switch .ts-moon{display:none}
+.theme-switch[aria-checked="true"]{background:var(--accent)}
+.theme-switch[aria-checked="true"] .ts-thumb{transform:translateX(1.55rem)}
+.theme-switch[aria-checked="true"] .ts-sun{display:none}
+.theme-switch[aria-checked="true"] .ts-moon{display:inline}
+.theme-switch:active .ts-thumb{transform:scale(.92)}
+.theme-switch[aria-checked="true"]:active .ts-thumb{transform:translateX(1.55rem) scale(.92)}
+/* 9. Masthead double rule, slimmer. */
+.rule-double{border-top:2px solid color-mix(in srgb,var(--ink) 72%,transparent)}
+.rule-double::after{top:2px;border-top:1px solid color-mix(in srgb,var(--ink) 72%,transparent)}
+/* 10. End-of-lesson prev/next: raised, readable, pressable. */
+.lesson-nav a{
+  background:var(--paper-2);border:1px solid var(--accent);
+  color:var(--accent);font-weight:700;
+  box-shadow:0 .3rem .9rem rgba(46,36,24,.14);
+  transition:transform .12s ease,background-color .12s ease;
+}
+.lesson-nav a:active{transform:scale(.96);background:var(--pill-ghost-bg)}
+/* Desktop: no grab handle in the floating search panel. */
+.search-drawer .sheet-grab{display:none}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* 1. Search joins the other bottom sheets. No keyboard lift and no
+     scroll lock: iOS anchors fixed sheets above the keyboard itself. */
+  .search-drawer{
+    top:auto;bottom:0;left:0;right:0;width:auto;z-index:60;
+    border-radius:20px 20px 0 0;border-bottom:0;
+    border-top:1px solid var(--line-soft);
+    background:var(--paper);
+    transform:translateY(105%);
+    padding:.55rem 1.25rem calc(1.3rem + env(safe-area-inset-bottom,0px));
+    max-height:86dvh;
+    box-shadow:0 -12px 40px rgba(46,36,24,.22);
+  }
+  body.search-open .search-drawer.sheet-open{transform:none}
+  .search-drawer .sheet-grab{display:block}
+  /* 3. Grab handle: thinner line, taller touch zone. Settings sheet
+     drags from anywhere and never chains scroll to the page. */
+  .sheet-grab{
+    box-sizing:content-box;
+    width:36px;height:4px;opacity:.65;
+    padding:.55rem 0;margin:-.55rem auto .55rem;
+    background-clip:content-box;
+  }
+  .sheet{touch-action:none}
+  .menu-panel h2{touch-action:none}
+  /* 7. Lesson title a step smaller. */
+  .nav-title{font-size:.92rem}
+  /* 8. Tab bar: soft top corners and a floating shadow. */
+  .tabbar{
+    border-radius:20px 20px 0 0;
+    border-top:1px solid var(--line-soft);
+    box-shadow:0 -8px 28px rgba(46,36,24,.16);
+  }
+  html[data-theme="dark"] .tabbar{box-shadow:0 -8px 28px rgba(0,0,0,.5)}
+  @media (prefers-reduced-motion:reduce){
+    .theme-switch .ts-thumb{transition:none}
+  }
+}
+
+/* ---------- Preview round 6 (Anh's feedback) ---------- */
+/* 1. Grain up a clear step, and carried onto the floating surfaces so
+   the whole page feels like one sheet of paper. */
+body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
+}
+.stickybar,.tabbar,.sheet,.menu-panel,.search-drawer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .stickybar,html[data-theme="dark"] .tabbar,
+html[data-theme="dark"] .sheet,html[data-theme="dark"] .menu-panel,
+html[data-theme="dark"] .search-drawer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
+}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* 2. Back-to-top: smaller, translucent, quiet. */
+  .to-top{
+    width:2.35rem;height:2.35rem;font-size:1.05rem;
+    background:color-mix(in srgb,var(--accent) 52%,transparent);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+    box-shadow:0 .25rem .8rem rgba(46,36,24,.14);
+    opacity:0;
+  }
+  .to-top.show{opacity:.88}
+  .to-top:active{opacity:1;transform:scale(.94)}
+}
+
+/* ---------- Preview round 7 (Anh's feedback) ---------- */
+/* 2. Grain clearer on light, a touch stronger on dark. */
+body,.stickybar,.tabbar,.sheet,.menu-panel,.search-drawer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.17'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body,html[data-theme="dark"] .stickybar,
+html[data-theme="dark"] .tabbar,html[data-theme="dark"] .sheet,
+html[data-theme="dark"] .menu-panel,html[data-theme="dark"] .search-drawer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+}
+/* Back-to-top quiet everywhere, desktop included. */
+.to-top{
+  width:2.35rem;height:2.35rem;font-size:1.05rem;
+  background:color-mix(in srgb,var(--accent) 52%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  box-shadow:0 .25rem .8rem rgba(46,36,24,.14);
+}
+.to-top.show{opacity:.88}
+.to-top:active{opacity:1;transform:scale(.94)}
+/* Bar controls retire: their actions live in the tab bar (mobile) and
+   the side rail + settings panel (desktop). */
+.controls{display:none}
+.side-rail{display:none}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* Nav steps pinned to the title-bar corners, hiding with the chrome. */
+  .nav-step{
+    position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.05rem);
+    z-index:31;transition:transform .3s ease,opacity .3s ease;
+  }
+  .nav-step-prev{left:1rem}
+  .nav-step-next{right:1rem}
+  body.bars-hidden .nav-step{transform:translateY(-5rem);opacity:0;pointer-events:none}
+}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  /* Desktop in step with mobile: centered bar, lesson title centered,
+     prev/next at the middle of each screen edge, and a side rail , 
+     search above, contents, settings below, whose panels slide in
+     from the right like the contents menu. */
+  .stickybar-inner{justify-content:center}
+  body[data-page="lesson"] .brand{display:none}
+  .nav-title{
+    display:block;font-weight:700;font-size:1.05rem;color:var(--ink);
+    max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    text-align:center;
+  }
+  .nav-step{
+    display:flex;align-items:center;justify-content:center;
+    position:fixed;top:50%;transform:translateY(-50%);z-index:40;
+    width:2.9rem;height:2.9rem;border-radius:999px;
+    background:var(--paper-2);border:1px solid var(--line-soft);
+    color:var(--accent);text-decoration:none;
+    box-shadow:0 .35rem 1.1rem rgba(46,36,24,.16);
+    transition:transform .15s ease,background-color .15s ease;
+  }
+  .nav-step-prev{left:1.2rem}
+  .nav-step-next{right:1.2rem}
+  .nav-step:hover{background:var(--pill-ghost-bg)}
+  .nav-step:active{transform:translateY(-50%) scale(.94)}
+  .menu-btn{display:none}
+  .side-rail{
+    display:flex;flex-direction:column;gap:.8rem;
+    position:fixed;right:1.2rem;top:calc(env(safe-area-inset-top,0px) + 5.5rem);
+    z-index:40;
+  }
+  .rail-btn{
+    width:2.9rem;height:2.9rem;border-radius:999px;
+    border:1px solid var(--line-soft);background:var(--paper-2);
+    color:var(--ink);cursor:pointer;padding:.72rem;
+    box-shadow:0 .35rem 1.1rem rgba(46,36,24,.14);
+    transition:transform .15s ease,background-color .15s ease;
+  }
+  .rail-btn svg{width:100%;height:100%;display:block}
+  .rail-btn:hover{background:var(--pill-ghost-bg)}
+  .rail-btn:active{transform:scale(.94)}
+  /* Search + settings as right-side panels. */
+  .sheet-scrim{
+    display:block;position:fixed;inset:0;z-index:55;
+    background:rgba(23,18,8,.42);opacity:0;pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .sheet-scrim.open{opacity:1;pointer-events:auto}
+  .sheet{
+    display:block;position:fixed;top:0;right:0;bottom:0;z-index:60;
+    width:min(22rem,90vw);background-color:var(--paper);
+    border-left:1px solid var(--line-soft);
+    border-radius:20px 0 0 20px;
+    box-shadow:-.5rem 0 1.5rem rgba(46,36,24,.18);
+    padding:2.2rem 1.6rem 2rem;
+    transform:translateX(105%);pointer-events:none;
+    transition:transform .32s cubic-bezier(.32,.72,.24,1);
+    overflow-y:auto;
+  }
+  .sheet.open{transform:none;pointer-events:auto}
+  .sheet .sheet-grab{display:none}
+  .sheet h3{font-size:1.3rem;margin:0 0 1.2rem}
+  .search-drawer{
+    position:fixed;top:0;right:0;bottom:0;left:auto;z-index:60;
+    width:min(24rem,92vw);max-height:none;
+    background-color:var(--paper);
+    border:0;border-left:1px solid var(--line-soft);
+    border-radius:20px 0 0 20px;
+    box-shadow:-.5rem 0 1.5rem rgba(46,36,24,.18);
+    padding:2.2rem 1.6rem 2rem;overflow-y:auto;
+    transform:translateX(105%);
+    transition:transform .32s cubic-bezier(.32,.72,.24,1);
+  }
+  .search-drawer.sheet-open{transform:none}
+  .search-drawer .sheet-cancel{display:inline-flex}
+  @media (prefers-reduced-motion:reduce){
+    .sheet,.search-drawer,.sheet-scrim{transition:none}
+  }
+}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  /* Settings rows inside the desktop side panel. */
+  .sheet h3{font-family:var(--font-display)}
+  .set-row{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 0;border-bottom:1px solid var(--line-soft);font-size:1rem;
+  }
+  .set-row:last-child{border-bottom:0}
+  .seg{
+    display:flex;gap:.25rem;background:var(--paper-2);
+    border:1px solid var(--line-soft);border-radius:999px;padding:.25rem;
+  }
+  .seg button{
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:inherit;font-size:.92rem;padding:.42rem .85rem;border-radius:999px;
+    transition:background-color .15s ease,color .15s ease,transform .12s ease;
+  }
+  .seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  .seg button:active{background:var(--accent);color:var(--accent-ink);transform:scale(.94)}
+  .seg .seg-val{
+    align-self:center;min-width:3.2rem;text-align:center;
+    font-size:.92rem;font-weight:700;color:var(--ink);
+  }
+}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  /* Top mini-nav retires on desktop too: side chevrons + rail cover it. */
+  .lesson-topnav{display:none}
+}
+
+/* ---------- Preview round 8 (Anh's feedback) ---------- */
+/* Reading preferences: width + line spacing variables, grain levels. */
+:root{--read-width:54rem;--read-leading:1.75}
+.lesson-body{max-width:var(--read-width)}
+.contents{max-width:var(--read-width)}
+.intro{max-width:calc(var(--read-width) * .82)}
+.lesson-body p,.lesson-body li,.lesson-body blockquote{line-height:var(--read-leading)}
+html[data-grain="off"] body,html[data-grain="off"] .stickybar,
+html[data-grain="off"] .tabbar,html[data-grain="off"] .sheet,
+html[data-grain="off"] .menu-panel,html[data-grain="off"] .search-drawer{
+  background-image:none;
+}
+html[data-grain="soft"] body,html[data-grain="soft"] .stickybar,
+html[data-grain="soft"] .tabbar,html[data-grain="soft"] .sheet,
+html[data-grain="soft"] .menu-panel,html[data-grain="soft"] .search-drawer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+/* Home: no bar card at all, only a small translucent logo pill in the
+   center once the masthead has scrolled away (mobile and desktop). */
+body[data-page="home"] .stickybar{
+  background:transparent;background-image:none;border:0;box-shadow:none;
+  pointer-events:none;
+}
+body[data-page="home"] .stickybar-inner{justify-content:center}
+body[data-page="home"] .brand{
+  pointer-events:auto;display:inline-flex;align-items:center;gap:.55rem;
+  padding:.35rem 1rem .35rem .4rem;border-radius:999px;
+  background:color-mix(in srgb,var(--paper-2) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line-soft);
+  box-shadow:0 .4rem 1.2rem rgba(46,36,24,.14);
+  opacity:0;transform:translateY(-10px);pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;
+}
+body[data-page="home"].scrolled .brand{opacity:1;transform:none;pointer-events:auto}
+body[data-page="home"] .brand .logo-mark{width:2rem;height:2rem}
+body[data-page="home"] .brand-name{display:inline;font-size:1rem}
+/* Panel close: one small quiet X everywhere. */
+.panel-close{
+  display:none;position:absolute;top:.9rem;right:.9rem;z-index:2;
+  width:2rem;height:2rem;border-radius:999px;
+  border:1px solid var(--line-soft);background:var(--paper-2);
+  color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;
+  align-items:center;justify-content:center;padding:0;
+  transition:transform .12s ease,color .12s ease,background-color .12s ease;
+}
+.panel-close:hover{color:var(--accent);background:var(--pill-ghost-bg)}
+.panel-close:active{transform:scale(.92)}
+.menu-panel .menu-close{
+  width:2rem;height:2rem;font-size:1rem;color:var(--muted);
+  border:1px solid var(--line-soft);background:var(--paper-2);
+  transition:transform .12s ease,color .12s ease,background-color .12s ease;
+}
+.menu-panel .menu-close:hover{color:var(--accent);background:var(--pill-ghost-bg)}
+.menu-panel .menu-close:active{transform:scale(.92)}
+.sheet,.search-drawer{position:fixed}
+/* Search excerpts in the panel. */
+.search-excerpts{display:flex;flex-direction:column;gap:.45rem;margin-top:1rem}
+.excerpt-item{
+  text-align:left;font:inherit;font-size:.95rem;line-height:1.55;
+  color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--line-soft);border-radius:.9rem;
+  padding:.65rem .85rem;cursor:pointer;
+  transition:background-color .12s ease,transform .12s ease;
+}
+.excerpt-item:hover{background:var(--pill-ghost-bg)}
+.excerpt-item:active{transform:scale(.98)}
+.excerpt-flash{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* Nav steps mid-screen like desktop, translucent, hiding with the
+     rest of the chrome so reading stays bare until a tap. */
+  .nav-step{
+    top:50%;width:2.6rem;height:2.6rem;
+    transform:translateY(-50%);
+    background:color-mix(in srgb,var(--paper-2) 78%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 .3rem 1rem rgba(46,36,24,.16);
+    transition:transform .3s ease,opacity .3s ease;
+  }
+  .nav-step-prev{left:.7rem}
+  .nav-step-next{right:.7rem}
+  .nav-step:active{transform:translateY(-50%) scale(.94)}
+  body.bars-hidden .nav-step{opacity:0;pointer-events:none}
+  body.bars-hidden .nav-step-prev{transform:translateY(-50%) translateX(-1.2rem)}
+  body.bars-hidden .nav-step-next{transform:translateY(-50%) translateX(1.2rem)}
+  .search-excerpts{max-height:38dvh;overflow-y:auto;overscroll-behavior:contain}
+}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .panel-close{display:flex}
+  .search-drawer .sheet-cancel{display:none}
+  .menu-panel{border-radius:20px 0 0 20px}
+  .rail-btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  /* Hover tooltips, bilingual, fine pointers only. */
+  [data-tip-en]{position:relative}
+  [data-tip-en]::after{
+    position:absolute;z-index:80;pointer-events:none;
+    background:var(--ink);color:var(--paper);
+    font-size:.8rem;font-weight:600;line-height:1;
+    padding:.45rem .65rem;border-radius:.55rem;white-space:nowrap;
+    opacity:0;transition:opacity .15s ease .35s;
+    box-shadow:0 .3rem .9rem rgba(46,36,24,.25);
+  }
+  body[data-lang="en"] [data-tip-en]::after{content:attr(data-tip-en)}
+  body[data-lang="vi"] [data-tip-vi]::after{content:attr(data-tip-vi)}
+  @media (hover:hover) and (pointer:fine){
+    [data-tip-en]:hover::after{opacity:1}
+  }
+  .side-rail [data-tip-en]::after{right:calc(100% + .7rem);top:50%;transform:translateY(-50%)}
+  .nav-step-prev::after{left:calc(100% + .7rem);top:50%;transform:translateY(-50%)}
+  .nav-step-next::after{right:calc(100% + .7rem);top:50%;transform:translateY(-50%)}
+  .to-top::after{right:calc(100% + .7rem);top:50%;transform:translateY(-50%)}
+  .panel-close::after{right:calc(100% + .55rem);top:50%;transform:translateY(-50%)}
+}
+
+/* ---------- Preview round 9 (Anh's feedback) ---------- */
+/* Tooltip positioning must not disturb fixed/absolute buttons: only
+   the rail buttons need a positioned box for their tooltip. */
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  [data-tip-en]{position:static}
+  .rail-btn{position:relative}
+  .nav-step{position:fixed}
+  .to-top{position:fixed}
+  .panel-close{position:absolute}
+}
+/* One close X: same corner, same size, clear of the heading text. */
+.panel-close,.menu-panel .menu-close{
+  position:absolute;top:1rem;right:1rem;float:none;z-index:3;
+  width:2rem;height:2rem;font-size:1rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.menu-panel h2{padding-right:2.8rem}
+.sheet h3{padding-right:2.8rem}
+.search label{display:block;padding-right:2.8rem}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .panel-close{display:none}
+  .set-row-width{display:none}
+  .search label{padding-right:0}
+}
+/* Masthead logo: a quiet home link that grows and brightens. */
+.logo-home{display:inline-block;border-radius:999px;line-height:0}
+.masthead .logo-mark{
+  transition:transform .35s cubic-bezier(.32,.72,.24,1),filter .35s ease,box-shadow .35s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .logo-home:hover .logo-mark{
+    transform:scale(1.07);filter:brightness(1.09);
+    box-shadow:0 0 44px rgba(201,164,76,.55),0 10px 28px rgba(46,36,24,.26);
+  }
+}
+.logo-home:active .logo-mark{transform:scale(.96);filter:brightness(1.12)}
+@media (prefers-reduced-motion:reduce){
+  .masthead .logo-mark{transition:none}
+}
+
+/* Mobile sheets carry the same close X as desktop panels. */
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .panel-close{display:flex;top:.7rem;right:.9rem}
+  .search label{padding-right:2.8rem}
+}
+
+/* ---------- Preview round 11: search row states ---------- */
+.search input::placeholder{font-size:.88rem;color:var(--muted)}
+.search input::-webkit-search-cancel-button{display:none}
+.search-action,.sheet-cancel{
+  display:inline-flex;align-items:center;gap:.4rem;flex:none;
+}
+.search-action svg,.sheet-cancel svg{width:1.05rem;height:1.05rem;flex:none}
+.search-action[hidden]{display:none}
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .search-drawer .sheet-cancel{
+    display:inline-flex;align-items:center;
+    border:1px solid var(--line-soft);background:var(--paper-2);
+    color:var(--muted);border-radius:999px;cursor:pointer;
+    font:inherit;font-size:.92rem;padding:.5rem .9rem;
+    transition:color .12s ease,background-color .12s ease,transform .12s ease;
+  }
+  .search-drawer .sheet-cancel:hover{color:var(--accent);background:var(--pill-ghost-bg)}
+  .search-drawer .sheet-cancel:active{transform:scale(.96)}
+}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  /* Icons only on mobile. */
+  .search-action span,.sheet-cancel span{display:none}
+  .search-action,.sheet-cancel{
+    width:2.75rem;height:2.75rem;padding:0;justify-content:center;
+    border-radius:999px;
+  }
+  .sheet-cancel{
+    border:1px solid var(--line-soft);background:var(--paper-2);
+    color:var(--muted);cursor:pointer;
+  }
+  .sheet-cancel:active{transform:scale(.94);color:var(--accent)}
+}
+
+/* ---------- Preview round 12 ---------- */
+/* Three-notch theme switch: light / follow device / dark. */
+.theme-tri{
+  position:relative;display:flex;flex:none;
+  width:6.9rem;height:2.1rem;border-radius:999px;
+  border:1px solid var(--line-soft);background:var(--paper-2);
+  padding:2px;
+}
+.theme-tri .tt-thumb{
+  position:absolute;top:2px;left:2px;
+  width:calc((100% - 4px) / 3);height:calc(100% - 4px);
+  border-radius:999px;background:var(--accent);
+  box-shadow:0 2px 6px rgba(46,36,24,.25);
+  transition:transform .28s cubic-bezier(.32,.72,.24,1);
+}
+.theme-tri[data-value="system"] .tt-thumb{transform:translateX(100%)}
+.theme-tri[data-value="dark"] .tt-thumb{transform:translateX(200%)}
+.theme-tri button{
+  position:relative;z-index:1;flex:1;border:0;background:transparent;
+  color:var(--muted);cursor:pointer;font-size:.95rem;line-height:1;
+  border-radius:999px;padding:0;
+  transition:color .2s ease,transform .12s ease;
+}
+.theme-tri button[aria-checked="true"]{color:var(--accent-ink)}
+.theme-tri button:active{transform:scale(.9)}
+@media (prefers-reduced-motion:reduce){
+  .theme-tri .tt-thumb{transition:none}
+}
+/* Nav arrows share the back-to-top material: translucent gold. */
+.nav-step{
+  background:color-mix(in srgb,var(--accent) 52%,transparent);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  color:var(--accent-ink);
+  box-shadow:0 .25rem .8rem rgba(46,36,24,.14);
+  opacity:.88;
+}
+.nav-step:hover{opacity:1;background:color-mix(in srgb,var(--accent) 68%,transparent)}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  /* Side buttons a step smaller, more delicate. */
+  .rail-btn{width:2.45rem;height:2.45rem;padding:.6rem}
+  .nav-step{width:2.45rem;height:2.45rem}
+  .to-top{width:2.2rem;height:2.2rem;font-size:1rem}
+  .side-rail{gap:.65rem}
+}
+
+/* ---------- Preview round 13 ---------- */
+/* Chrome-off: every floating control steps aside (screenshots, pure
+   reading); a tap or click on the page brings them back. */
+body.chrome-off .side-rail,body.chrome-off .nav-step,
+body.chrome-off .to-top,body.chrome-off .tabbar{
+  opacity:0 !important;pointer-events:none !important;
+}
+.side-rail,.nav-step{transition:opacity .3s ease,transform .3s ease}
+body.chrome-off .stickybar{transform:translateY(calc(-100% - 1rem));opacity:0;pointer-events:none}
+body[data-page="home"].chrome-off .brand{opacity:0 !important;pointer-events:none !important}
+/* Reading progress: percent at the bar's right edge, hairline under it. */
+.read-progress{
+  position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);
+  font-size:.8rem;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.read-progress-bar{
+  position:absolute;left:1.25rem;bottom:-1px;height:2px;width:0;
+  max-width:calc(100% - 2.5rem);
+  background:var(--accent);border-radius:999px;opacity:.75;
+  transition:width .15s linear;
+}
+.stickybar{overflow:visible}
+.stickybar-inner{position:relative}
+/* Text-size seg: plain + and - around the percent. */
+.seg-size button{font-size:1.15rem;font-weight:700;min-width:2.4rem}
+.seg-size .seg-val{min-width:3.4rem}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  /* Panels: no horizontal scrollbar, smaller text. */
+  .sheet,.search-drawer{overflow-x:hidden;font-size:.95rem}
+  .sheet h3{font-size:1.15rem}
+  .set-row{font-size:.95rem;padding:.7rem 0}
+  .seg button{font-size:.88rem}
+  .search label{font-size:.95rem}
+  .excerpt-item{font-size:.9rem}
+  .search-status{font-size:.88rem}
+}
+
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .set-row{flex-wrap:wrap;row-gap:.45rem}
+  .set-row .seg,.set-row .theme-tri{margin-left:auto}
+}
+
+/* Mobile title reserves room for the progress percent. */
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .nav-title{padding:0 3.4rem}
+  .read-progress{right:.95rem;font-size:.75rem}
+}
+
+/* ---------- Preview round 15 ---------- */
+/* Small emblem before the lesson title, balancing the percent. */
+.nav-logo{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+  display:flex;line-height:0;border-radius:999px;
+}
+.nav-logo img{
+  width:1.65rem;height:1.65rem;object-fit:cover;border-radius:999px;
+  border:1px solid var(--line-soft);background:#FAF5EA;
+}
+.nav-logo:active{transform:translateY(-50%) scale(.92)}
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .nav-title{padding:0 4rem}
+}
+/* One translucent material for every bar: lesson title bar and the
+   bottom tab bar match the home pill. */
+body[data-page="lesson"] .stickybar{
+  background:color-mix(in srgb,var(--paper-2) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.tabbar{
+  background:color-mix(in srgb,var(--paper-2) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+
+/* ---------- 404 landing ---------- */
+.notfound{
+  max-width:38rem;margin:0 auto;text-align:center;
+  padding:clamp(2.5rem,8vh,5rem) 1.25rem 4rem;
+}
+.notfound-logo{width:6rem;height:6rem;margin:0 auto 1.4rem}
+.notfound .eyebrow{margin:0 0 .4rem}
+.notfound-code{
+  margin:0;font-size:clamp(4.5rem,16vw,7rem);line-height:1;
+  font-weight:700;color:var(--accent);letter-spacing:.04em;
+}
+.notfound h1{
+  margin:.6rem 0 0;font-size:clamp(1.5rem,5vw,2rem);line-height:1.25;
+}
+.notfound-rule{max-width:12rem;margin:1.6rem auto}
+.notfound-text{margin:0 auto;max-width:30rem;line-height:1.75;color:var(--muted)}
+.notfound-actions{
+  display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;
+  margin-top:2rem;
+}
+.notfound-parts{
+  display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;
+  margin-top:2.6rem;font-size:.92rem;color:var(--muted);
+}
+.notfound-parts a{color:var(--muted);text-decoration:none}
+.notfound-parts a:active{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .notfound-parts a:hover{color:var(--accent);text-decoration:underline}
+}
+
+/* ---------- Step 4 reading customizations ---------- */
+html[data-font="sans"] .lesson-body,
+html[data-font="sans"] .intro,
+html[data-font="sans"] .contents{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-justify="on"] .lesson-body p,
+html[data-justify="on"] .lesson-body li,
+html[data-justify="on"] .lesson-body blockquote,
+html[data-justify="on"] .intro p{
+  text-align:justify;hyphens:auto;
+}
+body.no-autohide .tabbar,body.no-autohide .stickybar{
+  transform:none !important;opacity:1 !important;pointer-events:auto !important;
+}
+body[data-parallel="on"] .lesson-body{display:block !important}
+body[data-parallel="on"] .lesson-body.lang-vi{
+  border-top:1px solid var(--line-soft);padding-top:1.5rem;margin-top:2rem;
+}
+@media (min-width:64rem){
+  body[data-parallel="on"] main{
+    display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;align-items:start;
+  }
+  body[data-parallel="on"] .lesson-head,
+  body[data-parallel="on"] .lesson-nav{grid-column:1 / -1}
+  body[data-parallel="on"] .lesson-body{max-width:none;margin:0}
+  body[data-parallel="on"] .lesson-body.lang-vi{
+    border-top:0;padding-top:0;margin-top:0;
+    border-left:1px solid var(--line-soft);padding-left:3rem;
+  }
+}
+main:has(.notfound){margin-left:auto;margin-right:auto}
+
+/* 404: no back-to-top, quiet back line. */
+body:has(.notfound) .to-top{display:none !important}
+.notfound-back{margin:2.2rem 0 0}
+.notfound-back button{
+  border:0;background:transparent;cursor:pointer;
+  font:inherit;font-size:.95rem;color:var(--muted);padding:.4rem .6rem;
+}
+.notfound-back button:active{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .notfound-back button:hover{color:var(--accent);text-decoration:underline}
+}
+/* Parallel languages is a desktop reading mode. */
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .set-row-parallel{display:none}
+  body[data-parallel="on"] .lesson-body.lang-vi{display:none !important}
+}
+
+/* ---------- Preview round 18 ---------- */
+/* Landscape phones: keep every control clear of the notch. */
+.wrap{
+  padding-left:max(1.25rem,env(safe-area-inset-left,0px));
+  padding-right:max(1.25rem,env(safe-area-inset-right,0px));
+}
+.tabbar{
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+.nav-step-prev{left:calc(.7rem + env(safe-area-inset-left,0px))}
+.nav-step-next{right:calc(.7rem + env(safe-area-inset-right,0px))}
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .nav-step-prev{left:calc(1.2rem + env(safe-area-inset-left,0px))}
+  .nav-step-next{right:calc(1.2rem + env(safe-area-inset-right,0px))}
+  .side-rail{right:calc(1.2rem + env(safe-area-inset-right,0px))}
+}
+.sheet,.search-drawer,.menu-panel{
+  padding-left:max(1.25rem,env(safe-area-inset-left,0px));
+  padding-right:max(1.25rem,env(safe-area-inset-right,0px));
+}
+.to-top{right:calc(1.1rem + env(safe-area-inset-right,0px))}
+/* Settings sheet scrolls on mobile; swipe lives on its handle. */
+.sheet{touch-action:pan-y}
+.sheet .sheet-grab,.sheet h3{touch-action:none}
+/* 404 carries no chrome of its own. */
+body:has(.notfound) .tabbar,body:has(.notfound) .side-rail{display:none !important}
+/* Lesson title bar matches the home pill: same radius, same emblem
+   size, same padding rhythm. */
+body[data-page="lesson"] .stickybar{border-radius:999px}
+.nav-logo{left:.35rem}
+.nav-logo img{width:2rem;height:2rem}
+body[data-page="lesson"] .stickybar-inner{padding:.3rem .95rem}
+
+/* Lesson bar height matches the home pill exactly (45px at base size). */
+body[data-page="lesson"] .stickybar-inner{
+  min-height:2.68rem;display:flex;align-items:center;justify-content:center;
+  padding-top:.3rem;padding-bottom:.3rem;
+}
+body[data-page="lesson"] .nav-title{width:100%}
+
+/* Lesson bar emblem identical to the home pill medallion. */
+.nav-logo img{
+  border:1px solid var(--line);object-fit:contain;padding:.18rem;
+  box-shadow:0 2px 10px rgba(46,36,24,.28);
+}
+html[data-theme="dark"] .nav-logo img{box-shadow:0 2px 10px rgba(0,0,0,.5)}
+
+/* Text size without zoom: iOS Safari does not honor zoom on these
+   containers, so scale the container font and express child sizes
+   in em. Chrome and bars never move. */
+.lesson-body,.lesson-head,.contents,.intro,.facts{
+  zoom:1;font-size:calc(1rem * var(--read-scale));
+}
+.lesson-body p,.lesson-body li{font-size:1.125em}
+.lesson-body p.answer{font-size:1.06em}
+.lesson-body h3.qa{font-size:1.25em}
+.lesson-body .q-num{font-size:1em}
+.lesson-body h3.section{font-size:1.4em}
+.lesson-body h4{font-size:1.1em}
+.lesson-body blockquote{font-size:1.05em}
+.lesson-head .eyebrow{font-size:.82em}
+.lesson-head h1{font-size:clamp(1.7em,5.6vw,2.4em)}
+.intro p{font-size:clamp(1em,2.4vw,1.09em)}
+.intro .note{font-size:1.02em}
+.contents h2{font-size:clamp(1.45em,4.5vw,1.8em)}
+.contents .contents-sub{font-size:1.125em}
+.part-head .part-name{font-size:1.18em}
+.part-head .part-range{font-size:.98em}
+.lesson{font-size:1.04em}
+.lesson-num,.appendix-num{font-size:.95em}
+.facts b{font-size:1.3em}
+.facts span{font-size:.82em}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .intro p{font-size:1em}
+  .lesson{font-size:1em}
+}
+.intro .kicker{font-size:1em}
+.intro h2{font-size:clamp(1.22em,4.2vw,1.45em)}
+
+/* Install entry points: settings row and a quiet home footer line.
+   Both hide once the reader opens the installed app. */
+.install-btn{
+  font:inherit;font-size:.98rem;font-weight:600;color:var(--accent);
+  background:var(--paper-2);border:1px solid var(--line-soft);
+  border-radius:999px;padding:.55rem 1rem;cursor:pointer;flex:none;
+}
+.install-btn:active{transform:scale(.96)}
+.footer-install{display:none;margin-top:.6rem}
+body[data-page="home"] .footer-install{display:block}
+.install-link{
+  font:inherit;font-size:.98rem;color:var(--accent);background:none;
+  border:0;border-bottom:1px solid var(--line);padding:.2rem 0;cursor:pointer;
+}
+body.is-installed .set-row-install,body.is-installed .footer-install{display:none}
+.install-note{color:var(--muted);line-height:1.6;margin:.2rem 0 1rem}
+.install-steps{line-height:1.7;padding-left:1.3rem;margin:0 0 .5rem}
+.install-steps li{margin:.4rem 0}
+
+/* Install, app-store style: a distinct block on the home page and a
+   prominent button in settings. */
+.app-block{display:none}
+body[data-page="home"] .app-block{
+  display:flex;align-items:center;gap:1rem;text-align:left;
+  max-width:36rem;margin:2.6rem auto 0;padding:1rem 1.1rem;
+  background:var(--paper-2);border:1px solid var(--line-soft);
+  border-radius:20px;box-shadow:0 10px 30px rgba(46,36,24,.12);
+}
+.app-block-icon{width:3.5rem;height:3.5rem;border-radius:14px;flex:none;
+  box-shadow:0 4px 14px rgba(46,36,24,.22)}
+.app-block-text{flex:1;min-width:0}
+.app-block-name{font-family:var(--font-display);font-weight:700;font-size:1.12rem;margin:0}
+.app-block-note{color:var(--muted);font-size:.95rem;line-height:1.5;margin:.2rem 0 0}
+.install-btn-big{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font:inherit;font-weight:700;font-size:1rem;flex:none;cursor:pointer;
+  color:var(--accent-ink);background:var(--accent);border:0;
+  border-radius:999px;padding:.7rem 1.3rem;
+  box-shadow:0 6px 18px rgba(128,100,28,.35);
+}
+.install-btn-big:active{transform:scale(.96)}
+.set-row-install{padding:1rem 0 .2rem}
+.set-row-install .install-btn-big{width:100%;padding:.85rem 1.3rem}
+body.is-installed .app-block{display:none}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  body[data-page="home"] .app-block{flex-wrap:wrap}
+  .app-block .install-btn-big{width:100%}
+}
+
+/* Raised gold buttons, one family: install, contents, lesson pager. */
+.install-btn-big{
+  box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
+  transition:transform .15s ease,opacity .2s ease,box-shadow .15s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .install-btn-big:hover{opacity:.94;transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(46,36,24,.26)}
+}
+.install-btn-big:active{transform:translateY(1px)}
+.set-row-install .install-btn-big{
+  width:auto;padding:.6rem 1.2rem;font-size:.98rem;margin-inline:auto;display:flex;
+}
+.set-row-install{text-align:center}
+.lesson-nav a{
+  background:var(--accent);color:var(--accent-ink);border-color:transparent;
+  font-weight:600;padding:.6rem 1.15rem;
+  box-shadow:0 3px 8px rgba(46,36,24,.20),0 1px 2px rgba(46,36,24,.12);
+  transition:transform .15s ease,opacity .2s ease,box-shadow .15s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  .lesson-nav a:hover{opacity:.94;transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(46,36,24,.26)}
+}
+.lesson-nav a:active{transform:translateY(1px)}
+.install-steps{list-style:none;padding-left:0}
+.install-steps li{display:flex;align-items:center;gap:.8rem}
+.step-icon{
+  flex:none;width:2.4rem;height:2.4rem;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--paper-2);border:1px solid var(--line-soft);color:var(--accent);
+}
+
+/* Closing devotion on the home page: second motto, prayer, verse. */
+.closing{display:none}
+body[data-page="home"] .closing{
+  display:block;max-width:40rem;margin:3.2rem auto 0;text-align:center;
+  padding:0 1.1rem;
+}
+.closing .motto{margin-top:0}
+.closing-prayer{margin:2rem 0 0}
+.closing-prayer blockquote{
+  margin:0;border:0;padding:0;font-style:italic;
+  font-size:1.08rem;line-height:1.85;color:var(--ink);
+}
+.closing-prayer figcaption{
+  margin-top:.9rem;color:var(--muted);font-size:.92rem;font-style:normal;
+}
+.closing-verse{margin:2.2rem 0 0;font-size:1.05rem;line-height:1.7}
+.closing-ref{display:block;margin-top:.35rem;color:var(--muted);
+  font-size:.9rem;font-style:italic}
+.closing-line{
+  margin:2.2rem auto 0;max-width:30rem;
+  font-family:var(--font-display);font-size:1.15rem;line-height:1.6;
+}
+
+/* Round 29 polish. */
+.note p{font-size:.85em;color:var(--muted);opacity:.85}
+body[data-page="home"] .closing{font-size:calc(1rem * var(--read-scale))}
+.closing-prayer blockquote{font-size:1.08em}
+.closing-prayer figcaption{font-size:.92em}
+.closing-verse{font-size:1.05em}
+.closing-ref{font-size:.9em}
+.closing-line{color:var(--accent);font-size:1em;letter-spacing:.02em}
+/* A gentle 3D lift for the gold buttons: lit top edge, deep base. */
+.install-btn-big,.pill-link,.lesson-nav a{
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 82%, #fff) 0%,
+    var(--accent) 55%,
+    color-mix(in srgb, var(--accent) 88%, #000) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 3px rgba(0,0,0,.18),
+    0 4px 0 color-mix(in srgb, var(--accent) 62%, #000),
+    0 10px 20px rgba(46,36,24,.28);
+}
+@media (hover:hover) and (pointer:fine){
+  .install-btn-big:hover,.pill-link:hover,.lesson-nav a:hover{
+    transform:translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 -2px 3px rgba(0,0,0,.18),
+      0 6px 0 color-mix(in srgb, var(--accent) 62%, #000),
+      0 14px 26px rgba(46,36,24,.32);
+  }
+}
+.install-btn-big:active,.pill-link:active,.lesson-nav a:active{
+  transform:translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 2px rgba(0,0,0,.2),
+    0 1px 0 color-mix(in srgb, var(--accent) 62%, #000),
+    0 4px 10px rgba(46,36,24,.25);
+}
+
+/* Creed statement between Foreword and facts; home blocks now reveal
+   on scroll like lesson blocks, so the load animation retires. */
+.reveal{animation:none}
+.creed-statement{
+  max-width:42rem;margin:2.8rem auto 0;text-align:center;padding:0 1.1rem;
+  font-size:calc(1.06rem * var(--read-scale));line-height:1.85;
+}
+.creed-statement p{margin:0 0 1.1rem}
+.creed-statement p:last-child{margin-bottom:0}
+.set-version{
+  text-align:center;color:var(--muted);opacity:.75;
+  font-size:.85rem;margin:1rem 0 .2rem;
 }

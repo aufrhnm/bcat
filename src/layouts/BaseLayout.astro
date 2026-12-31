@@ -13,9 +13,18 @@ interface Props {
   searchPhVi: string;
   clearEn: string;
   clearVi: string;
+  /** Mobile app bar (lesson pages): prev/next chevrons + centered title. */
+  navTitleEn?: string;
+  navTitleVi?: string;
+  backHref?: string;
+  prevHref?: string;
+  prevLabelEn?: string;
+  nextHref?: string;
+  nextLabelEn?: string;
+  activeTab?: 'home' | 'contents';
 }
 
-const { title, description, homeHref, searchLabelEn, searchLabelVi, searchPhEn, searchPhVi, clearEn, clearVi } = Astro.props;
+const { title, description, homeHref, searchLabelEn, searchLabelVi, searchPhEn, searchPhVi, clearEn, clearVi, navTitleEn, navTitleVi, backHref, prevHref, prevLabelEn, nextHref, nextLabelEn, activeTab } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -23,80 +32,345 @@ const year = new Date().getFullYear();
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" id="themeColor" content="#FAF5EA" />
+  <script is:inline>
+    // Apply the saved theme before first paint, so moving between
+    // pages in dark mode never flashes light first.
+    try {
+      var themeMode = localStorage.getItem('bcat-theme') || 'system';
+      var darkNow = themeMode === 'dark' ||
+        (themeMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (darkNow) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeColor').setAttribute('content', '#171208');
+      }
+      var font = localStorage.getItem('bcat-font');
+      if (font === 'sans') { document.documentElement.setAttribute('data-font', 'sans'); }
+      if (localStorage.getItem('bcat-justify') !== 'off') {
+        document.documentElement.setAttribute('data-justify', 'on');
+      }
+      var grain = localStorage.getItem('bcat-grain');
+      if (grain) { document.documentElement.setAttribute('data-grain', grain); }
+      var width = localStorage.getItem('bcat-width');
+      if (width) { document.documentElement.style.setProperty('--read-width', width); }
+      var leading = localStorage.getItem('bcat-leading');
+      if (leading) { document.documentElement.style.setProperty('--read-leading', leading); }
+    } catch (e) {}
+  </script>
   <title>{title}</title>
   <link rel="icon" type="image/png" href={LOGO_URL} />
+  <link rel="manifest" href={LOGO_URL.replace('logo.png', 'manifest.webmanifest')} />
+  <link rel="apple-touch-icon" href={LOGO_URL.replace('logo.png', 'apple-touch-icon.png')} />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Baltimore Catechism" />
   <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(LOGO_URL.replace('logo.png', 'og-image.png'), Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
 </head>
-<body data-lang="en">
+<body data-lang="vi" data-page={backHref ? 'lesson' : 'home'}>
+  <script is:inline>
+    try {
+      if (localStorage.getItem('bcat-parallel') === 'on') {
+        document.body.setAttribute('data-parallel', 'on');
+      }
+      if (localStorage.getItem('bcat-autohide') === 'off') {
+        document.body.classList.add('no-autohide');
+      }
+      var savedLang = localStorage.getItem('bcat-lang') || 'vi';
+      if (savedLang === 'vi' || savedLang === 'en') {
+        document.body.setAttribute('data-lang', savedLang);
+        document.documentElement.lang = savedLang;
+      }
+    } catch (e) {}
+  </script>
   <div class="wrap">
     <header class="stickybar" id="stickyBar">
       <div class="stickybar-inner topbar">
         <a class="brand" href={homeHref}>
-          <img class="logo-mark" src={LOGO_URL} alt="Sede Vacante emblem — the umbraculum and crossed keys" width="40" height="40" />
+          <img class="logo-mark" src={LOGO_URL} alt="Sede Vacante emblem, the umbraculum and crossed keys" width="40" height="40" />
           <span class="brand-name">Baltimore Catechism</span>
         </a>
+        {backHref && (
+          <>
+            <a class="nav-logo" href={homeHref} aria-label="Baltimore Catechism / Trang chính"><img src={LOGO_URL} alt="" width="26" height="26" /></a>
+            <div class="nav-title"><span data-en>{navTitleEn}</span><span data-vi>{navTitleVi}</span></div>
+            <span class="read-progress" id="readProgress" aria-hidden="true">0%</span>
+            <span class="read-progress-bar" id="readProgressBar" aria-hidden="true"></span>
+          </>
+        )}
         <div class="controls">
-          <button class="search-toggle" id="searchToggle" type="button" aria-label="Search — Tìm kiếm" aria-expanded="false" aria-controls="searchDrawer"><span aria-hidden="true">⌕</span></button>
-          <button class="lang-cycle" id="langCycle" type="button" data-lang="en" title="Tiếng Việt — switch to Vietnamese" aria-label="Language: English. Switch to Tiếng Việt">
+          <button class="search-toggle" id="searchToggle" type="button" aria-label="Search / Tìm kiếm" aria-expanded="false" aria-controls="searchDrawer"><span aria-hidden="true">⌕</span></button>
+          <button class="lang-cycle" id="langCycle" type="button" data-lang="en" title="Tiếng Việt / switch to Vietnamese" aria-label="Language: English. Switch to Tiếng Việt">
             <svg class="flag-en" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect width="20" height="2" fill="#B22234"/><rect y="4" width="20" height="2" fill="#B22234"/><rect y="8" width="20" height="2" fill="#B22234"/><rect y="12" width="20" height="2" fill="#B22234"/><rect width="9" height="7" fill="#3C3B6E"/></svg>
             <svg class="flag-vi" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#DA251D"/><path d="M10 3.6l1.05 3.23h3.4l-2.75 2 1.05 3.23L10 10.07l-2.75 1.99 1.05-3.23-2.75-2h3.4z" fill="#FFDE00"/></svg>
             <span class="sr-only">Language</span>
           </button>
-          <button class="text-size-btn" id="textDec" type="button" aria-label="Decrease text size — Giảm cỡ chữ">A−</button>
-          <button class="text-size-btn" id="textInc" type="button" aria-label="Increase text size — Tăng cỡ chữ">A+</button>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark — Chuyển sáng / tối">
+          <button class="text-size-btn" id="textDec" type="button" aria-label="Decrease text size / Giảm cỡ chữ">A−</button>
+          <button class="text-size-btn" id="textInc" type="button" aria-label="Increase text size / Tăng cỡ chữ">A+</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark / Chuyển sáng / tối">
             <span class="sun" aria-hidden="true">☾</span><span class="moon" aria-hidden="true">☀</span>
           </button>
         </div>
       </div>
-      <div class="search-drawer" id="searchDrawer" hidden>
-        <div class="search">
-          <label for="searchInput" id="searchLabel"><span data-en>{searchLabelEn}</span><span data-vi>{searchLabelVi}</span></label>
-          <div class="search-row">
-            <input type="search" id="searchInput" autocomplete="off" placeholder={searchPhEn} data-ph-en={searchPhEn} data-ph-vi={searchPhVi} />
-            <button type="button" class="clear-btn" id="searchClear"><span data-en>{clearEn}</span><span data-vi>{clearVi}</span></button>
-          </div>
-          <div class="search-meta">
-            <p class="search-status" id="searchStatus" aria-live="polite"></p>
-            <div class="search-nav" id="searchNav" hidden>
-              <button type="button" id="searchPrev" aria-label="Previous result — Kết quả trước">‹</button>
-              <span id="searchPos" aria-live="polite"></span>
-              <button type="button" id="searchNext" aria-label="Next result — Kết quả sau">›</button>
-            </div>
-          </div>
-        </div>
-      </div>
     </header>
+    {backHref && (
+      <>
+        <a class="nav-step nav-step-prev" href={prevHref} data-tip-en={prevLabelEn} data-tip-vi={`Bài trước: ${prevLabelEn}`} aria-label={`Previous / Bài trước: ${prevLabelEn}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <a class="nav-step nav-step-next" href={nextHref} data-tip-en={nextLabelEn} data-tip-vi={`Bài sau: ${nextLabelEn}`} aria-label={`Next / Bài sau: ${nextLabelEn}`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </>
+    )}
     <main>
       <slot />
     </main>
+      <div class="app-block">
+        <img class="app-block-icon" src={LOGO_URL.replace('logo.png', 'icon-192.png')} alt="" width="56" height="56" />
+        <div class="app-block-text">
+          <p class="app-block-name"><span data-en>Baltimore Catechism</span><span data-vi>Giáo Lý Baltimore</span></p>
+          <p class="app-block-note">
+            <span data-en>Now available as an app. Install once, and open it to read anytime, even without a connection.</span>
+            <span data-vi>Hiện đã có ứng dụng. Cài một lần, mở ra đọc bất cứ lúc nào, kể cả khi không có mạng.</span>
+          </p>
+        </div>
+        <button type="button" class="install-btn-big" data-install>
+          <span data-en>Install app</span><span data-vi>Cài ứng dụng</span>
+        </button>
+      </div>
+    <section class="closing">
+      <div class="motto">
+        <span class="motto-latin">Deus Caritas Est Lux Vera</span>
+        <span class="motto-tr"><span data-en>God is Love, the True Light</span><span data-vi>Thiên Chúa là Tình yêu, là Ánh sáng chân thật</span></span>
+      </div>
+      <figure class="closing-prayer">
+        <blockquote>
+          <span data-en>Sweet Jesus, O good Jesus, since I long for it, and implore it of Thee with my whole soul, grant me Thy chaste and holy love, that it may fill me, hold me, possess me, completely. And grant me that visible sign of Thy love, a cleansing, ever-flowing fountain of tears.</span>
+          <span data-vi>Lạy Chúa Giêsu ngọt ngào, lạy Chúa Giêsu nhân lành, như lòng con khao khát và hết linh hồn con kêu xin, xin ban cho con tình yêu thánh thiện và trong sạch của Chúa, để tình yêu ấy lấp đầy con, gìn giữ con, chiếm hữu trọn vẹn con. Và xin ban cho con dấu chỉ hữu hình của tình yêu Chúa, một nguồn nước mắt thanh tẩy tuôn chảy không ngừng.</span>
+        </blockquote>
+        <figcaption>
+          <span data-en>Prayer for the Gift of Tears, after St. Augustine</span>
+          <span data-vi>Lời nguyện xin ơn nước mắt, theo thánh Augustine</span>
+        </figcaption>
+      </figure>
+      <p class="closing-verse">
+        <span data-en>“Jesus Christ, yesterday, and today; and the same for ever.”</span>
+        <span data-vi>“Đức Giêsu Kitô hôm qua, hôm nay, và cho đến muôn đời vẫn là một.”</span>
+        <span class="closing-ref"><span data-en>Hebrews 13:8</span><span data-vi>Do Thái 13,8</span></span>
+      </p>
+      <p class="closing-line">
+        <span data-en>An old catechism, but the true faith never changes…</span>
+        <span data-vi>Một cuốn giáo lý cũ, nhưng đức tin chân thật không bao giờ thay đổi…</span>
+      </p>
+    </section>
     <footer class="reveal">
       <p>© {year}</p>
       <p class="crafted"><span data-en>Maintained by Augustine</span><span data-vi>Do Augustine gìn giữ</span></p>
     </footer>
   </div>
-  <button class="to-top" id="toTop" type="button" aria-label="Back to top — Về đầu trang">↑</button>
+      <div class="search-drawer" id="searchDrawer" hidden>
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <button class="panel-close" id="searchClose" type="button" data-tip-en="Close" data-tip-vi="Đóng" aria-label="Close / Đóng">×</button>
+        <div class="search">
+          <label for="searchInput" id="searchLabel"><span data-en>{searchLabelEn}</span><span data-vi>{searchLabelVi}</span></label>
+          <div class="search-row">
+            <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search" placeholder={searchPhEn} data-ph-en={searchPhEn} data-ph-vi={searchPhVi} />
+            <button type="button" class="clear-btn search-action" id="searchAction" data-tip-en="Search" data-tip-vi="Tìm kiếm" aria-label="Search / Tìm kiếm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <span data-en>Search</span><span data-vi>Tìm</span>
+            </button>
+            <button type="button" class="clear-btn search-action" id="searchClear" data-tip-en="Clear" data-tip-vi="Xoá" aria-label="Clear / Xoá" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <span data-en>{clearEn}</span><span data-vi>{clearVi}</span>
+            </button>
+            <button type="button" class="sheet-cancel" id="searchCancel" data-tip-en="Cancel and reset" data-tip-vi="Huỷ và đặt lại" aria-label="Cancel and reset / Huỷ và đặt lại">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/></svg>
+              <span data-en>Cancel</span><span data-vi>Hủy</span>
+            </button>
+          </div>
+          <div class="search-meta">
+            <p class="search-status" id="searchStatus" aria-live="polite"></p>
+            <div class="search-nav" id="searchNav" hidden>
+              <button type="button" id="searchPrev" aria-label="Previous result / Kết quả trước">‹</button>
+              <span id="searchPos" aria-live="polite"></span>
+              <button type="button" id="searchNext" aria-label="Next result / Kết quả sau">›</button>
+            </div>
+          </div>
+          <div class="search-excerpts" id="searchExcerpts"></div>
+        </div>
+      </div>
+  <nav class="side-rail" aria-label="Tools / Công cụ">
+    <a class="rail-btn" href={homeHref} data-tip-en="Home" data-tip-vi="Trang chính" aria-label="Home / Trang chính">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+    </a>
+    <button class="rail-btn" id="railContents" type="button" data-tip-en="Contents" data-tip-vi="Mục lục" aria-label="Contents / Mục lục">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button class="rail-btn" id="railSearch" type="button" data-tip-en="Search" data-tip-vi="Tìm kiếm" aria-label="Search / Tìm kiếm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </button>
+    <button class="rail-btn" id="railSettings" type="button" data-tip-en="Settings" data-tip-vi="Cài đặt" aria-label="Settings / Cài đặt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+    </button>
+  </nav>
+  <nav class="tabbar" aria-label="Main / Điều hướng chính">
+    <a class={`tab${activeTab === 'home' ? ' active' : ''}`} href={homeHref}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+      <span data-en>Home</span><span data-vi>Trang chính</span>
+    </a>
+    <button class={`tab${activeTab === 'contents' ? ' active' : ''}`} id="tabContents" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4.5" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <span data-en>Contents</span><span data-vi>Mục lục</span>
+    </button>
+    <button class="tab" id="tabSearch" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span data-en>Search</span><span data-vi>Tìm kiếm</span>
+    </button>
+    <button class="tab" id="tabSettings" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+      <span data-en>Settings</span><span data-vi>Cài đặt</span>
+    </button>
+  </nav>
+  <div class="sheet-scrim" id="sheetScrim"></div>
+  <div class="sheet" id="settingsSheet" role="dialog" aria-label="Settings / Cài đặt">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button class="panel-close" id="settingsClose" type="button" data-tip-en="Close" data-tip-vi="Đóng" aria-label="Close / Đóng">×</button>
+    <h3><span data-en>Settings</span><span data-vi>Cài đặt</span></h3>
+    <div class="set-row"><span><span data-en>Language</span><span data-vi>Ngôn ngữ</span></span>
+      <div class="seg" id="segLang"><button type="button" data-set-lang="en">English</button><button type="button" data-set-lang="vi">Tiếng Việt</button></div>
+    </div>
+    <div class="set-row"><span><span data-en>Theme</span><span data-vi>Giao diện</span></span>
+      <div class="theme-tri" id="themeSwitch" role="radiogroup" aria-label="Theme / Giao diện" data-value="system">
+        <span class="tt-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" data-set-theme="light" aria-checked="false" data-tip-en="Light" data-tip-vi="Sáng" aria-label="Light / Sáng">☀</button>
+        <button type="button" role="radio" data-set-theme="system" aria-checked="true" data-tip-en="Follow device" data-tip-vi="Theo máy" aria-label="Follow device / Theo máy">◐</button>
+        <button type="button" role="radio" data-set-theme="dark" aria-checked="false" data-tip-en="Dark" data-tip-vi="Tối" aria-label="Dark / Tối">☾</button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Text size</span><span data-vi>Cỡ chữ</span></span>
+      <div class="seg seg-size" id="segSize"><button type="button" data-set-size="dec" aria-label="Decrease text size / Giảm cỡ chữ">−</button><span class="seg-val" id="textScaleVal">100%</span><button type="button" data-set-size="inc" aria-label="Increase text size / Tăng cỡ chữ">+</button></div>
+    </div>
+    <div class="set-row set-row-width"><span><span data-en>Reading width</span><span data-vi>Độ rộng cột</span></span>
+      <div class="seg" id="segWidth">
+        <button type="button" data-set-width="42rem"><span data-en>Narrow</span><span data-vi>Hẹp</span></button>
+        <button type="button" data-set-width="54rem"><span data-en>Standard</span><span data-vi>Vừa</span></button>
+        <button type="button" data-set-width="64rem"><span data-en>Wide</span><span data-vi>Rộng</span></button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Line spacing</span><span data-vi>Giãn dòng</span></span>
+      <div class="seg" id="segLeading">
+        <button type="button" data-set-leading="1.6"><span data-en>Compact</span><span data-vi>Chặt</span></button>
+        <button type="button" data-set-leading="1.75"><span data-en>Normal</span><span data-vi>Vừa</span></button>
+        <button type="button" data-set-leading="1.95"><span data-en>Airy</span><span data-vi>Thoáng</span></button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Typeface</span><span data-vi>Phông chữ</span></span>
+      <div class="seg" id="segFont">
+        <button type="button" data-set-font="serif"><span data-en>Serif</span><span data-vi>Có chân</span></button>
+        <button type="button" data-set-font="sans"><span data-en>Sans</span><span data-vi>Không chân</span></button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Justified text</span><span data-vi>Căn đều hai bên</span></span>
+      <div class="seg" id="segJustify">
+        <button type="button" data-set-justify="off"><span data-en>Off</span><span data-vi>Tắt</span></button>
+        <button type="button" data-set-justify="on"><span data-en>On</span><span data-vi>Bật</span></button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Auto-hide bars</span><span data-vi>Tự ẩn thanh</span></span>
+      <div class="seg" id="segAutohide">
+        <button type="button" data-set-autohide="on"><span data-en>On</span><span data-vi>Bật</span></button>
+        <button type="button" data-set-autohide="off"><span data-en>Off</span><span data-vi>Tắt</span></button>
+      </div>
+    </div>
+    <div class="set-row set-row-parallel"><span><span data-en>Parallel languages</span><span data-vi>Song ngữ song song</span></span>
+      <div class="seg" id="segParallel">
+        <button type="button" data-set-parallel="off"><span data-en>Single</span><span data-vi>Một</span></button>
+        <button type="button" data-set-parallel="on"><span data-en>Parallel</span><span data-vi>Song song</span></button>
+      </div>
+    </div>
+    <div class="set-row"><span><span data-en>Paper grain</span><span data-vi>Hạt giấy</span></span>
+      <div class="seg" id="segGrain">
+        <button type="button" data-set-grain="off"><span data-en>Off</span><span data-vi>Tắt</span></button>
+        <button type="button" data-set-grain="soft"><span data-en>Soft</span><span data-vi>Nhẹ</span></button>
+        <button type="button" data-set-grain="clear"><span data-en>Clear</span><span data-vi>Rõ</span></button>
+      </div>
+    </div>
+    <div class="set-row-install">
+      <button type="button" class="install-btn-big" data-install>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+        <span data-en>Install app</span><span data-vi>Cài ứng dụng</span>
+      </button>
+    </div>
+    <p class="set-version">Baltimore Catechism · <span data-en>Version</span><span data-vi>Phiên bản</span> 2.0</p>
+  </div>
+  <div class="sheet install-sheet" id="installSheet" role="dialog" aria-label="Install app / Cài ứng dụng">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <button class="panel-close" type="button" data-close-install aria-label="Close / Đóng">×</button>
+    <h3><span data-en>Install app</span><span data-vi>Cài ứng dụng</span></h3>
+    <p class="install-note">
+      <span data-en>Installing takes two steps in your browser. Once installed, the Baltimore Catechism icon sits on your Home Screen like any other app, and you can open it to read anytime, even without a connection.</span>
+      <span data-vi>Cài đặt chỉ gồm hai bước trong trình duyệt. Sau khi cài, biểu tượng Baltimore Catechism sẽ nằm trên màn hình chính như một ứng dụng. Bạn mở ra đọc bất cứ lúc nào, kể cả khi không có mạng.</span>
+    </p>
+    <ol class="install-steps">
+      <li>
+        <span class="step-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
+        <span><span data-en>Tap the <strong>Share</strong> button in your browser.</span><span data-vi>Bấm nút <strong>Chia sẻ</strong> trong trình duyệt của bạn.</span></span>
+      </li>
+      <li>
+        <span class="step-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 9v6"/><path d="M9 12h6"/></svg></span>
+        <span><span data-en>Choose <strong>Add to Home Screen</strong>, then tap Add to finish.</span><span data-vi>Chọn <strong>Thêm vào Màn hình chính</strong>, rồi bấm Thêm là xong.</span></span>
+      </li>
+    </ol>
+  </div>
+  <button class="to-top" id="toTop" type="button" data-tip-en="Back to top" data-tip-vi="Về đầu trang" aria-label="Back to top / Về đầu trang">↑</button>
   <script>
     (function () {
       var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem('bcat-theme'); } catch (e) {}
-      // Light is the default: only an explicit saved choice turns the
-      // site dark. The system dark-mode preference no longer decides.
-      if (saved === 'dark') {
-        root.setAttribute('data-theme', 'dark');
+      var themeMode = 'system';
+      try { themeMode = localStorage.getItem('bcat-theme') || 'system'; } catch (e) {}
+      if (['light', 'system', 'dark'].indexOf(themeMode) < 0) { themeMode = 'system'; }
+      var themeColorMeta = document.getElementById('themeColor');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+      function syncThemeColor() {
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content',
+            root.getAttribute('data-theme') === 'dark' ? '#171208' : '#FAF5EA');
+        }
+      }
+      function applyTheme() {
+        var dark = themeMode === 'dark' || (themeMode === 'system' && systemDark.matches);
+        if (dark) { root.setAttribute('data-theme', 'dark'); }
+        else { root.removeAttribute('data-theme'); }
+        syncThemeColor();
+      }
+      function setThemeMode(mode) {
+        themeMode = mode;
+        try { localStorage.setItem('bcat-theme', mode); } catch (e) {}
+        applyTheme();
+      }
+      applyTheme();
+      if (systemDark.addEventListener) {
+        systemDark.addEventListener('change', function () {
+          if (themeMode === 'system') { applyTheme(); }
+        });
       }
       var themeBtn = document.getElementById('themeToggle');
-      themeBtn.addEventListener('click', function () {
-        var dark = root.getAttribute('data-theme') === 'dark';
-        root.setAttribute('data-theme', dark ? 'light' : 'dark');
-        try { localStorage.setItem('bcat-theme', dark ? 'light' : 'dark'); } catch (e) {}
-      });
+      function toggleTheme() {
+        var order = ['light', 'system', 'dark'];
+        setThemeMode(order[(order.indexOf(themeMode) + 1) % 3]);
+      }
+      themeBtn.addEventListener('click', toggleTheme);
       // Text size (A− / A+): 0.9–1.3 in 0.1 steps, saved per reader. The
       // scale lives in --read-scale on :root; the reading containers apply
       // it through `zoom`, so the bar and the layout never move.
-      var TEXT_MIN = 0.9, TEXT_MAX = 1.3, TEXT_STEP = 0.1;
+      var TEXT_MIN = 0.8, TEXT_MAX = 1.3, TEXT_STEP = 0.1;
       var textScale = 1;
       try {
         var savedScale = parseFloat(localStorage.getItem('bcat-textsize'));
@@ -110,14 +384,13 @@ const year = new Date().getFullYear();
         textIncBtn.disabled = textScale >= TEXT_MAX;
         try { localStorage.setItem('bcat-textsize', String(textScale)); } catch (e) {}
       }
-      textDecBtn.addEventListener('click', function () {
-        textScale = Math.max(TEXT_MIN, Math.round((textScale - TEXT_STEP) * 10) / 10);
+      function changeTextScale(dir) {
+        textScale = Math.min(TEXT_MAX, Math.max(TEXT_MIN,
+          Math.round((textScale + dir * TEXT_STEP) * 10) / 10));
         applyTextScale();
-      });
-      textIncBtn.addEventListener('click', function () {
-        textScale = Math.min(TEXT_MAX, Math.round((textScale + TEXT_STEP) * 10) / 10);
-        applyTextScale();
-      });
+      }
+      textDecBtn.addEventListener('click', function () { changeTextScale(-1); });
+      textIncBtn.addEventListener('click', function () { changeTextScale(1); });
       applyTextScale();
       var searchToggle = document.getElementById('searchToggle');
       var drawer = document.getElementById('searchDrawer');
@@ -125,46 +398,182 @@ const year = new Date().getFullYear();
       function syncSearchOpen() {
         document.body.classList.toggle('search-open', !drawer.hidden);
       }
-      searchToggle.addEventListener('click', function () {
-        var open = drawer.hidden;
-        drawer.hidden = !open;
-        searchToggle.setAttribute('aria-expanded', String(open));
-        // No forced keyboard: focus the field only on devices with a fine
-        // pointer (a mouse). On touch screens the drawer opens and the
-        // keyboard appears only when the reader taps the field itself.
-        if (open && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { searchInput.focus(); }
+      // Scroll lock: while a sheet or the contents menu is open the page
+      // behind must not scroll (iOS chains the scroll to the background
+      // when the sheet reaches its end). position:fixed on body is the
+      // reliable iOS lock; scroll position is restored on unlock.
+      var lockY = 0, lockCount = 0, suppressScrollUntil = 0;
+      function lockScroll() {
+        if (lockCount++ > 0) { return; }
+        lockY = window.scrollY || 0;
+        document.body.style.position = 'fixed';
+        document.body.style.top = (-lockY) + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+      }
+      function unlockScroll() {
+        if (lockCount === 0 || --lockCount > 0) { return; }
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        // The restore jump must not read as a scroll-down (it would tuck
+        // the tab bar away right after closing a sheet).
+        suppressScrollUntil = Date.now() + 400;
+        document.body.classList.remove('bars-hidden');
+        window.scrollTo({ top: lockY, behavior: 'instant' });
+      }
+      window.bcatLockScroll = lockScroll;
+      window.bcatUnlockScroll = unlockScroll;
+      // Swipe-to-dismiss: drag the grab handle (or sheet heading) in the
+      // dismiss direction; a fast flick or a long drag closes the sheet,
+      // anything less snaps back. dir: 1 = down (bottom sheets),
+      // -1 = up (top search bar).
+      window.bcatMakeDismissible = function (sheet, handles, dir, closeFn) {
+        handles.forEach(function (h) {
+          if (!h) { return; }
+          h.addEventListener('pointerdown', function (e) {
+            var startY = e.clientY, startT = performance.now(), dy = 0, engaged = false;
+            function move(ev) {
+              dy = ev.clientY - startY;
+              var moveY = dir > 0 ? Math.max(0, dy) : Math.min(0, dy);
+              if (!engaged && Math.abs(moveY) > 8) {
+                engaged = true;
+                sheet.classList.add('dragging');
+              }
+              if (engaged) { sheet.style.transform = 'translateY(' + moveY + 'px)'; }
+            }
+            function end() {
+              window.removeEventListener('pointermove', move);
+              window.removeEventListener('pointerup', end);
+              window.removeEventListener('pointercancel', end);
+              if (!engaged) { return; }
+              sheet.classList.remove('dragging');
+              sheet.style.transform = '';
+              var dt = Math.max(1, performance.now() - startT);
+              var dist = dir > 0 ? dy : -dy;
+              if (dist > 70 || (dist > 16 && dist / dt > 0.35)) { closeFn(); }
+            }
+            window.addEventListener('pointermove', move);
+            window.addEventListener('pointerup', end);
+            window.addEventListener('pointercancel', end);
+          });
+        });
+      };
+      var sheetScrim = document.getElementById('sheetScrim');
+      var settingsSheet = document.getElementById('settingsSheet');
+      var sheetCloseTimer = null;
+      function openSearchSheet() {
+        bar.classList.remove('is-hidden');
+        document.body.classList.remove('bars-hidden');
+        if (sheetCloseTimer) { clearTimeout(sheetCloseTimer); sheetCloseTimer = null; }
+        drawer.hidden = false;
+        // Force reflow so the slide-up transition runs from off-screen.
+        void drawer.offsetHeight;
+        drawer.classList.add('sheet-open');
+        sheetScrim.classList.add('open');
+        searchToggle.setAttribute('aria-expanded', 'true');
         syncSearchOpen();
+        if (typeof renderExcerpts === 'function') { renderExcerpts(); }
+        // Focus only with a fine pointer; touch readers tap the field
+        // themselves so the keyboard never ambushes them.
+        if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { searchInput.focus(); }
+      }
+      function closeSheets() {
+        settingsSheet.classList.remove('open');
+        var installEl = document.getElementById('installSheet');
+        if (installEl) { installEl.classList.remove('open'); }
+        sheetScrim.classList.remove('open');
+        if (drawer.classList.contains('sheet-open')) {
+          drawer.classList.remove('sheet-open');
+          searchToggle.setAttribute('aria-expanded', 'false');
+          sheetCloseTimer = setTimeout(function () {
+            drawer.hidden = true;
+            syncSearchOpen();
+          }, 320);
+        }
+      }
+      searchToggle.addEventListener('click', function () {
+        if (drawer.classList.contains('sheet-open')) { closeSheets(); }
+        else { openSearchSheet(); }
       });
       var bar = document.getElementById('stickyBar');
       var toTop = document.getElementById('toTop');
+      var toTopPinned = false;
+      var toTopIdleTimer = null;
       var lastY = window.scrollY || 0;
       function isMobile() {
-        return window.matchMedia('(max-width: 48rem)').matches;
+        return window.matchMedia('(max-width: 48rem), (max-height: 31rem) and (pointer: coarse)').matches;
       }
       function onScroll() {
         var y = window.scrollY || 0;
+        if (Date.now() < suppressScrollUntil) { lastY = y; return; }
         var hasQuery = (searchInput.value || '').trim().length > 0;
         var drawerOpen = !drawer.hidden;
-        // On mobile, an empty open search drawer collapses by itself when
-        // the reader scrolls on, so it stops eating screen space. A real
-        // query never collapses: the bar stays put while searching.
-        if (isMobile() && drawerOpen && !hasQuery && y > lastY && y > 120) {
-          drawer.hidden = true;
-          searchToggle.setAttribute('aria-expanded', 'false');
-          drawerOpen = false;
-        }
         if (hasQuery || drawerOpen) { bar.classList.remove('is-hidden'); }
         else if (y > lastY && y > 120) { bar.classList.add('is-hidden'); }
         else if (y < lastY) { bar.classList.remove('is-hidden'); }
         if (y <= 120) { bar.classList.remove('is-hidden'); }
+        // Mobile app shell: compact logo pill appears once the masthead
+        // has scrolled away; the tab bar tucks away while reading down
+        // and returns on scroll up (Safari-toolbar pattern).
+        document.body.classList.toggle('scrolled', y > 160);
+        if (lockCount === 0) {
+          if (y > lastY && y > 240 && !document.body.classList.contains('no-autohide')) { document.body.classList.add('bars-hidden'); }
+          else if (y < lastY || y <= 240) { document.body.classList.remove('bars-hidden'); }
+        }
         lastY = y;
         syncSearchOpen();
-        // Back to top: visible once the reader has scrolled down a little,
-        // on every page — not only near the bottom (the old bug).
-        toTop.classList.toggle('show', y > 400);
+        // Back to top: appears while scrolling, fades once the reader
+        // stops, and returns with the rest of the chrome on a tap, so
+        // a screenshot can be taken with nothing in the way.
+        if (y > 400 && !document.body.classList.contains('chrome-off')) {
+          toTop.classList.add('show');
+          if (!toTopPinned) {
+            if (toTopIdleTimer) { clearTimeout(toTopIdleTimer); }
+            toTopIdleTimer = setTimeout(function () {
+              toTop.classList.remove('show');
+            }, 1400);
+          }
+        } else {
+          toTop.classList.remove('show');
+        }
+        var progressEl = document.getElementById('readProgress');
+        if (progressEl) {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? Math.min(100, Math.round((y / max) * 100)) : 0;
+          progressEl.textContent = pct + '%';
+          var progressBar = document.getElementById('readProgressBar');
+          if (progressBar) { progressBar.style.width = pct + '%'; }
+        }
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+      // Reading-app chrome: tap or click the page (not a link or
+      // control) to hide every floating control at once, bars, rail,
+      // arrows, back-to-top, and tap again to bring them all back.
+      document.addEventListener('click', function (e) {
+        if (lockCount > 0) { return; }
+        if (drawer.classList.contains('sheet-open')) { return; }
+        if (settingsSheet.classList.contains('open')) { return; }
+        var t = e.target;
+        if (!t.closest || !t.closest('main')) { return; }
+        if (t.closest('a,button,input,textarea,select,label')) { return; }
+        var sel = window.getSelection && window.getSelection();
+        if (sel && !sel.isCollapsed) { return; }
+        var off = document.body.classList.toggle('chrome-off');
+        if (off) {
+          document.body.classList.add('bars-hidden');
+          toTopPinned = false;
+          toTop.classList.remove('show');
+        } else {
+          document.body.classList.remove('bars-hidden');
+          if ((window.scrollY || 0) > 400) {
+            toTopPinned = true;
+            toTop.classList.add('show');
+          }
+        }
+      });
       toTop.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -175,7 +584,7 @@ const year = new Date().getFullYear();
       // at once. Shared so a search, which rebuilds the lesson body,
       // can re-mark the fresh blocks through window.__bcatRevealInit.
       window.__bcatRevealInit = function () {
-        var items = Array.prototype.slice.call(document.querySelectorAll('.lesson-body > *'))
+        var items = Array.prototype.slice.call(document.querySelectorAll('.lesson-body > *, .intro > *, .creed-statement, .facts, .contents > *, .app-block, .closing > *, footer'))
           .filter(function (el) { return !el.classList.contains('scroll-reveal'); });
         items.forEach(function (el) { el.classList.add('scroll-reveal'); });
         if ('IntersectionObserver' in window) {
@@ -195,6 +604,310 @@ const year = new Date().getFullYear();
         }
       };
       window.__bcatRevealInit();
+      // Mobile app shell: bottom tab bar + settings sheet. The sheet
+      // controls proxy the existing bar buttons, so language, theme and
+      // text-size logic stays in exactly one place.
+      var tabContents = document.getElementById('tabContents');
+      var tabSearch = document.getElementById('tabSearch');
+      var tabSettings = document.getElementById('tabSettings');
+      function contentsAction() {
+        var menuBtn = document.getElementById('menuBtn');
+        if (menuBtn) { menuBtn.click(); return; }
+        var contents = document.getElementById('contents');
+        if (contents) { contents.scrollIntoView({ behavior: 'smooth' }); }
+      }
+      if (tabContents) { tabContents.addEventListener('click', contentsAction); }
+      var railContents = document.getElementById('railContents');
+      if (railContents) { railContents.addEventListener('click', contentsAction); }
+      var railSearch = document.getElementById('railSearch');
+      if (railSearch) {
+        railSearch.addEventListener('click', function () {
+          if (drawer.classList.contains('sheet-open')) { closeSheets(); }
+          else { openSearchSheet(); }
+        });
+      }
+      if (tabSearch) {
+        tabSearch.addEventListener('click', function () {
+          if (drawer.classList.contains('sheet-open')) { closeSheets(); }
+          else { openSearchSheet(); }
+        });
+      }
+      function syncSettings() {
+        var lang = document.body.getAttribute('data-lang') || 'en';
+        settingsSheet.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-lang') === lang);
+        });
+        var sw = document.getElementById('themeSwitch');
+        if (sw) {
+          sw.setAttribute('data-value', themeMode);
+          sw.querySelectorAll('[data-set-theme]').forEach(function (b) {
+            b.setAttribute('aria-checked', String(b.getAttribute('data-set-theme') === themeMode));
+          });
+        }
+        var val = document.getElementById('textScaleVal');
+        if (val) { val.textContent = Math.round(textScale * 100) + '%'; }
+        var width = '54rem', leading = '1.75', grain = 'clear';
+        try {
+          width = localStorage.getItem('bcat-width') || width;
+          leading = localStorage.getItem('bcat-leading') || leading;
+          grain = localStorage.getItem('bcat-grain') || grain;
+        } catch (e) {}
+        settingsSheet.querySelectorAll('[data-set-width]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-width') === width);
+        });
+        settingsSheet.querySelectorAll('[data-set-leading]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-leading') === leading);
+        });
+        settingsSheet.querySelectorAll('[data-set-grain]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-grain') === grain);
+        });
+        var fontVal = root.getAttribute('data-font') === 'sans' ? 'sans' : 'serif';
+        settingsSheet.querySelectorAll('[data-set-font]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-font') === fontVal);
+        });
+        var justifyVal = root.getAttribute('data-justify') === 'on' ? 'on' : 'off';
+        settingsSheet.querySelectorAll('[data-set-justify]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-justify') === justifyVal);
+        });
+        var autohideVal = document.body.classList.contains('no-autohide') ? 'off' : 'on';
+        settingsSheet.querySelectorAll('[data-set-autohide]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-autohide') === autohideVal);
+        });
+        var parallelVal = document.body.getAttribute('data-parallel') === 'on' ? 'on' : 'off';
+        settingsSheet.querySelectorAll('[data-set-parallel]').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-set-parallel') === parallelVal);
+        });
+      }
+      function openSettings() {
+        syncSettings();
+        document.body.classList.remove('bars-hidden');
+        settingsSheet.classList.add('open');
+        sheetScrim.classList.add('open');
+      }
+      if (tabSettings) { tabSettings.addEventListener('click', openSettings); }
+      var railSettings = document.getElementById('railSettings');
+      if (railSettings) { railSettings.addEventListener('click', openSettings); }
+      sheetScrim.addEventListener('click', closeSheets);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeSheets(); }
+      });
+      settingsSheet.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var lang = document.body.getAttribute('data-lang') || 'en';
+          if (b.getAttribute('data-set-lang') !== lang) {
+            document.getElementById('langCycle').click();
+          }
+          syncSettings();
+        });
+      });
+      var themeSwitch = document.getElementById('themeSwitch');
+      if (themeSwitch) {
+        themeSwitch.querySelectorAll('[data-set-theme]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setThemeMode(b.getAttribute('data-set-theme'));
+            syncSettings();
+          });
+        });
+      }
+      settingsSheet.querySelectorAll('[data-set-size]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          changeTextScale(b.getAttribute('data-set-size') === 'dec' ? -1 : 1);
+          syncSettings();
+        });
+      });
+      // Search row states: Search button while empty, Clear once there
+      // is text. Cancel truly cancels: it resets the query and the
+      // page content back to default, then closes the panel.
+      var searchAction = document.getElementById('searchAction');
+      var searchClearBtn = document.getElementById('searchClear');
+      function syncSearchButtons() {
+        var hasText = (searchInput.value || '').length > 0;
+        if (searchAction) { searchAction.hidden = hasText; }
+        if (searchClearBtn) { searchClearBtn.hidden = !hasText; }
+      }
+      searchInput.addEventListener('input', syncSearchButtons);
+      syncSearchButtons();
+      if (searchAction) {
+        searchAction.addEventListener('click', function () { searchInput.focus(); });
+      }
+      var searchCancel = document.getElementById('searchCancel');
+      if (searchCancel) {
+        searchCancel.addEventListener('click', function () {
+          searchInput.value = '';
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+          syncSearchButtons();
+          closeSheets();
+        });
+      }
+      ['searchClose', 'settingsClose'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) { btn.addEventListener('click', closeSheets); }
+      });
+      settingsSheet.querySelectorAll('[data-set-width]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-width');
+          root.style.setProperty('--read-width', v);
+          try { localStorage.setItem('bcat-width', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-leading]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-leading');
+          root.style.setProperty('--read-leading', v);
+          try { localStorage.setItem('bcat-leading', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-grain]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-grain');
+          root.setAttribute('data-grain', v);
+          try { localStorage.setItem('bcat-grain', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-font]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-font');
+          if (v === 'sans') { root.setAttribute('data-font', 'sans'); }
+          else { root.removeAttribute('data-font'); }
+          try { localStorage.setItem('bcat-font', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-justify]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-justify');
+          if (v === 'on') { root.setAttribute('data-justify', 'on'); }
+          else { root.removeAttribute('data-justify'); }
+          try { localStorage.setItem('bcat-justify', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-autohide]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-autohide');
+          document.body.classList.toggle('no-autohide', v === 'off');
+          if (v === 'off') { document.body.classList.remove('bars-hidden'); }
+          try { localStorage.setItem('bcat-autohide', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      settingsSheet.querySelectorAll('[data-set-parallel]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-set-parallel');
+          if (v === 'on') { document.body.setAttribute('data-parallel', 'on'); }
+          else { document.body.removeAttribute('data-parallel'); }
+          try { localStorage.setItem('bcat-parallel', v); } catch (e) {}
+          syncSettings();
+        });
+      });
+      // Search excerpts inside the panel: passages of this page that
+      // contain the keyword (lesson), or the matching contents rows
+      // (home). Clicking one jumps straight to it.
+      var excerptsBox = document.getElementById('searchExcerpts');
+      var excerptTimer = null;
+      function foldText(s) {
+        return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/\u0111/g, 'd').replace(/\u0110/g, 'D').toLowerCase();
+      }
+      function renderExcerpts() {
+        if (!excerptsBox) { return; }
+        var q = foldText((searchInput.value || '').trim());
+        excerptsBox.innerHTML = '';
+        if (q.length < 2) { return; }
+        var lang = document.body.getAttribute('data-lang') || 'en';
+        var items = [];
+        var lessonBodies = document.querySelectorAll('.lesson-body');
+        if (lessonBodies.length) {
+          var mine = document.querySelector('.lesson-body.lang-' + lang);
+          var other = document.querySelector('.lesson-body.lang-' + (lang === 'vi' ? 'en' : 'vi'));
+          var mineBlocks = mine ? Array.prototype.slice.call(mine.children) : [];
+          var otherBlocks = other ? Array.prototype.slice.call(other.children) : [];
+          var pool = mineBlocks.some(function (b) {
+            return foldText(b.textContent || '').indexOf(q) >= 0;
+          }) ? mineBlocks : otherBlocks;
+          pool.forEach(function (block) {
+            if (items.length >= 30) { return; }
+            var text = (block.textContent || '').replace(/\s+/g, ' ').trim();
+            var idx = foldText(text).indexOf(q);
+            if (idx < 0) { return; }
+            var start = Math.max(0, idx - 55);
+            var snippet = (start > 0 ? '…' : '') + text.slice(start, idx + q.length + 75) + '…';
+            items.push({ snippet: snippet, block: block });
+          });
+        } else {
+          document.querySelectorAll('.contents .lesson').forEach(function (row) {
+            if (items.length >= 30) { return; }
+            if (row.offsetParent === null) { return; }
+            var title = row.getAttribute('data-' + lang) || row.textContent.replace(/\s+/g, ' ').trim();
+            items.push({ snippet: title, href: row.getAttribute('href') });
+          });
+        }
+        items.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'excerpt-item';
+          btn.textContent = item.snippet;
+          btn.addEventListener('click', function () {
+            if (item.href) { window.location.href = item.href; return; }
+            closeSheets();
+            setTimeout(function () {
+              item.block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              item.block.classList.add('excerpt-flash');
+              setTimeout(function () { item.block.classList.remove('excerpt-flash'); }, 1800);
+            }, 120);
+          });
+          excerptsBox.appendChild(btn);
+        });
+      }
+      searchInput.addEventListener('input', function () {
+        if (excerptTimer) { clearTimeout(excerptTimer); }
+        excerptTimer = setTimeout(renderExcerpts, 240);
+      });
+      // Swipe-to-dismiss wiring (mobile sheets).
+      window.bcatMakeDismissible(settingsSheet,
+        [settingsSheet.querySelector('.sheet-grab'), settingsSheet.querySelector('h3')], 1, closeSheets);
+      window.bcatMakeDismissible(drawer,
+        [drawer.querySelector('.sheet-grab'), drawer.querySelector('.search label')], 1, closeSheets);
+
+      // PWA: offline keeper plus install entry points. Android can
+      // install from the page; iOS needs the two Safari taps, so the
+      // button opens a short instruction sheet there.
+      if ('serviceWorker' in navigator) {
+        var swUrl = document.querySelector('link[rel="manifest"]')
+          .getAttribute('href').replace('manifest.webmanifest', 'sw.js');
+        navigator.serviceWorker.register(swUrl).catch(function () {});
+      }
+      var installSheet = document.getElementById('installSheet');
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+      var standalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (standalone) { document.body.classList.add('is-installed'); }
+      function openInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+          return;
+        }
+        closeSheets();
+        requestAnimationFrame(function () {
+          installSheet.classList.add('open');
+          sheetScrim.classList.add('open');
+        });
+      }
+      document.querySelectorAll('[data-install]').forEach(function (btn) {
+        btn.addEventListener('click', openInstall);
+      });
+      installSheet.querySelector('[data-close-install]')
+        .addEventListener('click', closeSheets);
+      window.bcatMakeDismissible(installSheet,
+        [installSheet.querySelector('.sheet-grab'), installSheet.querySelector('h3')], 1, closeSheets);
     })();
   </script>
 </body>
