@@ -278,16 +278,10 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="set-row"><span><span data-en>Justified text</span><span data-vi>Căn đều hai bên</span></span>
-      <div class="seg" id="segJustify">
-        <button type="button" data-set-justify="off"><span data-en>Off</span><span data-vi>Tắt</span></button>
-        <button type="button" data-set-justify="on"><span data-en>On</span><span data-vi>Bật</span></button>
-      </div>
+      <button type="button" class="switch" id="switchJustify" role="switch" aria-checked="true" aria-label="Justified text / Căn đều hai bên"><span class="switch-knob"></span></button>
     </div>
     <div class="set-row"><span><span data-en>Auto-hide bars</span><span data-vi>Tự ẩn thanh</span></span>
-      <div class="seg" id="segAutohide">
-        <button type="button" data-set-autohide="on"><span data-en>On</span><span data-vi>Bật</span></button>
-        <button type="button" data-set-autohide="off"><span data-en>Off</span><span data-vi>Tắt</span></button>
-      </div>
+      <button type="button" class="switch" id="switchAutohide" role="switch" aria-checked="true" aria-label="Auto-hide bars / Tự ẩn thanh"><span class="switch-knob"></span></button>
     </div>
     <div class="set-row set-row-parallel"><span><span data-en>Parallel languages</span><span data-vi>Song ngữ song song</span></span>
       <div class="seg" id="segParallel">
@@ -674,14 +668,12 @@ const year = new Date().getFullYear();
         settingsSheet.querySelectorAll('[data-set-font]').forEach(function (b) {
           b.classList.toggle('on', b.getAttribute('data-set-font') === fontVal);
         });
-        var justifyVal = root.getAttribute('data-justify') === 'on' ? 'on' : 'off';
-        settingsSheet.querySelectorAll('[data-set-justify]').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-set-justify') === justifyVal);
-        });
-        var autohideVal = document.body.classList.contains('no-autohide') ? 'off' : 'on';
-        settingsSheet.querySelectorAll('[data-set-autohide]').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-set-autohide') === autohideVal);
-        });
+        var justifyVal = root.getAttribute('data-justify') === 'on';
+        var sj = document.getElementById('switchJustify');
+        if (sj) { sj.setAttribute('aria-checked', justifyVal ? 'true' : 'false'); sj.classList.toggle('on', justifyVal); }
+        var autohideVal = !document.body.classList.contains('no-autohide');
+        var sa = document.getElementById('switchAutohide');
+        if (sa) { sa.setAttribute('aria-checked', autohideVal ? 'true' : 'false'); sa.classList.toggle('on', autohideVal); }
         var parallelVal = document.body.getAttribute('data-parallel') === 'on' ? 'on' : 'off';
         settingsSheet.querySelectorAll('[data-set-parallel]').forEach(function (b) {
           b.classList.toggle('on', b.getAttribute('data-set-parallel') === parallelVal);
@@ -785,18 +777,20 @@ const year = new Date().getFullYear();
           syncSettings();
         });
       });
-      settingsSheet.querySelectorAll('[data-set-justify]').forEach(function (b) {
+      [document.getElementById('switchJustify')].forEach(function (b) {
+        if (!b) { return; }
         b.addEventListener('click', function () {
-          var v = b.getAttribute('data-set-justify');
+          var v = root.getAttribute('data-justify') === 'on' ? 'off' : 'on';
           if (v === 'on') { root.setAttribute('data-justify', 'on'); }
           else { root.removeAttribute('data-justify'); }
           try { localStorage.setItem('bcat-justify', v); } catch (e) {}
           syncSettings();
         });
       });
-      settingsSheet.querySelectorAll('[data-set-autohide]').forEach(function (b) {
+      [document.getElementById('switchAutohide')].forEach(function (b) {
+        if (!b) { return; }
         b.addEventListener('click', function () {
-          var v = b.getAttribute('data-set-autohide');
+          var v = document.body.classList.contains('no-autohide') ? 'on' : 'off';
           document.body.classList.toggle('no-autohide', v === 'off');
           if (v === 'off') { document.body.classList.remove('bars-hidden'); }
           try { localStorage.setItem('bcat-autohide', v); } catch (e) {}
