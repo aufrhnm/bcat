@@ -2042,3 +2042,27 @@ html[data-theme="dark"] .rail-btn{
 footer{font-size:.82rem;color:var(--muted);opacity:.75}
 footer p{margin:.25rem 0}
 footer a{color:inherit}
+
+/* Search row on PC: long input, small keys. Slimmer lesson pager. */
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .search-row{gap:.4rem}
+  .search input{min-height:2.3rem;padding:.45rem .85rem;border-radius:12px}
+  .search .clear-btn,.search-action,.sheet-cancel{
+    min-height:2.3rem;padding:.38rem .65rem;font-size:.82rem;border-radius:10px;
+  }
+  .search-action svg,.sheet-cancel svg{width:.95rem;height:.95rem}
+}
+.lesson-nav a{
+  padding:.42rem .95rem;font-size:.9rem;border-radius:12px;
+  box-shadow:0 2px 0 #D8C79A,0 7px 14px rgba(46,36,24,.11);
+}
+@media (hover:hover) and (pointer:fine){
+  .lesson-nav a:hover{box-shadow:0 4px 0 #D8C79A,0 11px 18px rgba(46,36,24,.15)}
+}
+html[data-theme="dark"] .lesson-nav a{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 3px rgba(0,0,0,.18),
+    0 2px 0 color-mix(in srgb, var(--accent) 62%, #000),
+    0 7px 14px rgba(0,0,0,.4);
+}
