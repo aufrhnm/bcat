@@ -911,18 +911,6 @@ const year = new Date().getFullYear();
       syncOffline();
       var offlineDismiss = document.getElementById('offlineDismiss');
       if (offlineDismiss) { offlineDismiss.addEventListener('click', function () { offlineToast.hidden = true; }); }
-      if (checkBtn) {
-        checkBtn.addEventListener('click', function () {
-          if (!swReg) { setStatus('You are reading the latest version.', 'Bạn đang đọc bản mới nhất.'); return; }
-          setStatus('Checking…', 'Đang kiểm tra…');
-          swReg.update().then(function () {
-            if (swReg.waiting || swReg.installing) { showUpdateToast(); setStatus('A new version is ready.', 'Đã có bản mới.'); }
-            else { setStatus('You are reading the latest version.', 'Bạn đang đọc bản mới nhất.'); }
-          }).catch(function () {
-            setStatus('Could not check. Please try again when online.', 'Chưa kiểm tra được. Bạn thử lại khi có mạng nhé.');
-          });
-        });
-      }
       var installSheet = document.getElementById('installSheet');
       var deferredPrompt = null;
       window.addEventListener('beforeinstallprompt', function (event) {

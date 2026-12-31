@@ -1995,3 +1995,18 @@ html[data-theme="dark"] .rail-btn{
     color-mix(in srgb, var(--paper-2) 82%, #fff),var(--paper-2));
   box-shadow:0 3px 0 rgba(0,0,0,.55),0 10px 20px rgba(0,0,0,.45);
 }
+
+/* Settings panel a step smaller: PC clearly, mobile lightly. */
+.sheet h3{font-size:1.12rem}
+.set-row{font-size:.92rem;padding:.62rem 0}
+.seg button{font-size:.86rem;padding:.36rem .7rem}
+.theme-tri{width:6.2rem;height:2.1rem}
+.switch{width:48px;height:30px}
+.switch-knob{width:22px;height:22px}
+.switch.on .switch-knob{transform:translateX(18px)}
+.set-version{font-size:.82rem}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .sheet h3{font-size:1.18rem}
+  .set-row{font-size:.96rem;padding:.72rem 0}
+  .seg button{font-size:.9rem;padding:.4rem .75rem}
+}
