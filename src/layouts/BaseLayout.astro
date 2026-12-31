@@ -309,13 +309,15 @@ const year = new Date().getFullYear();
       </button>
     </div>
     <p class="set-version">Baltimore Catechism · <span data-en>Version</span><span data-vi>Phiên bản</span> 2.0</p>
-    <p class="set-update"><button type="button" id="checkUpdate"><span data-en>Check for updates</span><span data-vi>Kiểm tra bản mới</span></button></p>
-    <p class="set-update-status" id="updateStatus" role="status"></p>
   </div>
   <div class="update-toast" id="updateToast" hidden>
     <span data-en>A new version is ready.</span><span data-vi>Đã có bản mới.</span>
     <button type="button" id="updateReload"><span data-en>Reload</span><span data-vi>Tải lại</span></button>
     <button type="button" id="updateDismiss" aria-label="Close / Đóng">×</button>
+  </div>
+  <div class="update-toast offline-toast" id="offlineToast" hidden>
+    <span data-en>You are offline. Connect to load the latest version.</span><span data-vi>Bạn đang ngoại tuyến. Kết nối mạng để nạp bản mới nhất.</span>
+    <button type="button" id="offlineDismiss" aria-label="Close / Đóng">×</button>
   </div>
   <div class="sheet install-sheet" id="installSheet" role="dialog" aria-label="Install app / Cài ứng dụng">
     <div class="sheet-grab" aria-hidden="true"></div>
@@ -904,12 +906,17 @@ const year = new Date().getFullYear();
       if (reloadBtn) { reloadBtn.addEventListener('click', function () { window.location.reload(); }); }
       var dismissBtn = document.getElementById('updateDismiss');
       if (dismissBtn) { dismissBtn.addEventListener('click', function () { updateToast.hidden = true; }); }
-      var checkBtn = document.getElementById('checkUpdate');
-      var statusEl = document.getElementById('updateStatus');
-      function setStatus(en, vi) {
-        if (!statusEl) { return; }
-        statusEl.innerHTML = '<span data-en>' + en + '</span><span data-vi>' + vi + '</span>';
+      var offlineToast = document.getElementById('offlineToast');
+      function syncOffline() {
+        if (!offlineToast) { return; }
+        offlineToast.hidden = navigator.onLine;
+        if (navigator.onLine && swReg) { swReg.update().catch(function () {}); }
       }
+      window.addEventListener('offline', syncOffline);
+      window.addEventListener('online', syncOffline);
+      syncOffline();
+      var offlineDismiss = document.getElementById('offlineDismiss');
+      if (offlineDismiss) { offlineDismiss.addEventListener('click', function () { offlineToast.hidden = true; }); }
       if (checkBtn) {
         checkBtn.addEventListener('click', function () {
           if (!swReg) { setStatus('You are reading the latest version.', 'Bạn đang đọc bản mới nhất.'); return; }
