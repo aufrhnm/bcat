@@ -2079,3 +2079,4 @@ html[data-theme="dark"] .lesson-nav a{
 .start-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
 .pill-lang{cursor:pointer;font:inherit}
 .pill-lang::before{display:none}
+.tab.tab-lang>.tab-lang-key{display:inline-grid}
