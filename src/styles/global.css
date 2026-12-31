@@ -2010,3 +2010,22 @@ html[data-theme="dark"] .rail-btn{
   .set-row{font-size:.96rem;padding:.72rem 0}
   .seg button{font-size:.9rem;padding:.4rem .75rem}
 }
+
+/* Settings smaller still; lesson pager arrows need no red dot. */
+.lesson-nav a::before{display:none}
+.sheet{padding-top:1.6rem}
+.sheet h3{font-size:1rem;margin-bottom:.5rem}
+.set-row{font-size:.86rem;padding:.5rem 0;gap:.8rem}
+.seg{padding:3px;border-radius:10px}
+.seg button{font-size:.8rem;padding:.32rem .62rem;border-radius:8px}
+.theme-tri{width:5.6rem;height:1.9rem}
+.switch{width:44px;height:28px}
+.switch-knob{width:20px;height:20px;top:4px;left:4px}
+.switch.on .switch-knob{transform:translateX(16px)}
+.set-row-install .install-btn-big{padding:.5rem 1.05rem;font-size:.9rem}
+.set-version{font-size:.76rem;margin-top:.8rem}
+@media (max-width:48rem), (max-height:31rem) and (pointer:coarse){
+  .sheet h3{font-size:1.05rem}
+  .set-row{font-size:.9rem;padding:.6rem 0}
+  .seg button{font-size:.84rem;padding:.36rem .68rem}
+}
