@@ -2066,3 +2066,16 @@ html[data-theme="dark"] .lesson-nav a{
     0 2px 0 color-mix(in srgb, var(--accent) 62%, #000),
     0 7px 14px rgba(0,0,0,.4);
 }
+
+/* Quick language keys: tab bar, desktop rail, home beside Contents. */
+.tab-lang-key{
+  display:inline-grid;place-items:center;min-width:2rem;height:1.7rem;
+  padding:0 .45rem;border-radius:9px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDF6,var(--paper-2));
+  color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.04em;
+  box-shadow:0 2px 0 #D8C79A;
+}
+.rail-lang{font-weight:700;font-size:.8rem;letter-spacing:.04em;color:var(--accent)}
+.start-row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.pill-lang{cursor:pointer;font:inherit}
+.pill-lang::before{display:none}
