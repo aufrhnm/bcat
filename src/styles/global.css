@@ -2029,3 +2029,16 @@ html[data-theme="dark"] .rail-btn{
   .set-row{font-size:.9rem;padding:.6rem 0}
   .seg button{font-size:.84rem;padding:.36rem .68rem}
 }
+
+/* Search panel smaller on PC; quieter footer. */
+@media (min-width:48.01rem) and (min-height:31.01rem), (min-width:48.01rem) and (pointer:fine){
+  .search-drawer{width:min(21rem,92vw);padding:1.7rem 1.3rem 1.6rem}
+  .search-drawer .search label{font-size:.95rem}
+  .search input{font-size:.92rem;padding:.55rem .8rem}
+  .search-action,.sheet-cancel{font-size:.85rem;padding:.42rem .75rem}
+  .search-status{font-size:.85rem}
+  .excerpt-item{font-size:.88rem}
+}
+footer{font-size:.82rem;color:var(--muted);opacity:.75}
+footer p{margin:.25rem 0}
+footer a{color:inherit}
