@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1 (2026-12-31)
+
+- Fix: parallel languages no longer affects the home page or 404;
+  it applies to lesson pages only, and its settings row shows there only.
+
 ## 2.0 · 2026-12-31
 
 The reading-app update, prepared on the `native-feel` branch and
