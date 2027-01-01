@@ -953,5 +953,19 @@ const year = new Date().getFullYear();
         [installSheet.querySelector('.sheet-grab'), installSheet.querySelector('h3')], 1, closeSheets);
     })();
   </script>
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('promoPlay');
+      var vid = document.getElementById('promoVideo');
+      if (!btn || !vid) return;
+      btn.addEventListener('click', function () {
+        var lang = document.body.getAttribute('data-lang') || 'vi';
+        vid.src = (lang === 'en' ? '/bcat/promo-en.mp4' : '/bcat/promo-vi.mp4');
+        btn.hidden = true;
+        vid.hidden = false;
+        vid.play();
+      });
+    })();
+  </script>
 </body>
 </html>
