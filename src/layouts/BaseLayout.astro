@@ -133,6 +133,18 @@ const year = new Date().getFullYear();
       <slot />
     </main>
       <div class="app-block">
+      <div class="promo-in-app">
+        <button type="button" class="promo-play" id="promoPlay" aria-label="Play introduction video / Phát video giới thiệu">
+          <img class="promo-poster poster-light lang-vi" src={LOGO_URL.replace('logo.png', 'promo-vi-light.jpg')} alt="" loading="lazy" />
+          <img class="promo-poster poster-light lang-en" src={LOGO_URL.replace('logo.png', 'promo-en-light.jpg')} alt="" loading="lazy" />
+          <img class="promo-poster poster-dark lang-vi" src={LOGO_URL.replace('logo.png', 'promo-vi-dark.jpg')} alt="" loading="lazy" />
+          <img class="promo-poster poster-dark lang-en" src={LOGO_URL.replace('logo.png', 'promo-en-dark.jpg')} alt="" loading="lazy" />
+          <span class="promo-btn" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+        <video class="promo-video" id="promoVideo" controls playsinline preload="none" hidden></video>
+      </div>
         <img class="app-block-icon" src={LOGO_URL.replace('logo.png', 'icon-192.png')} alt="" width="56" height="56" />
         <div class="app-block-text">
           <p class="app-block-name"><span data-en>Baltimore Catechism</span><span data-vi>Giáo Lý Baltimore</span></p>
