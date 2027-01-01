@@ -36,6 +36,34 @@ const partOf = (n: number) => parts.find((p) => n >= p.from && n <= p.to);
     <hr class="rule-double" />
   </header>
 
+  <div class="lang-gate" id="langGate" hidden>
+    <div class="lang-gate-card">
+      <p>Chọn ngôn ngữ đọc · Choose your reading language</p>
+      <div class="lang-gate-row">
+        <button type="button" data-gate-lang="vi">Tiếng Việt</button>
+        <button type="button" data-gate-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      try {
+        if (localStorage.getItem('bcat-lang')) return;
+        var gate = document.getElementById('langGate');
+        gate.hidden = false;
+        gate.querySelectorAll('[data-gate-lang]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var want = btn.getAttribute('data-gate-lang');
+            var cur = document.body.getAttribute('data-lang') || 'vi';
+            if (want !== cur) document.getElementById('langCycle').click();
+            else localStorage.setItem('bcat-lang', want);
+            gate.hidden = true;
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+
   <section class="intro reveal" aria-label="About">
     <p class="kicker"><span data-en>{str.en.introKicker}</span><span data-vi>{str.vi.introKicker}</span></p>
     <h2><span data-en>{str.en.introHead}</span><span data-vi>{str.vi.introHead}</span></h2>

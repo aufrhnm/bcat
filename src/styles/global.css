@@ -2068,3 +2068,11 @@ html[data-theme="dark"] .lesson-nav a{
     0 2px 0 color-mix(in srgb, var(--accent) 62%, #000),
     0 7px 14px rgba(0,0,0,.4);
 }
+
+.lang-gate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1.5rem;text-align:center;background:rgba(23,18,8,.28);backdrop-filter:blur(10px) saturate(1.05);-webkit-backdrop-filter:blur(10px) saturate(1.05)}
+.lang-gate[hidden]{display:none!important}
+.lang-gate-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.8rem;box-shadow:0 24px 60px rgba(46,36,24,.28);max-width:26rem;width:100%}
+.lang-gate p{margin:0 0 .8rem;font-size:.95rem;color:var(--muted)}
+.lang-gate-row{display:flex;gap:.7rem;justify-content:center}
+.lang-gate-row button{font:inherit;font-weight:700;padding:.55rem 1.4rem;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--paper-2));color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer}
+.lang-gate-row button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
