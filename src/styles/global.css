@@ -2095,3 +2095,11 @@ body[data-lang="vi"] .promo-poster.lang-en,body[data-lang="en"] .promo-poster.la
 body[data-page="home"] .app-block{flex-wrap:wrap;max-width:44rem}
 .promo-in-app{flex:1 1 100%}
 .promo-in-app .promo-play{border-radius:14px}
+
+body[data-page="home"].is-installed .app-block{display:block!important}
+body.is-installed .app-block-icon,body.is-installed .app-block-text,body.is-installed .app-block .install-btn-big{display:none!important}
+@media (display-mode: standalone){
+  body[data-page="home"] .app-block{display:block!important}
+  .app-block-icon,.app-block-text,.app-block .install-btn-big{display:none!important}
+}
+.promo-video{cursor:pointer}

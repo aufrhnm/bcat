@@ -143,7 +143,7 @@ const year = new Date().getFullYear();
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </span>
         </button>
-        <video class="promo-video" id="promoVideo" controls playsinline preload="none" hidden></video>
+        <video class="promo-video" id="promoVideo" playsinline preload="none" hidden></video>
       </div>
         <img class="app-block-icon" src={LOGO_URL.replace('logo.png', 'icon-192.png')} alt="" width="56" height="56" />
         <div class="app-block-text">
@@ -964,6 +964,9 @@ const year = new Date().getFullYear();
         btn.hidden = true;
         vid.hidden = false;
         vid.play();
+      });
+      vid.addEventListener('click', function () {
+        if (vid.paused) vid.play(); else vid.pause();
       });
       var cycle = document.getElementById('langCycle');
       if (cycle) cycle.addEventListener('click', function () { setTimeout(function () {
